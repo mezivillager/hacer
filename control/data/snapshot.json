@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T20:19:20.343Z",
+  "generatedAt": "2026-12-05T20:31:07.851Z",
   "head": {
-    "sha": "93434f47fd4a70efda4e5acbaf3ad746f941a48a",
-    "date": "2026-12-05T23:18:40+03:00",
-    "subject": "chore(harness): ready and next print shape due for an empty foundation or spine slot (#949)"
+    "sha": "7aea73f65f2abd368a74cf7b6ffb4dfab68c8300",
+    "date": "2026-12-05T23:30:31+03:00",
+    "subject": "docs(harness): one picking loop per repository at a time (HRN-018, #955)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T20:19:20.343Z",
+      "fetchedAt": "2026-12-05T20:31:07.851Z",
       "status": "ok"
     }
   },
@@ -100,12 +100,12 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 21,
-        "ready": 4,
+        "open": 20,
+        "ready": 3,
         "inProgress": 0,
         "needsHuman": 3,
         "staleClaims": [],
-        "agentReady": 5,
+        "agentReady": 4,
         "filedElsewhere": [
           151,
           1047
@@ -116,8 +116,8 @@
         },
         "title": "Epic: harness — autonomous-run improvements & agent-readiness",
         "subIssues": {
-          "completed": 61,
-          "percentCompleted": 83,
+          "completed": 62,
+          "percentCompleted": 84,
           "total": 73
         }
       },
@@ -418,8 +418,8 @@
         "project": "upkeep"
       },
       {
-        "number": 955,
-        "title": "One picking loop per repository at a time: the harness says so, and names what claims and blocked-by links do not guard (HRN-018)",
+        "number": 965,
+        "title": "Judge routing: the process review asks for decisions for the judge, and three wording gaps from #964's verifier",
         "project": "harness"
       },
       {
@@ -428,19 +428,14 @@
         "project": "upkeep"
       },
       {
-        "number": 965,
-        "title": "Judge routing: the process review asks for decisions for the judge, and three wording gaps from #964's verifier",
+        "number": 992,
+        "title": "The queue-up rule's plan-slice exception counts a plan the inbox panel or the judge approved, linked by its decision comment (JDG-007)",
         "project": "harness"
       },
       {
         "number": 1009,
         "title": "Inbox review: FID-035 · Before #206 registers user chips, the grading path and the app registry hold one builtin set, or ADR-0020 states the split and a test pins it",
         "project": "upkeep"
-      },
-      {
-        "number": 992,
-        "title": "The queue-up rule's plan-slice exception counts a plan the inbox panel or the judge approved, linked by its decision comment (JDG-007)",
-        "project": "harness"
       },
       {
         "number": 1010,
@@ -513,8 +508,8 @@
         "reason": null
       },
       {
-        "number": 955,
-        "title": "One picking loop per repository at a time: the harness says so, and names what claims and blocked-by links do not guard (HRN-018)",
+        "number": 965,
+        "title": "Judge routing: the process review asks for decisions for the judge, and three wording gaps from #964's verifier",
         "labels": [
           "project:harness",
           "agent-ready",
@@ -544,12 +539,12 @@
         "reason": null
       },
       {
-        "number": 965,
-        "title": "Judge routing: the process review asks for decisions for the judge, and three wording gaps from #964's verifier",
+        "number": 992,
+        "title": "The queue-up rule's plan-slice exception counts a plan the inbox panel or the judge approved, linked by its decision comment (JDG-007)",
         "labels": [
           "project:harness",
           "agent-ready",
-          "risk:0"
+          "risk:2"
         ],
         "blocking": [],
         "project": "harness",
@@ -571,21 +566,6 @@
         "project": "upkeep",
         "rank": 11,
         "lane": "aux",
-        "pickable": true,
-        "reason": null
-      },
-      {
-        "number": 992,
-        "title": "The queue-up rule's plan-slice exception counts a plan the inbox panel or the judge approved, linked by its decision comment (JDG-007)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "risk:2"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
         "pickable": true,
         "reason": null
       },
@@ -2147,7 +2127,6 @@
       ],
       "harness": [
         257,
-        955,
         965,
         992,
         154,
@@ -2471,6 +2450,32 @@
       }
     ],
     "merged": [
+      {
+        "number": 1114,
+        "title": "docs(harness): one picking loop per repository at a time (HRN-018, #955)",
+        "url": "https://github.com/mezivillager/hacer/pull/1114",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:0"
+        ],
+        "headRefName": "docs/955-one-picking-loop",
+        "isDraft": false,
+        "createdAt": "2026-12-05T20:26:20Z",
+        "mergedAt": "2026-12-05T20:30:32Z",
+        "closes": [
+          955
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5 (tier per backlog.mjs tier 1114: risk:0, no src/core/src/simulation; matches the rule)",
+            "at": "2026-12-05T20:28:44Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1114#issuecomment-7444853924"
+          }
+        ]
+      },
       {
         "number": 1113,
         "title": "chore(pr-hygiene): a review cycle's evidence is outside the 400 lines (#951)",
@@ -4041,31 +4046,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/987#issuecomment-6352009446"
           }
         ]
-      },
-      {
-        "number": 986,
-        "title": "docs(harness): close records for the judge run and the loop to 90%",
-        "url": "https://github.com/mezivillager/hacer/pull/986",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/2026-10-22-close-2",
-        "isDraft": false,
-        "createdAt": "2026-10-22T14:53:07Z",
-        "mergedAt": "2026-10-22T15:03:51Z",
-        "closes": [],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "coordinator (risk:0 docs-only exception, ha-next §4)",
-            "at": "2026-10-22T14:54:23Z",
-            "url": "https://github.com/mezivillager/hacer/pull/986#issuecomment-6343791760"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4596,6 +4576,31 @@
         }
       },
       {
+        "number": 955,
+        "ref": "refs/heads/claim/955",
+        "sha": "93434f47fd4a70efda4e5acbaf3ad746f941a48a",
+        "state": "CLOSED",
+        "title": "One picking loop per repository at a time: the harness says so, and names what claims and blocked-by links do not guard (HRN-018)",
+        "url": "https://github.com/mezivillager/hacer/issues/955",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:0"
+        ],
+        "onClosedIssue": true,
+        "claim": {
+          "claimedBy": "claude-implementer-955",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "docs/955-one-picking-loop",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T20:20:29Z",
+          "url": "https://github.com/mezivillager/hacer/issues/955#issuecomment-7444735013"
+        }
+      },
+      {
         "number": 958,
         "ref": "refs/heads/claim/958",
         "sha": "330f4365599dc00a8e3fe63a3d6d6dd5ee867031",
@@ -4621,7 +4626,7 @@
         }
       }
     ],
-    "onClosedIssues": 19
+    "onClosedIssues": 20
   },
   "cloudLane": {
     "items": [
@@ -6716,7 +6721,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 4
+        "merges": 3
       },
       {
         "date": "2026-10-23",
@@ -6736,26 +6741,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 20
+        "merges": 21
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T20:19:20.343Z",
-      "merged": 20,
+      "since": "2026-11-21T20:31:07.851Z",
+      "merged": 21,
       "openToMergeHours": {
         "median": 0.1,
-        "p90": 1.6
+        "p90": 1.5
       },
       "blockedOnce": {
         "count": 0,
-        "of": 20,
+        "of": 21,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 18,
-          "withVerdict": 18,
+          "merged": 19,
+          "withVerdict": 19,
           "without": []
         },
         "nonCode": {
@@ -17927,7 +17932,7 @@
       },
       {
         "date": "2026-12-05",
-        "at": "2026-12-05T20:14:57.151Z",
+        "at": "2026-12-05T20:19:20.343Z",
         "byProject": {
           "upkeep": [
             939,
@@ -17957,7 +17962,6 @@
             607,
             677,
             870,
-            949,
             993,
             994,
             1037,
@@ -18080,11 +18084,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "93434f47fd4a70efda4e5acbaf3ad746f941a48a",
+        "sha": "7aea73f65f2abd368a74cf7b6ffb4dfab68c8300",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47564647067/job/145813536928",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47565806886/job/145817175629",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -27186,6 +27190,21 @@
         ]
       },
       {
+        "id": "#955",
+        "kind": "github",
+        "citedBy": [
+          "ADR-0013",
+          "R894"
+        ]
+      },
+      {
+        "id": "#928",
+        "kind": "github",
+        "citedBy": [
+          "ADR-0013"
+        ]
+      },
+      {
         "id": "#259",
         "kind": "github",
         "citedBy": [
@@ -31087,13 +31106,6 @@
         "citedBy": [
           "R894",
           "R903"
-        ]
-      },
-      {
-        "id": "#955",
-        "kind": "github",
-        "citedBy": [
-          "R894"
         ]
       },
       {
