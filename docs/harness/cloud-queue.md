@@ -185,6 +185,29 @@ launches the builder and where the row is tracked.
 10. **After-shot and a short report:** PR URL, agent id, Spending percents before and after,
     verifier result. No dollars as the spend signal.
 
+## 3D browser QA rows
+
+`ha-next` step 4 appends a row to the `## 3D browser QA` table of the inbox when a PR's `QA-LANES`
+line reads `grok=queue`, or when the coordinator judges that the PR's change shows on the 3D canvas.
+A row is keyed by PR, not issue, and builds nothing, so the one-row-per-issue, claim-ref and Cloud
+Agent id rules (*Uniqueness* and *Queue contract*) do not apply to it. It never blocks a merge, and
+nothing waits on it (*What belongs in this queue*).
+
+Columns: `PR | SHA | Flow and terminal postconditions | Target | Queued by | Status | Verdict | Bugs filed`.
+Status is `queued` / `running` / `done` / `blocked`. Target is the PR preview while the PR is open,
+or `build <sha>` once it closed and the preview is gone.
+
+For each row, Grok Bot:
+
+1. Sets Status to `running`.
+2. Runs the 3D lane of `docs/harness/qa-brief.md` against Target, on its own machine.
+3. Posts the QA verdict on the PR, and files each reproduced BLOCK under the bot issue contract
+   (`docs/harness/issue-form.md`); the fix lands in a follow-up PR.
+4. Links the verdict and the filed issues in the row, and sets Status to `done`.
+
+If its machine cannot run the row (no WebGL, say), Status goes `blocked` with the reason in Verdict.
+The row never moves to the laptop.
+
 ## Pointers
 
 - Claim fields and handoff template: `docs/harness/sessions/COORDINATOR-HANDOFF.md`
