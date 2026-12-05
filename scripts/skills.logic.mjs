@@ -353,6 +353,7 @@ export const BRIEF_INVARIANTS = [
         phrases: [FIDELITY_NO_COORDINATOR_WAIVER_SENTENCE],
       },
       { id: 'ledger-rows-at-close', phrases: [LEDGER_ROWS_AT_CLOSE_SENTENCE] },
+      { id: 'one-picking-loop-at-a-time', phrases: ['One picking loop per repository at a time', 'Multiple coordinators and paused claims'] },
     ],
     absent: [
       {
