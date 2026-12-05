@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:01:50.687Z",
+  "generatedAt": "2026-12-05T19:11:22.908Z",
   "head": {
-    "sha": "ae3142a33d4acc2cc209223753d266d03a00a5b4",
-    "date": "2026-12-05T22:00:53+03:00",
-    "subject": "docs(fidelity): FID-038 from the fidelity review of PR #1102"
+    "sha": "2c53566a88144963143fa43cb530c126c78d74de",
+    "date": "2026-12-05T22:10:49+03:00",
+    "subject": "chore(lineage): a Decisions: line may name an inbox entry; pr-hygiene warns on a malformed one"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T19:01:50.687Z",
+      "fetchedAt": "2026-12-05T19:11:22.908Z",
       "status": "ok"
     }
   },
@@ -100,12 +100,12 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 27,
+        "open": 26,
         "ready": 10,
-        "inProgress": 1,
+        "inProgress": 0,
         "needsHuman": 3,
         "staleClaims": [],
-        "agentReady": 12,
+        "agentReady": 11,
         "filedElsewhere": [
           151,
           1047
@@ -217,7 +217,7 @@
         "epicNumber": 139,
         "open": 16,
         "ready": 0,
-        "inProgress": 0,
+        "inProgress": 1,
         "needsHuman": 0,
         "staleClaims": [],
         "agentReady": 0,
@@ -2183,22 +2183,6 @@
         "reason": "claimed"
       },
       {
-        "number": 1049,
-        "title": "A `Decisions:` line may name an inbox or judge entry, a malformed one is warned by `pr-hygiene`, and `lineage parse --github` exits 0 (HRN-020)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "in-progress",
-          "risk:1"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 1056,
         "title": "Test Lab: a .cmp header failure shows the engine's row −1 instead of the header line (PR #1048 follow-up)",
         "labels": [
@@ -2246,6 +2230,7 @@
         "title": "One .out value-cell formatter in @/core, and drop CmpRow.values",
         "labels": [
           "project:spine",
+          "in-progress",
           "risk:0"
         ],
         "blocking": [],
@@ -2253,7 +2238,7 @@
         "rank": 7,
         "lane": "feature",
         "pickable": false,
-        "reason": "unshaped"
+        "reason": "claimed"
       },
       {
         "number": 1104,
@@ -2307,8 +2292,7 @@
         870,
         993,
         994,
-        1037,
-        1049
+        1037
       ],
       "foundation": [
         151,
@@ -2614,6 +2598,32 @@
       }
     ],
     "merged": [
+      {
+        "number": 1105,
+        "title": "chore(lineage): a Decisions: line may name an inbox entry; pr-hygiene warns on a malformed one",
+        "url": "https://github.com/mezivillager/hacer/pull/1105",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:1"
+        ],
+        "headRefName": "chore/1049-decisions-line",
+        "isDraft": false,
+        "createdAt": "2026-12-05T19:06:15Z",
+        "mergedAt": "2026-12-05T19:10:50Z",
+        "closes": [
+          1049
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5",
+            "at": "2026-12-05T19:10:19Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1105#issuecomment-7443761726"
+          }
+        ]
+      },
       {
         "number": 1103,
         "title": "docs(fidelity): FID-038 from the fidelity review of PR #1102",
@@ -4194,34 +4204,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/957#issuecomment-6339088604"
           }
         ]
-      },
-      {
-        "number": 956,
-        "title": "fix(testing): size a bare output-list name at its pin's width",
-        "url": "https://github.com/mezivillager/hacer/pull/956",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:surfaces",
-          "risk:1",
-          "project:foundation"
-        ],
-        "headRefName": "fix/599-bare-output-width",
-        "isDraft": false,
-        "createdAt": "2026-10-22T10:18:49Z",
-        "mergedAt": "2026-10-22T10:34:53Z",
-        "closes": [
-          599
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "claude-opus-5-5 (Opus 5.5)",
-            "at": "2026-10-22T10:30:32Z",
-            "url": "https://github.com/mezivillager/hacer/pull/956#issuecomment-6338585284"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4317,7 +4299,7 @@
         "number": 1049,
         "ref": "refs/heads/claim/1049",
         "sha": "4e65624386f2b29d22b3d721bf359857fa31ff8d",
-        "state": "OPEN",
+        "state": "CLOSED",
         "title": "A `Decisions:` line may name an inbox or judge entry, a malformed one is warned by `pr-hygiene`, and `lineage parse --github` exits 0 (HRN-020)",
         "url": "https://github.com/mezivillager/hacer/issues/1049",
         "labels": [
@@ -4326,7 +4308,7 @@
           "in-progress",
           "risk:1"
         ],
-        "onClosedIssue": false,
+        "onClosedIssue": true,
         "claim": {
           "claimedBy": "claude-implementer-1049",
           "intent": "building",
@@ -4578,6 +4560,30 @@
         }
       },
       {
+        "number": 1101,
+        "ref": "refs/heads/claim/1101",
+        "sha": "ae3142a33d4acc2cc209223753d266d03a00a5b4",
+        "state": "OPEN",
+        "title": "One .out value-cell formatter in @/core, and drop CmpRow.values",
+        "url": "https://github.com/mezivillager/hacer/issues/1101",
+        "labels": [
+          "project:spine",
+          "in-progress",
+          "risk:0"
+        ],
+        "onClosedIssue": false,
+        "claim": {
+          "claimedBy": "claude-implementer-1101",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "refactor/1101-value-cell",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T19:01:58Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1101#issuecomment-7443644792"
+        }
+      },
+      {
         "number": 470,
         "ref": "refs/heads/claim/470",
         "sha": "a5c1dac037de6dd435ab88414e270482976df51c",
@@ -4603,7 +4609,7 @@
         }
       }
     ],
-    "onClosedIssues": 11
+    "onClosedIssues": 12
   },
   "cloudLane": {
     "items": [
@@ -6698,7 +6704,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 12
+        "merges": 11
       },
       {
         "date": "2026-10-23",
@@ -6718,26 +6724,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 12
+        "merges": 13
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T19:01:50.687Z",
-      "merged": 12,
+      "since": "2026-11-21T19:11:22.908Z",
+      "merged": 13,
       "openToMergeHours": {
-        "median": 1.2,
+        "median": 1.1,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 12,
+        "of": 13,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 10,
-          "withVerdict": 10,
+          "merged": 11,
+          "withVerdict": 11,
           "without": []
         },
         "nonCode": {
@@ -18073,11 +18079,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "ae3142a33d4acc2cc209223753d266d03a00a5b4",
+        "sha": "2c53566a88144963143fa43cb530c126c78d74de",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47557080741/job/145789680903",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47558077009/job/145792791277",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -31418,6 +31424,608 @@
         ]
       },
       {
+        "id": "FID-001",
+        "kind": "inbox-entry",
+        "title": "Adopt the reference clock contract for Phase 0.6: tick samples, tock commits",
+        "status": "deferred (owner, 2026-09-19: \"they need to wait until other surfaces have caught up first\" — revisit when the surfaces epic #142 exits)",
+        "source": "docs/harness/fidelity-inbox.md:34"
+      },
+      {
+        "id": "FID-002",
+        "kind": "inbox-entry",
+        "title": "A chip *instance* model with clocked pins, before the one-engine lowering (#190)",
+        "status": "deferred (owner, 2026-09-19: \"they need to wait until other surfaces have caught up first\" — revisit when the surfaces epic #142 exits)",
+        "source": "docs/harness/fidelity-inbox.md:51"
+      },
+      {
+        "id": "FID-003",
+        "kind": "inbox-entry",
+        "title": "Roadmap corrections where the text contradicts the oracle or the code",
+        "status": "deferred (owner, 2026-09-19: \"they need to wait until other surfaces have caught up first\" — revisit when the surfaces epic #142 exits)",
+        "source": "docs/harness/fidelity-inbox.md:68"
+      },
+      {
+        "id": "FID-004",
+        "kind": "inbox-entry",
+        "title": "\"Below the NAND\" as three engine tiers; first step a delay-model engine",
+        "status": "deferred (owner, 2026-09-19: \"they need to wait until other surfaces have caught up first\" — revisit when the surfaces epic #142 exits)",
+        "source": "docs/harness/fidelity-inbox.md:85"
+      },
+      {
+        "id": "FID-005",
+        "kind": "inbox-entry",
+        "title": "Honest scale and performance budgets for 0.6/0.7",
+        "status": "deferred (owner, 2026-09-19: \"they need to wait until other surfaces have caught up first\" — revisit when the surfaces epic #142 exits)",
+        "source": "docs/harness/fidelity-inbox.md:102"
+      },
+      {
+        "id": "FID-006",
+        "kind": "inbox-entry",
+        "title": "The public HDL reference lists the three accepted builtin forms and who accepts each",
+        "status": "filed (#263)",
+        "source": "docs/harness/fidelity-inbox.md:119"
+      },
+      {
+        "id": "FID-007",
+        "kind": "inbox-entry",
+        "title": "Phase 0.6 accepts `CLOCKED` after all three builtin forms",
+        "status": "filed (#177)",
+        "source": "docs/harness/fidelity-inbox.md:136"
+      },
+      {
+        "id": "FID-008",
+        "kind": "inbox-entry",
+        "title": "An acceptance-parity corpus: each HDL shape carries the reference's verdict and is asserted against HACER's readers",
+        "status": "filed (#811)",
+        "source": "docs/harness/fidelity-inbox.md:154"
+      },
+      {
+        "id": "FID-009",
+        "kind": "inbox-entry",
+        "title": "Literals become sources: a constant driver kind for `true` and `false`",
+        "status": "filed (#814)",
+        "source": "docs/harness/fidelity-inbox.md:175"
+      },
+      {
+        "id": "FID-010",
+        "kind": "inbox-entry",
+        "title": "`compileHDL` refuses a part that writes a chip input, and a chip built from itself",
+        "status": "filed (#378), closed by PR #740",
+        "source": "docs/harness/fidelity-inbox.md:192"
+      },
+      {
+        "id": "FID-011",
+        "kind": "inbox-entry",
+        "title": "Name the unconnected-input divergence where the learner meets it, and offer to bind unwired inputs to `false`",
+        "status": "filed (#813)",
+        "source": "docs/harness/fidelity-inbox.md:200"
+      },
+      {
+        "id": "FID-012",
+        "kind": "inbox-entry",
+        "title": "The HDL parser reads optional `IN` and `OUT` lists, as the reference does",
+        "status": "filed (#742)",
+        "source": "docs/harness/fidelity-inbox.md:222"
+      },
+      {
+        "id": "FID-013",
+        "kind": "inbox-entry",
+        "title": "#722 gains the constructs the export prints that the reference refuses",
+        "status": "filed (#722)",
+        "source": "docs/harness/fidelity-inbox.md:230"
+      },
+      {
+        "id": "FID-014",
+        "kind": "inbox-entry",
+        "title": "Name a part cycle at compile time once user HDL is registered at runtime",
+        "status": "filed (#816)",
+        "source": "docs/harness/fidelity-inbox.md:242"
+      },
+      {
+        "id": "FID-015",
+        "kind": "inbox-entry",
+        "title": "Learner-facing compile errors use the reference's words and carry the line",
+        "status": "filed (#820)",
+        "source": "docs/harness/fidelity-inbox.md:259"
+      },
+      {
+        "id": "FID-016",
+        "kind": "inbox-entry",
+        "title": "`compileSpec` re-checks the wire shape, follows `undriven` through an alias, and names its engine dependence",
+        "status": "filed (#378), closed by PR #744",
+        "source": "docs/harness/fidelity-inbox.md:277"
+      },
+      {
+        "id": "FID-017",
+        "kind": "inbox-entry",
+        "title": "Out-of-range slices are refused on the HDL and spec paths, as the reference refuses them",
+        "status": "filed (#371), closed by PR #747",
+        "source": "docs/harness/fidelity-inbox.md:285"
+      },
+      {
+        "id": "FID-018",
+        "kind": "inbox-entry",
+        "title": "`compileSpec` refuses a spec whose registered part does not compile, naming the chain",
+        "status": "filed (#821)",
+        "source": "docs/harness/fidelity-inbox.md:293"
+      },
+      {
+        "id": "FID-019",
+        "kind": "inbox-entry",
+        "title": "`printSpec` refuses a document in which a driverless net shares its id with a driven net",
+        "status": "filed (#823)",
+        "source": "docs/harness/fidelity-inbox.md:310"
+      },
+      {
+        "id": "FID-020",
+        "kind": "inbox-entry",
+        "title": "#338 lists the narrow-first multi-driven OUT as an expected disagreement",
+        "status": "declined (inbox panel, #791: already carried by #811's corpus, which pins both part orders as intended under R343; #338's official-vector run never meets the shape)",
+        "source": "docs/harness/fidelity-inbox.md:327"
+      },
+      {
+        "id": "FID-021",
+        "kind": "inbox-entry",
+        "title": "A strict acceptance mode for the grading path",
+        "status": "filed (#840)",
+        "source": "docs/harness/fidelity-inbox.md:344"
+      },
+      {
+        "id": "FID-022",
+        "kind": "inbox-entry",
+        "title": "The `nand2tetris` dialect prints one sliced buffer per alias run, not one `Or` per bit",
+        "status": "filed (#844)",
+        "source": "docs/harness/fidelity-inbox.md:365"
+      },
+      {
+        "id": "FID-023",
+        "kind": "inbox-entry",
+        "title": "Amend FID-019: pin the disjoint-bit export gap, and make the import's consumers compile before they print or save",
+        "status": "filed (#823), criterion 1 landed with #860 (PR #911 issuecomment-6332719109)",
+        "source": "docs/harness/fidelity-inbox.md:386"
+      },
+      {
+        "id": "FID-024",
+        "kind": "inbox-entry",
+        "title": "ADR-0020 §10 records R837's loop granularity and names where it overapproximates",
+        "status": "filed (#846)",
+        "source": "docs/harness/fidelity-inbox.md:408"
+      },
+      {
+        "id": "FID-025",
+        "kind": "inbox-entry",
+        "title": "The not-connected refusal fires only for a pin no connection names, so a pin bound only out of range gets the reference's one refusal",
+        "status": "filed (#882)",
+        "source": "docs/harness/fidelity-inbox.md:428"
+      },
+      {
+        "id": "FID-026",
+        "kind": "inbox-entry",
+        "title": "Builtins-first matches the reference only over HACER's builtin names: #206 states what a part named after one of the reference's other 27 builtins resolves to",
+        "status": "filed (#901)",
+        "source": "docs/harness/fidelity-inbox.md:451"
+      },
+      {
+        "id": "FID-027",
+        "kind": "inbox-entry",
+        "title": "Amend FID-026: since #821 the lookup order also decides whether `compileSpec` refuses, so its pinned test adds a broken part under a reference builtin name",
+        "status": "filed (#901)",
+        "source": "docs/harness/fidelity-inbox.md:475"
+      },
+      {
+        "id": "FID-028",
+        "kind": "inbox-entry",
+        "title": "A registered definition must agree with its source: refuse one whose name or pins differ from its HDL's or its document's",
+        "status": "filed (#903)",
+        "source": "docs/harness/fidelity-inbox.md:499"
+      },
+      {
+        "id": "FID-029",
+        "kind": "inbox-entry",
+        "title": "A literal on a part pin wider than 16 bits: decide all ones or the reference's 16, pin it, and record it",
+        "status": "filed (#905)",
+        "source": "docs/harness/fidelity-inbox.md:522"
+      },
+      {
+        "id": "FID-030",
+        "kind": "inbox-entry",
+        "title": "The combinational-cycle refusal carries a line, as the reference's `Looping wire` and `Circular pin dependency` do",
+        "status": "filed (#906)",
+        "source": "docs/harness/fidelity-inbox.md:548"
+      },
+      {
+        "id": "FID-031",
+        "kind": "inbox-entry",
+        "title": "Grading names the reference's first cause when an earlier part or wire has a per-part cause the check does not model",
+        "status": "filed (#909)",
+        "source": "docs/harness/fidelity-inbox.md:575"
+      },
+      {
+        "id": "FID-032",
+        "kind": "inbox-entry",
+        "title": "A `BUILTIN` body declares the builtin's own pins: refuse a source whose `IN` or `OUT` differ from the builtin it names",
+        "status": "filed (#919)",
+        "source": "docs/harness/fidelity-inbox.md:604"
+      },
+      {
+        "id": "FID-033",
+        "kind": "inbox-entry",
+        "title": "#722 gains an unsliced wide `true` on a part whose chip the export's registry lacks, and §1.10.9 says the web IDE reads 16 bits there",
+        "status": "proposed",
+        "source": "docs/harness/fidelity-inbox.md:633"
+      },
+      {
+        "id": "FID-034",
+        "kind": "inbox-entry",
+        "title": "A chip that names a pin twice within `IN` or within `OUT` is refused on the spec and engine paths, as the web IDE refuses it, and a name shared by `IN` and `OUT` gets one decided reading",
+        "status": "proposed",
+        "source": "docs/harness/fidelity-inbox.md:659"
+      },
+      {
+        "id": "FID-035",
+        "kind": "inbox-entry",
+        "title": "Before #206 registers user chips, the grading path and the app registry hold one builtin set, or ADR-0020 states the split and a test pins it",
+        "status": "proposed",
+        "source": "docs/harness/fidelity-inbox.md:699"
+      },
+      {
+        "id": "FID-036",
+        "kind": "inbox-entry",
+        "title": "Project 2's plan text says what runs: #177's binding criterion, its real prerequisites, and the phase page's Project 2 lines",
+        "status": "proposed",
+        "source": "docs/harness/fidelity-inbox.md:723"
+      },
+      {
+        "id": "FID-037",
+        "kind": "inbox-entry",
+        "title": "A `.tst` `set` whose value does not fit its pin gets one decided reading, and the output row prints the value the chip evaluated",
+        "status": "proposed",
+        "source": "docs/harness/fidelity-inbox.md:752"
+      },
+      {
+        "id": "FID-038",
+        "kind": "inbox-entry",
+        "title": "Where the three reference graders disagree on a `.cmp` line, ADR-0020 §1.11 rule 5 names the one HACER follows and a test pins it",
+        "status": "proposed",
+        "source": "docs/harness/fidelity-inbox.md:785"
+      },
+      {
+        "id": "HRN-001",
+        "kind": "inbox-entry",
+        "title": "`backlog.mjs ready` flags an issue that a merged PR already references, so \"already delivered\" is found at pick time",
+        "status": "filed (#702), closed by PR #711 on 2026-10-15",
+        "source": "docs/harness/harness-inbox.md:431"
+      },
+      {
+        "id": "HRN-002",
+        "kind": "inbox-entry",
+        "title": "`backlog.mjs claim` prints what changed under the issue's \"Files likely touched\" since the issue was written",
+        "status": "filed (#703), closed by PR #716 on 2026-10-15",
+        "source": "docs/harness/harness-inbox.md:457"
+      },
+      {
+        "id": "HRN-003",
+        "kind": "inbox-entry",
+        "title": "L055 is due a mechanism: junction test fixtures are built through the store's own gesture",
+        "status": "filed (#704), closed by PR #718 on 2026-10-15",
+        "source": "docs/harness/harness-inbox.md:487"
+      },
+      {
+        "id": "HRN-004",
+        "kind": "inbox-entry",
+        "title": "`scripts/merge-on-green.mjs` ends with one greppable outcome line",
+        "status": "filed (#705), closed by PR #709 on 2026-10-15",
+        "source": "docs/harness/harness-inbox.md:512"
+      },
+      {
+        "id": "HRN-005",
+        "kind": "inbox-entry",
+        "title": "Measure the four numbers or retire two of them: tokens and owner minutes have no source",
+        "status": "filed (#850)",
+        "source": "docs/harness/harness-inbox.md:543"
+      },
+      {
+        "id": "HRN-006",
+        "kind": "inbox-entry",
+        "title": "Say who applies `overturned`, and apply it to the PASS whose defect a later PR fixed",
+        "status": "filed (#852)",
+        "source": "docs/harness/harness-inbox.md:565"
+      },
+      {
+        "id": "HRN-007",
+        "kind": "inbox-entry",
+        "title": "Align the concurrent-subagent cap with the owner's rulings: 4 in config, 2–3 in practice",
+        "status": "filed (#857)",
+        "source": "docs/harness/harness-inbox.md:581"
+      },
+      {
+        "id": "HRN-008",
+        "kind": "inbox-entry",
+        "title": "Register the `hacer-*` agent types where sessions start: the parent workspace",
+        "status": "filed (#871), with #870 as the owner's one `ln -s` (R865)",
+        "source": "docs/harness/harness-inbox.md:597"
+      },
+      {
+        "id": "HRN-009",
+        "kind": "inbox-entry",
+        "title": "Run the retro at each coordinator run's close, not every 5 merges",
+        "status": "filed (#873)",
+        "source": "docs/harness/harness-inbox.md:611"
+      },
+      {
+        "id": "HRN-010",
+        "kind": "inbox-entry",
+        "title": "Each worktree gets its own scratch folder, printed when it is made, and PR bodies go through it",
+        "status": "filed (#881)",
+        "source": "docs/harness/harness-inbox.md:625"
+      },
+      {
+        "id": "HRN-011",
+        "kind": "inbox-entry",
+        "title": "`backlog.mjs tier <pr>` gives the verifier's tier from the PR's paths, and Mission Control lists a verdict given on a cheaper tier",
+        "status": "filed (#884)",
+        "source": "docs/harness/harness-inbox.md:659"
+      },
+      {
+        "id": "HRN-012",
+        "kind": "inbox-entry",
+        "title": "`merge-on-green` reports a missing `workflow` token scope before it touches a PR that changes `.github/workflows/`",
+        "status": "filed (#883)",
+        "source": "docs/harness/harness-inbox.md:697"
+      },
+      {
+        "id": "HRN-013",
+        "kind": "inbox-entry",
+        "title": "`backlog.mjs next` prints each workflow failing on `main`, so a broken release is seen at the next pick",
+        "status": "filed (#888)",
+        "source": "docs/harness/harness-inbox.md:730"
+      },
+      {
+        "id": "HRN-014",
+        "kind": "inbox-entry",
+        "title": "`run-prs` says when its `--to` is still in the future, so a record's merge count can be reproduced",
+        "status": "filed (#892)",
+        "source": "docs/harness/harness-inbox.md:767"
+      },
+      {
+        "id": "HRN-015",
+        "kind": "inbox-entry",
+        "title": "Write the coordinator's `risk:2` `agent-ready` practice into the queue-up rule, or stop it (R816)",
+        "status": "filed (#893)",
+        "source": "docs/harness/harness-inbox.md:796"
+      },
+      {
+        "id": "HRN-016",
+        "kind": "inbox-entry",
+        "title": "The fortnightly process review has not run since 2026-09-26: print when it is due, and give it default reviewers",
+        "status": "filed (#895)",
+        "source": "docs/harness/harness-inbox.md:827"
+      },
+      {
+        "id": "HRN-017",
+        "kind": "inbox-entry",
+        "title": "Split a rerun query that hits the API's 1,000-run cap, as 2026-10-15 did",
+        "status": "filed (#898)",
+        "source": "docs/harness/harness-inbox.md:850"
+      },
+      {
+        "id": "HRN-018",
+        "kind": "inbox-entry",
+        "title": "A second coordinator collides in four places that nothing guards: allow one only with guards, or say there is one",
+        "status": "filed (#955)",
+        "source": "docs/harness/harness-inbox.md:865"
+      },
+      {
+        "id": "HRN-019",
+        "kind": "inbox-entry",
+        "title": "`merge-on-green` rebase-merges a test-only PR whose red commit fails on purpose, against the implementer brief's one-commit rule",
+        "status": "filed (#958)",
+        "source": "docs/harness/harness-inbox.md:907"
+      },
+      {
+        "id": "HRN-020",
+        "kind": "inbox-entry",
+        "title": "A PR's `Decisions:` line takes only decision ids or a bare `none`, so the inbox ids and the prose builders write make `lineage parse --github` report it malformed",
+        "status": "filed (#1049)",
+        "source": "docs/harness/harness-inbox.md:939"
+      },
+      {
+        "id": "HRN-021",
+        "kind": "inbox-entry",
+        "title": "`merge-on-green` refuses a PR that has no `## Verifier verdict: PASS` the collector can read",
+        "status": "filed (#1050)",
+        "source": "docs/harness/harness-inbox.md:982"
+      },
+      {
+        "id": "HRN-022",
+        "kind": "inbox-entry",
+        "title": "A test that runs a child process synchronously names its own limits, so a loaded laptop stops failing it",
+        "status": "filed (#1051)",
+        "source": "docs/harness/harness-inbox.md:1020"
+      },
+      {
+        "id": "HRN-023",
+        "kind": "inbox-entry",
+        "title": "ADR-0018's fidelity review before a core merge was waived 14 times by ruling in one run: write the waiver into the ADR, or stop waiving",
+        "status": "filed (#1057)",
+        "source": "docs/harness/harness-inbox.md:1059"
+      },
+      {
+        "id": "HRN-024",
+        "kind": "inbox-entry",
+        "title": "A defect the verifier reproduces in the PR's own new lines passes as a nit: say when it blocks, and whether that PASS can be overturned",
+        "status": "filed (#1069)",
+        "source": "docs/harness/harness-inbox.md:1095"
+      },
+      {
+        "id": "HRN-025",
+        "kind": "inbox-entry",
+        "title": "Four standing rules the 2026-10-21 run applied are not in the committed briefs: R865 and R868 contradict `inbox-panel-brief.md`, and L068 and L074 are in no brief",
+        "status": "filed (#1052)",
+        "source": "docs/harness/harness-inbox.md:1133"
+      },
+      {
+        "id": "HRN-026",
+        "kind": "inbox-entry",
+        "title": "README says dispatch stops while the meter will not read, and the 2026-10-21 run dispatched on estimates twice: restate the rule as practised, or follow it",
+        "status": "declined (inbox panel, #930: option (b), README's rule stands and dispatch stops while the meter will not read; both cited failures were browser reads, which R891's status-line capture replaced, and option (a)'s estimate does not advance while the meter is dark)",
+        "source": "docs/harness/harness-inbox.md:1159"
+      },
+      {
+        "id": "HRN-027",
+        "kind": "inbox-entry",
+        "title": "Tokens per merged PR leave out every `run-reviews` session, which README's rule says makes the figure `unmeasured`: count them, or name them outside it",
+        "status": "proposed",
+        "source": "docs/harness/harness-inbox.md:1185"
+      },
+      {
+        "id": "HRN-028",
+        "kind": "inbox-entry",
+        "title": "`.husky/pre-commit` stops at its first failing command, so a failing typecheck blocks the commit (L077)",
+        "status": "proposed",
+        "source": "docs/harness/harness-inbox.md:1214"
+      },
+      {
+        "id": "HRN-029",
+        "kind": "inbox-entry",
+        "title": "README § *Budgets* disagrees with four rulings the 2026-10-22 runs practised: the agent cap, what it counts, where the meter is read, and where a run stops",
+        "status": "proposed",
+        "source": "docs/harness/harness-inbox.md:1251"
+      },
+      {
+        "id": "HRN-030",
+        "kind": "inbox-entry",
+        "title": "A second close on one date appends to the dated record, which the retro trigger cannot see; and two orients passed a due retro",
+        "status": "proposed",
+        "source": "docs/harness/harness-inbox.md:1290"
+      },
+      {
+        "id": "HRN-031",
+        "kind": "inbox-entry",
+        "title": "The ledger took no row in two runs whose records name eleven things that went wrong or slow: ledger §3 at close, or make §3 the ledger's input",
+        "status": "filed (#1073)",
+        "source": "docs/harness/harness-inbox.md:1321"
+      },
+      {
+        "id": "HRN-032",
+        "kind": "inbox-entry",
+        "title": "`inbox.mjs set` writes a status with its note, as the file's grammar already reads it, so a decided status needs no hand edit",
+        "status": "filed (#1074)",
+        "source": "docs/harness/harness-inbox.md:1355"
+      },
+      {
+        "id": "HRN-033",
+        "kind": "inbox-entry",
+        "title": "The differential grades too: HACER's grading of each vector must pass or fail as the reference does, so a divergence such as D1 fails `test:differential`",
+        "status": "filed (#1075)",
+        "source": "docs/harness/harness-inbox.md:1393"
+      },
+      {
+        "id": "JDG-001",
+        "kind": "inbox-entry",
+        "title": "May #907 (`sev:critical`, `bot-filed`) be made `agent-ready`, and may the judge so label any `bot-filed` bug the loop measured from its own code?",
+        "status": "filed (#907), option B: the judge alone labels a loop-measured bot-filed issue, as R889 wrote it; the wider rule declined; docs aligned by #977",
+        "source": "docs/harness/judge-inbox.md:31"
+      },
+      {
+        "id": "JDG-002",
+        "kind": "inbox-entry",
+        "title": "Keep an inbox panel per entry (R844), or one panel per run for HRN entries plus a cap on harness builds while product work is pickable?",
+        "status": "filed (#978)",
+        "source": "docs/harness/judge-inbox.md:73"
+      },
+      {
+        "id": "JDG-003",
+        "kind": "inbox-entry",
+        "title": "How does the loop start without the owner, and how does #257 get its cloud browser run: connect GitHub to his Claude account, a local scheduled start, or owner-started runs only?",
+        "status": "declined (owner override, R903 and R904: the loop starts only when the owner starts it; 3D browser QA goes to the grok-bot queue; #980 and #981 closed)",
+        "source": "docs/harness/judge-inbox.md:109"
+      },
+      {
+        "id": "JDG-004",
+        "kind": "inbox-entry",
+        "title": "Does the spine move before phase C: a fidelity verdict on epic #139 next run, then Project 2's first slice pulled forward under `project:foundation`?",
+        "status": "filed (#984), with #982 (the fidelity verdict it waits on), #985 and #983; A bounded by the judge on #970",
+        "source": "docs/harness/judge-inbox.md:146"
+      },
+      {
+        "id": "JDG-005",
+        "kind": "inbox-entry",
+        "title": "Is #801 (`sev:high`, an unsaved circuit is lost on reload) moved to `project:bugs` and pulled forward under `project:foundation`?",
+        "status": "filed (#801), A bounded by the judge on #971",
+        "source": "docs/harness/judge-inbox.md:182"
+      },
+      {
+        "id": "JDG-006",
+        "kind": "inbox-entry",
+        "title": "Is the `differential` CI job made a required check on `main`?",
+        "status": "decided (require differential), owner action: #993, add differential to the required status checks of the main-rules ruleset; the in-repo half is #994",
+        "source": "docs/harness/judge-inbox.md:221"
+      },
+      {
+        "id": "JDG-007",
+        "kind": "inbox-entry",
+        "title": "Does a plan approved by the panel or the judge count as \"owner-approved\" in the queue-up rule's third `risk:2` exception (#893)?",
+        "status": "filed (#992)",
+        "source": "docs/harness/judge-inbox.md:252"
+      },
+      {
+        "id": "JDG-008",
+        "kind": "inbox-entry",
+        "title": "May #950 (Mission Control's conformance count, S3) be built as one PR though `mission-control/src/snapshot.ts` has 21 direct importers, one over the threshold?",
+        "status": "filed (#950)",
+        "source": "docs/harness/judge-inbox.md:284"
+      },
+      {
+        "id": "JDG-009",
+        "kind": "inbox-entry",
+        "title": "Is #889 (`risk:2`, `wt-new scratch` made private on a shared Linux `/tmp`) made `agent-ready`, or declined as not relevant on a single-user macOS laptop?",
+        "status": "declined (judge, #975: option B, not relevant while every host that runs wt-new is single-user; #889 closed as not planned, with a reopen condition)",
+        "source": "docs/harness/judge-inbox.md:316"
+      },
+      {
+        "id": "JDG-010",
+        "kind": "inbox-entry",
+        "title": "Is the tuned refactor-PR test rule (#942) adopted, so it becomes `agent-ready` when #941 lands?",
+        "status": "filed (#942)",
+        "source": "docs/harness/judge-inbox.md:347"
+      },
+      {
+        "id": "JDG-011",
+        "kind": "inbox-entry",
+        "title": "May D1 (#1006) and D2 (#1007), the two Project 2 oracle divergences the fidelity review measured, be made `agent-ready` and built ahead of the slices they block?",
+        "status": "filed (#1006), with #1007; A by the judge on #1011",
+        "source": "docs/harness/judge-inbox.md:377"
+      },
+      {
+        "id": "JDG-012",
+        "kind": "inbox-entry",
+        "title": "Is #1003 (autosave restore reports a cycle, a fully dropped slot and a non-object slot; `risk:2`, legacy code) built under R898's exception, or declined until N.7 (#382) owns autosave?",
+        "status": "filed (#1003), B bounded by the judge on #1012",
+        "source": "docs/harness/judge-inbox.md:399"
+      },
+      {
+        "id": "JDG-013",
+        "kind": "inbox-entry",
+        "title": "Is #1017 (`hacer run-tst` prints an output-list header that comes after a `!`; `bot-filed`, `risk:1`) made `agent-ready`?",
+        "status": "filed (#1017), A widened to the load-after-! check by the judge on #1039",
+        "source": "docs/harness/judge-inbox.md:421"
+      },
+      {
+        "id": "JDG-014",
+        "kind": "inbox-entry",
+        "title": "Is #1018 (a `.cmp` header is never graded, and a `.cmp` shorter than the output list passes; `bot-filed`, `risk:1`) made `agent-ready`, with the two behaviours as separate criteria?",
+        "status": "filed (#1018), A amended by the judge on #1040",
+        "source": "docs/harness/judge-inbox.md:443"
+      },
+      {
+        "id": "JDG-015",
+        "kind": "inbox-entry",
+        "title": "Is #1058 (`hacer test`, `testChip` and the MCP `hacer_hdl` tool grade `.cmp` cells as guessed numbers, not as text; `bot-filed`, `sev:high`, `risk:1`) made `agent-ready`?",
+        "status": "filed (#1058), A amended by the judge on #1067; blocked by #1055",
+        "source": "docs/harness/judge-inbox.md:465"
+      },
+      {
         "id": "L001",
         "kind": "ledger-row",
         "date": "2026-09-18",
@@ -31955,6 +32563,27 @@
         "date": "2026-10-22",
         "title": "Two builders reported that the pre-commit `pnpm run typecheck` did not block a commit: #919's builder (around 05:22Z) and #773's builder (at 10:59Z). Not reproduced: husky's generated runner script runs the hook with `sh -e`, so a failing `pnpm run typecheck` should stop the commit. Reported twice, unproven",
         "source": "docs/harness/ledger.md:92"
+      },
+      {
+        "id": "PRD-001",
+        "kind": "inbox-entry",
+        "title": "Decide what HACER is on a phone: a read-only viewer whose panels open as sheets, or desktop-only with a notice",
+        "status": "filed (#879)",
+        "source": "docs/harness/product-inbox.md:33"
+      },
+      {
+        "id": "PRD-002",
+        "kind": "inbox-entry",
+        "title": "First-run guidance for the declared app: teach spec → render → pins → test, and remember the dismissal",
+        "status": "deferred (inbox panel, #808: until a Phase C.1 default-switch issue is filed under #318)",
+        "source": "docs/harness/product-inbox.md:55"
+      },
+      {
+        "id": "PRD-003",
+        "kind": "inbox-entry",
+        "title": "Add the first review's product criteria to N.11's shell: every control named, one icon per job, destructive commands undoable, no placeholders",
+        "status": "filed (#386)",
+        "source": "docs/harness/product-inbox.md:72"
       }
     ]
   }
