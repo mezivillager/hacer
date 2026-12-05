@@ -27,31 +27,44 @@ function chainRoot(callee) {
   }
 }
 
-function collectNames(sf) {
-  const helpers = new Map()
-  const values = new Map()
+const SCOPES = new Set([ts.SyntaxKind.SourceFile, ts.SyntaxKind.Block, ts.SyntaxKind.ModuleBlock, ts.SyntaxKind.CaseBlock,
+  ts.SyntaxKind.ForStatement, ts.SyntaxKind.ForOfStatement, ts.SyntaxKind.ForInStatement])
+const scopeOf = (node) => (SCOPES.has(node.kind) ? node : scopeOf(node.parent))
+
+/** Every name a scope declares: a helper (a function), a value (any other initializer) or a parameter, which shadows. */
+function collectDeclarations(sf) {
+  const scopes = new Map()
   const syncAliases = new Map()
-  // Names, not scopes: every helper declared under a name is followed, so two scopes' `run` over-report, never hide.
-  const addHelper = (name, node) => helpers.set(name, [...(helpers.get(name) ?? []), node])
+  const declare = (scope, name, entry) => scopes.set(scope, (scopes.get(scope) ?? new Map()).set(name, entry))
   const visit = (node) => {
-    if (ts.isFunctionDeclaration(node) && node.name && node.body) addHelper(node.name.text, node)
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
-      if (isFunction(node.initializer)) addHelper(node.name.text, node.initializer)
-      else values.set(node.name.text, node.initializer)
+    if (ts.isFunctionDeclaration(node) && node.name && node.body) declare(scopeOf(node.parent), node.name.text, { helper: node })
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
+      const init = node.initializer
+      declare(scopeOf(node.parent), node.name.text, init && isFunction(init) ? { helper: init } : { value: init })
     }
+    if (ts.isParameter(node) && ts.isIdentifier(node.name)) declare(node.parent, node.name.text, {})
     if (ts.isImportSpecifier(node) && SYNC_CALLS.has((node.propertyName ?? node.name).text)) {
       syncAliases.set(node.name.text, (node.propertyName ?? node.name).text)
     }
     ts.forEachChild(node, visit)
   }
   visit(sf)
-  return { helpers, values, syncAliases }
+  /** The nearest declaration of `identifier` in a scope enclosing it. */
+  const resolve = (identifier) => {
+    for (let node = identifier.parent; node; node = node.parent) {
+      const found = scopes.get(node)?.get(identifier.text)
+      if (found) return found
+    }
+    return {}
+  }
+  return { resolve, syncAliases }
 }
 
 export function findTimeoutGaps(source, fileName = 'file.test.ts') {
   const sf = ts.createSourceFile(fileName, String(source), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
-  const { helpers, values, syncAliases } = collectNames(sf)
+  const { resolve, syncAliases } = collectDeclarations(sf)
   const lineOf = (node) => sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1
+  const helperOf = (expr) => (ts.isIdentifier(expr) ? resolve(expr).helper : undefined)
 
   const syncName = (call) => {
     const callee = call.expression
@@ -60,7 +73,8 @@ export function findTimeoutGaps(source, fileName = 'file.test.ts') {
   }
   const hasTimeout = (expr, seen = new Set()) => {
     if (ts.isParenthesizedExpression(expr) || ts.isAsExpression(expr) || ts.isSatisfiesExpression(expr)) return hasTimeout(expr.expression, seen)
-    if (ts.isIdentifier(expr) && values.has(expr.text) && !seen.has(expr.text)) return hasTimeout(values.get(expr.text), seen.add(expr.text))
+    const value = ts.isIdentifier(expr) ? resolve(expr).value : undefined
+    if (value && !seen.has(value)) return hasTimeout(value, seen.add(value))
     if (!ts.isObjectLiteralExpression(expr)) return false
     return expr.properties.some((prop) => (ts.isSpreadAssignment(prop) ? hasTimeout(prop.expression, seen) : prop.name?.getText(sf) === 'timeout'))
   }
@@ -69,28 +83,26 @@ export function findTimeoutGaps(source, fileName = 'file.test.ts') {
   const reachCache = new Map()
   /** Whether `node` runs a synchronous child call, itself or through a same-file helper. */
   const reaches = (node, active = new Set()) => {
+    if (reachCache.has(node)) return reachCache.get(node)
+    if (active.has(node)) return false
+    active.add(node)
     let found = false
     const visit = (child) => {
       if (found) return
       if (ts.isCallExpression(child)) {
-        if (syncName(child)) found = true
-        else if (ts.isIdentifier(child.expression) && helpers.has(child.expression.text)) found = reachesHelper(child.expression.text, active)
+        const helper = helperOf(child.expression)
+        found = Boolean(syncName(child)) || (helper !== undefined && reaches(helper, active))
       }
       if (!found) ts.forEachChild(child, visit)
     }
     visit(node)
+    active.delete(node)
+    reachCache.set(node, found)
     return found
-  }
-  const reachesHelper = (name, active) => {
-    if (reachCache.has(name)) return reachCache.get(name)
-    if (active.has(name)) return false
-    const result = helpers.get(name).some((helper) => reaches(helper, new Set(active).add(name)))
-    reachCache.set(name, result)
-    return result
   }
 
   const isLimit = (arg) =>
-    !isFunction(arg) && !(ts.isIdentifier(arg) && helpers.has(arg.text)) && (!ts.isObjectLiteralExpression(arg) || hasTimeout(arg))
+    !isFunction(arg) && !helperOf(arg) && (!ts.isObjectLiteralExpression(arg) || hasTimeout(arg))
   const blocks = []
   const walk = (node, limited) => {
     if (ts.isCallExpression(node)) {
@@ -102,8 +114,8 @@ export function findTimeoutGaps(source, fileName = 'file.test.ts') {
       const rest = isTest || SUITES.has(root) ? node.arguments.slice(1) : node.arguments
       const ownLimit = (isTest || isHook || SUITES.has(root)) && rest.some(isLimit)
       if ((isTest || isHook) && !limited && !ownLimit) {
-        const body = rest.find((arg) => isFunction(arg) || (ts.isIdentifier(arg) && helpers.has(arg.text)))
-        const runs = body && (ts.isIdentifier(body) ? reachesHelper(body.text, new Set()) : reaches(body))
+        const body = rest.map((arg) => (isFunction(arg) ? arg : helperOf(arg))).find(Boolean)
+        const runs = body && reaches(body)
         const title = node.arguments[0]
         const label = isHook ? root : title && ts.isStringLiteralLike(title) ? title.text : (title?.getText(sf) ?? root)
         if (runs) blocks.push({ kind: isTest ? 'test' : 'hook', name: label, line: lineOf(node) })
