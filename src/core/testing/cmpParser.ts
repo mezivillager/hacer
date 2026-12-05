@@ -10,12 +10,15 @@ export interface CmpColumn {
 export interface CmpRow {
   /** The numeric values for each column, parsed appropriately. */
   values: number[]
+  cells: string[]
+  line: number
 }
 
 /** A structured representation of a fully parsed .cmp file. */
 export interface CmpFile {
   /** The ordered list of columns found in the .cmp file header. */
   columns: CmpColumn[]
+  header: string[]
   /** The list of expected data rows. */
   rows: CmpRow[]
 }
@@ -165,7 +168,7 @@ export function parseCmp(source: string): CmpParseResult {
     }
 
     if (rowValid) {
-      rows.push({ values })
+      rows.push({ values, cells: [], line: 0 })
     }
   }
 
@@ -173,7 +176,7 @@ export function parseCmp(source: string): CmpParseResult {
     return { success: false, errors }
   }
 
-  return { success: true, file: { columns, rows } }
+  return { success: true, file: { columns, header: [], rows } }
 }
 
 /**
