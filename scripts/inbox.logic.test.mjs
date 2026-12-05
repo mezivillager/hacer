@@ -107,6 +107,15 @@ describe('parseInbox', () => {
       expect(() => harnessWith(hrnEntry('010', `- **Review:** ${value}\n`)), JSON.stringify(value)).toThrow(/HRN-010/)
     }
   })
+
+  it('a CRLF inbox reads Review: own and refuses any other value', () => {
+    const crlf = (...entries) => parseInbox((recordedText('HRN') + entries.join('')).replaceAll('\n', '\r\n'), inboxOf('HRN'))
+    expect(crlf(hrnEntry('010', '- **Review:** own\n'), hrnEntry('011')).entries.map((entry) => entry.ownReview))
+      .toEqual([...Array(9).fill(false), true, false])
+    for (const value of ['Own', 'batch', '', 'own (a gate)']) {
+      expect(() => crlf(hrnEntry('010', `- **Review:** ${value}\n`)), JSON.stringify(value)).toThrow(/HRN-010/)
+    }
+  })
 })
 
 describe('listEntries and entryStatus', () => {
