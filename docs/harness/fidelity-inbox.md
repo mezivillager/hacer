@@ -781,3 +781,27 @@ A `.tst` `set` whose value does not fit its pin has one reading on the grading p
 `pnpm exec vitest run --project node src/core/testing src/cli --maxWorkers=3 && pnpm run test:differential`
 ## Blocked by
 —
+
+### FID-038 · Where the three reference graders disagree on a `.cmp` line, ADR-0020 §1.11 rule 5 names the one HACER follows and a test pins it
+- **Date:** 2026-12-05 · **Target epic:** #139 spine
+- **Status:** proposed
+- **Why:** PR #1102 (#1058, JDG-015) grades a `.cmp` line as text, cell by cell, with the web IDE's UI as the oracle for `*`. Read 2026-12-05, the three graders a learner may meet disagree on two shapes that no vendored vector holds:
+  - **The book's Java tools** compare each line as a template: equal length, and a `*` matches any *single character* (`HackController.compareLineWithTemplate`, `HackPackage/src/main/java/Hack/Controller/HackController.java:683-700`, mirror `github.com/itoshkov/nand2tetris-emu` at `399e449`, fetched 2026-12-05). A line read from the `.cmp` is compared as it stands, so a blank or indented line fails.
+  - **The web IDE's runner** passes only on `out.trim() === cmp.trim()` (`../web-ide/simulator/src/projects/runner.ts:108`): no wildcard, and a blank line, an indented line or a CRLF line inside the file fails.
+  - **The web IDE's UI** compares cell by cell, a cell that is all `*` after trimming matching any cell (`../web-ide/components/src/compare.ts:47`), on cells its CMP grammar reads; the grammar skips whitespace between lines and takes `\r\n` (`../web-ide/simulator/src/languages/grammars/cmp.ohm`, `base.ohm:37`).
+  - HACER after #1102 takes the UI's reading on both: a `*` cell of any width matches (`src/core/testing/engine.ts`, `matches`), and `parseCmp` drops blank lines and trims each line outside its pipes (`src/core/testing/cmpParser.ts`, unchanged by #1102). So `|*|` against a printed `|     10 |`, and a blank or indented line mid-`.cmp`, pass in HACER and in the UI and fail in the Java tools and the runner.
+  - No vendored vector reaches either: `conformance/vectors/05/CPU.cmp` has 86 `*` cells, all `*******` in a 7-character column, and no `.cmp` under `conformance/vectors/` has a blank, indented or CRLF line (2026-12-05). A learner's own `.cmp` reaches both through `hacer test` and the MCP `hacer_hdl` tool.
+- **Review note:** the fidelity verdict comment on PR #1102 (2026-12-05)
+
+**Draft issue body**
+## Goal
+Where the Java tools, the web IDE's runner and its UI grade a `.cmp` line differently, HACER's reading is a recorded choice with a test, not an accident of `parseCmp`.
+## Acceptance criteria
+- ADR-0020 §1.11 rule 5 records, for a `*` cell whose width differs from the printed cell and for a blank, indented or CRLF line inside a `.cmp`, which grader HACER follows and what the other two do, citing the three sources above.
+- The panel picks per shape: keep the UI's reading (the default, as JDG-015 did for `*`), or take the Java tools' and runner's (a `*` cell must match the printed cell's width; a blank or indented line is graded as a line and fails).
+- Tests in `src/core/testing/testChip.test.ts`, each red first if the reading changes, else pinning today's: a `*` cell narrower than its column; a blank line between two data rows; an indented data row; a CRLF `.cmp`.
+- The `*` cells of `conformance/vectors/05/CPU.cmp` and every Project 1–2 scenario grade as before.
+## Verification command
+`pnpm exec vitest run --project node src/core/testing --maxWorkers=3 && pnpm run test:differential`
+## Blocked by
+#1058 (PR #1102)
