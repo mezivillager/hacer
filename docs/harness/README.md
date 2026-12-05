@@ -306,7 +306,7 @@ Change them here, in a PR, like any other knob.
 | Sonnet for | routine, easy work: docs-only edits and their review, mechanical changes, issue/label housekeeping, gardening — **and verifying any PR that is not `risk:2` and touches neither `src/core/` nor `src/simulation/`** (`model-tiering.md` §2) | an explicit `model: sonnet` per dispatch (or agent `model:` frontmatter) |
 | Concurrent subagents per session | **4** committed (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=4`; default is 20): it applies to a session started in a hacer checkout with no local override, and R205 kept it at 4 for cloud sessions. The owner's laptop is capped at **3** by the workspace's `../.claude/settings.local.json`, his own machine-specific file outside this repo, which overrides the committed value (R205, R316). Read 2026-10-21: that file sets 3, and a session started in the workspace reads 3 in its environment while the committed file says 4. Nothing in this repo raises the 3 | the committed 4 in `.claude/settings.json` `env`; the laptop's 3 in `../.claude/settings.local.json` (owner-set, not in this repo) |
 | Agents at once on the laptop | **2** while the owner is awake (R782, R798); **3** only after his going-to-bed message (R782); **2** whenever the laptop is hot (R777), judged from `uptime`'s load average as R780 did. 3 is the ceiling. Behind R777 is L060 in `ledger.md` (three test runs at once; its `test.maxWorkers: 3` fix is done); the agent-count incident is load 76 with three builders installing (`sessions/2026-10-02.md` §3), after which the owner set 2 (R782) | the coordinator |
-| What the cap counts | The session's own subagents only. Agents in other sessions on the laptop are not counted: the `run-reviews` reviewers (separate `claude -p` and `agent -p` processes) and a second coordinator. The laptop-wide total is the coordinator's to hold | the coordinator |
+| What the cap counts | The session's own subagents only. Agents in other sessions on the laptop are not counted: the `run-reviews` reviewers (separate `claude -p` and `agent -p` processes). There is no second picking loop to count (§ *Multiple coordinators and paused claims*). The laptop-wide total is the coordinator's to hold | the coordinator |
 | Subagent tokens per coordinator run | stop dispatching new work and report at **~2M** (summed from task notifications), unless the owner asked for a longer run | the coordinator (`ha-next`, `/autonomous`) |
 | Run length | bounded by **outcomes** — the queue exhausted, or a stated N merges — never by calendar time alone; the weekly Claude meter is a guard, re-read at each pick. A meter that will not read is retried once; if it is still unreadable, dispatch stops and in-flight work finishes. A weekly reset is not permission to continue (R741, R747) | the coordinator, at the run's start |
 | Agents after their PR | report and **stop** — never keep watching CI | `implementer-brief.md` |
@@ -353,8 +353,39 @@ reports the run.
 
 ## Multiple coordinators and paused claims
 
-The loop does not assume a single chat. **Product progress** is in portfolio, Issues, claim refs,
-PRs, and `ledger.md`. **Who is coordinating, and why a claim is idle**, is not — unless written down.
+**One picking loop per repository at a time**, on the laptop or in the cloud. A picking loop is a
+coordinator run (`ha-next`, `/autonomous`) that picks from `node scripts/backlog.mjs ready`, runs
+`node scripts/inbox.mjs queue`, writes rulings, and closes with a session record. The cloud queue's
+coordinator is not one: it runs only the rows queued for it (`cloud-queue.md`, "One coordinator of
+record per issue"). Nor is a routine that does not pick from `ready`.
+
+- **What stays:** coordinators in sequence. A later coordinator resumes from claims, PRs, `ledger.md`
+  and handoffs (`sessions/COORDINATOR-HANDOFF.md`), because the loop does not depend on one chat's
+  memory. Two loops at once is a different thing, and is not supported.
+- **Why:** a second loop on the laptop adds no build or verify slots. Both share the ceiling in
+  § *Budgets* (3 agents, 2 while the 5-minute load average is above 12), and, inferred, the one weekly
+  usage meter that ends a run.
+- **What claims and blocked-by links do not guard.** A claim is an exclusive ref, so two loops never
+  build one issue, and blocked-by links order only the issues that carry them. Neither covers:
+  - *ruling ids*: `node scripts/lineage.mjs next-id` returns one past the highest committed id, so two
+    runs staging rulings at once take the same ids, and `lint:lineage` fails the later records PR with
+    `duplicate-id` after the fact;
+  - *the close record*: `sessions/<YYYY-MM-DD>.md` is one path per date, and the retro trigger
+    (`RUN_RECORD` in `scripts/backlog.logic.mjs`) reads only that form;
+  - *the agent ceiling*: each session counts only its own subagents;
+  - *`inbox.mjs queue`*: two runs within the listing's lag (about a minute) can both file a review
+    for one entry;
+  - *the records PR*: it appends to `ledger.md` and `harness-inbox.md`, which GitHub reports
+    `CONFLICTING` even with `merge=union` (§ *Ledger rows and merge conflicts*).
+- **A request to start a loop beside a running one** is answered with this rule, and no second loop
+  starts (R855, HRN-018). A second loop that runs anyway gets one line in `ledger.md`; a repeat then
+  becomes a mechanism, under the ledger's second-occurrence rule. Option (b) of HRN-018, a second loop
+  with four guards, was not approved, because each guard fails; ADR-0013 Decision 1 records the rule.
+  The reviews on #928 are the starting point for any later entry that
+  proposes concurrent loops.
+
+**Product progress** is in portfolio, Issues, claim refs, PRs, and `ledger.md`. **Who is coordinating,
+and why a claim is idle**, is not — unless written down.
 
 - Claim comments name `Claimed by`, `Intent` (`building` | `paused:<reason>` | `handing-off`), and
   `Handoff:` — a path, required when `Intent` is `paused:*` or `handing-off`, otherwise `none`. See

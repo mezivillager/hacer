@@ -32,6 +32,14 @@ lets an agent answer "what can you do next?", pick it up, and get it merged with
    `src/simulation/**`. None of the three lifts the `docs/harness/issue-form.md` security boundary, the
    `risk:0`/`risk:1` cap on retro mechanise drafts, or the foundation gate. The wording is the
    queue-up row of `docs/harness/README.md` § *The five sentences it answers*, which `ha-next` carries.*
+
+   *Amended 2026-12-05 (#955), from the inbox panel's approval of HRN-018 (#928), which answers the owner's
+   question of 2026-10-21 (R855): **one picking loop per repository at a time**. A picking loop is a
+   coordinator run that picks from `ready`, runs `inbox.mjs queue`, writes rulings and closes with a
+   session record. Coordinators hand off in sequence, and the cloud queue's coordinator is not a second
+   picker. Claims and blocked-by links do not guard ruling ids, the close record, the agent ceiling,
+   `inbox.mjs queue` or the records PR, so a second loop is not safe. The rule and its reasons are in
+   `docs/harness/README.md` § *Multiple coordinators and paused claims*.*
 2. *Amended 2026-09-18 (#259): the rotation below is superseded by the six-slot cycle `surfaces → harness → spine → aux → surfaces → harness` (`pubdocs` shares the `surfaces` slot, `aux` = `verify → upkeep → bugs`, `core`/`3d` pulled by any bucket, no foundation-first step) plus the hand-in-hand and design-first rules — `docs/portfolio.md` is authoritative.*
    *Amended again 2026-09-21 (#330), while the foundation plan (#318) runs: a `foundation` row, the cycle `foundation → foundation → harness → foundation → spine → aux`, `project:foundation` winning over any other `project:` label, and a gate that holds `risk:2` outside `foundation`/`harness` — `docs/research/2026-09-21-foundation-audit/REPORT.md` §7.*
    **Project order lives in `docs/portfolio.md`** (owner-owned, in git) with the pick rule:
