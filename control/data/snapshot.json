@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T20:57:06.837Z",
+  "generatedAt": "2026-12-05T21:13:12.015Z",
   "head": {
-    "sha": "76a30a99126bf80ebb7bdcc7e66cbf0bc4c5b87e",
-    "date": "2026-12-05T23:56:05+03:00",
-    "subject": "docs(harness): plan-slice exception counts panel or judge approval (JDG-007, #992)"
+    "sha": "b8ba6c5c9a75e76e555f6969a8bde1c453de2f62",
+    "date": "2026-12-06T00:12:28+03:00",
+    "subject": "docs(harness): qa-brief.md, the local and 3D QA lanes in ha-next, the queue and ADR-0016 (#257)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T20:57:06.837Z",
+      "fetchedAt": "2026-12-05T21:13:12.015Z",
       "status": "ok"
     }
   },
@@ -101,8 +101,8 @@
         "slug": "harness",
         "epicNumber": 138,
         "open": 18,
-        "ready": 1,
-        "inProgress": 0,
+        "ready": 0,
+        "inProgress": 1,
         "needsHuman": 3,
         "staleClaims": [],
         "agentReady": 2,
@@ -110,10 +110,7 @@
           151,
           1047
         ],
-        "next": {
-          "number": 257,
-          "title": "Independent QA agent for critical PRs: qa-brief.md, runs the changed flow in a browser against the PR preview, posts a QA verdict"
-        },
+        "next": null,
         "title": "Epic: harness — autonomous-run improvements & agent-readiness",
         "subIssues": {
           "completed": 64,
@@ -408,11 +405,6 @@
         "project": "upkeep"
       },
       {
-        "number": 257,
-        "title": "Independent QA agent for critical PRs: qa-brief.md, runs the changed flow in a browser against the PR preview, posts a QA verdict",
-        "project": "harness"
-      },
-      {
         "number": 945,
         "title": "Inbox review: FID-033 · #722 gains an unsliced wide `true` on a part whose chip the export's registry lacks, and §1.10.9 says the web IDE reads 16 bits there",
         "project": "upkeep"
@@ -461,23 +453,6 @@
         "project": "upkeep",
         "rank": 11,
         "lane": "aux",
-        "pickable": true,
-        "reason": null
-      },
-      {
-        "number": 257,
-        "title": "Independent QA agent for critical PRs: qa-brief.md, runs the changed flow in a browser against the PR preview, posts a QA verdict",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "risk:2"
-        ],
-        "blocking": [
-          270
-        ],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
         "pickable": true,
         "reason": null
       },
@@ -1113,6 +1088,24 @@
         "lane": "aux",
         "pickable": false,
         "reason": "foundation-gate"
+      },
+      {
+        "number": 257,
+        "title": "Independent QA agent for critical PRs: qa-brief.md, runs the changed flow in a browser against the PR preview, posts a QA verdict",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:2"
+        ],
+        "blocking": [
+          270
+        ],
+        "project": "harness",
+        "rank": 2,
+        "lane": "process",
+        "pickable": false,
+        "reason": "claimed"
       },
       {
         "number": 261,
@@ -2085,26 +2078,6 @@
         229,
         256
       ],
-      "harness": [
-        257,
-        154,
-        156,
-        270,
-        435,
-        436,
-        454,
-        500,
-        504,
-        505,
-        550,
-        607,
-        677,
-        870,
-        993,
-        994,
-        1037,
-        1109
-      ],
       "foundation": [
         151,
         184,
@@ -2126,6 +2099,26 @@
         728,
         742,
         1047
+      ],
+      "harness": [
+        154,
+        156,
+        257,
+        270,
+        435,
+        436,
+        454,
+        500,
+        504,
+        505,
+        550,
+        607,
+        677,
+        870,
+        993,
+        994,
+        1037,
+        1109
       ],
       "spine": [
         165,
@@ -2408,6 +2401,30 @@
       }
     ],
     "merged": [
+      {
+        "number": 1117,
+        "title": "chore(harness): QA lanes — qaLanes, qa-brief.md, ha-next steps 4-5, ADR-0016 amendment (#257)",
+        "url": "https://github.com/mezivillager/hacer/pull/1117",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:2"
+        ],
+        "headRefName": "feat/257-qa-lanes",
+        "isDraft": false,
+        "createdAt": "2026-12-05T21:07:29Z",
+        "mergedAt": "2026-12-05T21:12:29Z",
+        "closes": [],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Opus 5.5",
+            "at": "2026-12-05T21:11:53Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1117#issuecomment-7445442040"
+          }
+        ]
+      },
       {
         "number": 1116,
         "title": "docs(harness): plan-slice exception counts panel or judge approval (JDG-007, #992)",
@@ -3973,36 +3990,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/996#issuecomment-6352609431"
           }
         ]
-      },
-      {
-        "number": 995,
-        "title": "fix(store): restore the autosaved circuit on reload (#801)",
-        "url": "https://github.com/mezivillager/hacer/pull/995",
-        "author": "mezivillager",
-        "labels": [
-          "bug",
-          "released",
-          "project:bugs",
-          "risk:2",
-          "sev:high",
-          "project:foundation"
-        ],
-        "headRefName": "fix/801-autosave-restore",
-        "isDraft": false,
-        "createdAt": "2026-10-22T22:11:03Z",
-        "mergedAt": "2026-10-23T20:20:01Z",
-        "closes": [
-          801
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Opus (claude-opus-5-5)",
-            "at": "2026-10-22T22:23:52Z",
-            "url": "https://github.com/mezivillager/hacer/pull/995#issuecomment-6352629264"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4455,6 +4442,31 @@
           "author": "mezivillager",
           "at": "2026-12-05T19:01:58Z",
           "url": "https://github.com/mezivillager/hacer/issues/1101#issuecomment-7443644792"
+        }
+      },
+      {
+        "number": 257,
+        "ref": "refs/heads/claim/257",
+        "sha": "76a30a99126bf80ebb7bdcc7e66cbf0bc4c5b87e",
+        "state": "OPEN",
+        "title": "Independent QA agent for critical PRs: qa-brief.md, runs the changed flow in a browser against the PR preview, posts a QA verdict",
+        "url": "https://github.com/mezivillager/hacer/issues/257",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:2"
+        ],
+        "onClosedIssue": false,
+        "claim": {
+          "claimedBy": "claude-implementer-257",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "feat/257-qa-lanes",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T20:57:07Z",
+          "url": "https://github.com/mezivillager/hacer/issues/257#issuecomment-7445242430"
         }
       },
       {
@@ -5605,7 +5617,7 @@
         "number": 16,
         "file": "docs/decisions/0016-browser-qa-in-the-cloud.md",
         "title": "Browser QA in the cloud is required for critical changes",
-        "status": "Accepted — amends [ADR-0012](0012-e2e-tests-manual-only.md); amended 2026-09-19 (#282) and 2026-09-29 (#316), see the *Amendment* sections below"
+        "status": "Accepted — amends [ADR-0012](0012-e2e-tests-manual-only.md); amended 2026-09-19 (#282), 2026-09-29 (#316) and 2026-10-22 (#257, R904/R905), see the *Amendment* sections below"
       },
       {
         "number": 17,
@@ -6732,7 +6744,7 @@
       },
       {
         "date": "2026-10-23",
-        "merges": 14
+        "merges": 13
       },
       {
         "date": "2026-10-24",
@@ -6748,26 +6760,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 23
+        "merges": 24
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T20:57:06.837Z",
-      "merged": 23,
+      "since": "2026-11-21T21:13:12.015Z",
+      "merged": 24,
       "openToMergeHours": {
         "median": 0.1,
         "p90": 1.5
       },
       "blockedOnce": {
         "count": 0,
-        "of": 23,
+        "of": 24,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 21,
-          "withVerdict": 21,
+          "merged": 22,
+          "withVerdict": 22,
           "without": []
         },
         "nonCode": {
@@ -18090,11 +18102,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "76a30a99126bf80ebb7bdcc7e66cbf0bc4c5b87e",
+        "sha": "b8ba6c5c9a75e76e555f6969a8bde1c453de2f62",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47568272078/job/145824944456",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47569847844/job/145829908151",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18693,7 +18705,7 @@
         "kind": "adr",
         "title": "Browser QA in the cloud is required for critical changes",
         "source": "docs/decisions/0016-browser-qa-in-the-cloud.md:1",
-        "status": "Accepted — amends [ADR-0012](0012-e2e-tests-manual-only.md); amended 2026-09-19 (#282) and 2026-09-29 (#316), see the *Amendment* sections below",
+        "status": "Accepted — amends [ADR-0012](0012-e2e-tests-manual-only.md); amended 2026-09-19 (#282), 2026-09-29 (#316) and 2026-10-22 (#257, R904/R905), see the *Amendment* sections below",
         "buildsOn": null,
         "amends": [
           "ADR-0012 §1"
@@ -27404,16 +27416,6 @@
         ]
       },
       {
-        "id": "#220",
-        "kind": "github",
-        "citedBy": [
-          "ADR-0016",
-          "R68",
-          "R69",
-          "R87"
-        ]
-      },
-      {
         "id": "#257",
         "kind": "github",
         "citedBy": [
@@ -27437,6 +27439,16 @@
           "R904",
           "R905",
           "R910"
+        ]
+      },
+      {
+        "id": "#220",
+        "kind": "github",
+        "citedBy": [
+          "ADR-0016",
+          "R68",
+          "R69",
+          "R87"
         ]
       },
       {
