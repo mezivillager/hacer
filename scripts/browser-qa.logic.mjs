@@ -68,6 +68,16 @@ export function decide(filenames, labels, linkedIssues = []) {
   return { critical, reasons, suites: critical ? suitesFor(filenames) : [] }
 }
 
+// ---------------------------------------------------------------- QA lanes
+
+export function qaLanes(_filenames) {
+  throw new Error('not implemented')
+}
+
+export function formatLanes(_lanes) {
+  throw new Error('not implemented')
+}
+
 // ---------------------------------------------------------------- the verdict
 
 const count = (n) => (Number.isInteger(n) && n > 0 ? n : 0)
