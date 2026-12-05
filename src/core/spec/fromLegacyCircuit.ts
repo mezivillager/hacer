@@ -1,7 +1,7 @@
 import { printPinRef } from '../hdl/printer'
 import { deserializeCircuit, type DeserializedCircuit } from '../serialization/deserialize'
 import type { SerializedCircuit } from '../serialization/types'
-import { emptySidecar } from './sidecar'
+import { emptySidecar, onLattice } from './sidecar'
 import { SPEC_SCHEMA_VERSION } from './types'
 import type { CircuitSpec, Hint, ImportNote, Net, NodeId, Part, PartId, Port, Ref, Sidecar } from './types'
 
@@ -67,7 +67,9 @@ function join(inputs: Value[][]): Value[] {
 interface Placed { position: { x: number; y: number; z: number }; rotation: { y: number } }
 const AXES = ['x', 'y', 'z'] as const
 const hint = (at: Placed): Hint => ({ x: at.position.x, y: at.position.y, z: at.position.z, ...(Number.isFinite(at.rotation.y) && { rotation: at.rotation.y }), origin: 'user' })
-const placeable = ({ position }: Placed): boolean => AXES.every((axis) => Number.isFinite(position[axis]))
+const unplaceable = ({ position }: Placed): string | null =>
+  !AXES.every((axis) => Number.isFinite(position[axis])) ? 'a position needs three finite numbers'
+    : !AXES.every((axis) => onLattice(position[axis])) ? "a position must lie within the layout lattice's range" : null
 const shown = (value: unknown): string => (value === undefined ? 'missing' : typeof value === 'number' ? String(value) : JSON.stringify(value))
 const whereAt = ({ position }: Placed): string => AXES.map((axis) => `${axis} ${shown(position[axis])}`).join(', ')
 
@@ -281,8 +283,9 @@ export function fromLegacyCircuit(saved: SerializedCircuit, { placeOf }: Pick<Tr
   const parts: Part[] = legacy.gates.map((g, i) => ({ id: `p${i + 1}`, chip: g.chipName }))
   const partOf = new Map(legacy.gates.map((gate, index) => [gate.id, { gate, index, id: parts[index].id }]))
   const addHint = (id: NodeId, at: Placed, what: string, on: { partId?: PartId; pin?: string }): void => {
-    if (!placeable(at)) {
-      note('position-dropped', `${what} is at ${whereAt(at)}: a position needs three finite numbers, so it imports without a hint`, on)
+    const why = unplaceable(at)
+    if (why !== null) {
+      note('position-dropped', `${what} is at ${whereAt(at)}: ${why}, so it imports without a hint`, on)
       return
     }
     sidecar.hints['3d'][id] = hint(at)
