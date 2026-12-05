@@ -29,7 +29,13 @@ goes on while its reviews run.
 
 Show the top pick with its *why* (portfolio row, why it is pickable, what it is blocked by if
 anything) and the next two. If nothing is pickable, say what would unblock the closest one
-(`needs-human`, a blocker, unshaped) and stop — that is the answer, not a failure.
+(`needs-human`, a blocker, unshaped) and stop — that is the answer, not a failure — unless
+`ready` printed a `shape due:` line.
+
+A `shape due:` line from `ready` means the foundation or spine slot has nothing pickable: dispatch a
+read-only shaper on that issue instead of stopping. The shaper measures the seeds
+(`node scripts/blast-radius.mjs`) and drafts the issue form (`docs/harness/issue-form.md`); the
+coordinator applies the labels and the body.
 
 The pick continues the cycle: `ready` resumes the eight-slot cycle after the latest claim (each
 issue's first claim comment, read from the most recently updated issues) and prints where to

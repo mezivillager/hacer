@@ -14,7 +14,9 @@
 //                                               `process review due: <n> days since <cycle>` from 14 days after the
 //                                               newest cycle with a SYNTHESIS.md, `process review open: cycle <date>,
 //                                               <k> reviews` while the newest has none, or `process review: …`, from
-//                                               the paths under origin/main's docs/harness/reviews/ (#895)
+//                                               the paths under origin/main's docs/harness/reviews/ (#895); then
+//                                               `shape due: #<n> · <slot> · <title>` for a foundation or spine row
+//                                               with nothing pickable: its lowest-numbered unblocked unshaped task (#949)
 //   node scripts/backlog.mjs next     [--json]   the head of ready's pick order, with ready's stderr; exit 3 when
 //                                               nothing is pickable
 //   node scripts/backlog.mjs projects [--json]   one line per docs/portfolio.md row: counts + next pick, `over cap` past 12
@@ -268,8 +270,9 @@ async function view(name, slug, flags) {
   const inputs = [issues, portfolioRows, allowlist, claims, history]
   const fetchMergedPrs = once(() => ghJson('pr', 'list', '-R', REPO,
     '--state', 'merged', '--limit', String(backlog.MERGED_PR_WINDOW), '--json', 'number,title,body,mergedAt'))
+  const planned = once(() => backlog.planReady(...inputs))
   const readyPlan = () => {
-    const { plan, warning } = backlog.readPossiblyDelivered(backlog.planReady(...inputs), fetchMergedPrs)
+    const { plan, warning } = backlog.readPossiblyDelivered(planned(), fetchMergedPrs)
     if (warning) console.error(warning)
     return plan
   }
@@ -280,7 +283,9 @@ async function view(name, slug, flags) {
       backlog.formatResume(backlog.resumePoint(issues, portfolioRows, history, allowlist)),
       gap && `cycle: claim history exhausted — ${gap}; the place above is a guess`,
       backlog.readRetroLine(() => retroInputs(fetchMergedPrs)), ...main,
-      backlog.readProcessReviewLine(processReviewInputs)]) if (line) console.error(line)
+      backlog.readProcessReviewLine(processReviewInputs), ...backlog.shapeDueLines(planned(), issues)]) {
+      if (line) console.error(line)
+    }
   }
   if (name === 'next') {
     const { exitCode, stdout, stderr } = backlog.reportNext(readyPlan(), flags)

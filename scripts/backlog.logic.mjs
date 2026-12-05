@@ -721,8 +721,22 @@ export function readProcessReviewLine(read) {
   }
 }
 
-export function shapeDueLines() {
-  return []
+/** The slots whose plan stalls when nothing is pickable, in the order their `shape due:` lines print. */
+export const SHAPE_DUE_SLOTS = ['foundation', 'spine']
+
+/**
+ * `shape due: #<n> · <slot> · <title>` for each SHAPE_DUE_SLOTS row with no task `planReady` picks: its lowest-numbered
+ * `unshaped` task with no open blocker in `issues`, the gh issues `plan` came from. A row with none names nothing.
+ */
+export function shapeDueLines(plan, issues = []) {
+  const blockedByNumber = new Map(issues.map((issue) => [issue.number, openNumbers(issue.blockedBy)]))
+  return SHAPE_DUE_SLOTS.flatMap((slug) => {
+    const tasks = plan.filter((task) => task.project === slug)
+    if (tasks.some((task) => task.reason === null)) return []
+    const due = tasks.filter((task) => task.reason === 'unshaped' && (blockedByNumber.get(task.number) ?? []).length === 0)
+      .sort(byNumber)[0]
+    return due ? [`shape due: ${taskLine(due)}`] : []
+  })
 }
 
 // main's workflows: each active workflow's newest completed run on main, as `ready` and `next` print it on stderr.
