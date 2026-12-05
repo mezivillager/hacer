@@ -39,9 +39,17 @@ export interface GradingException {
   decisions: readonly string[]
 }
 
-export const GRADING_EXCEPTIONS: readonly GradingException[] = []
+export const GRADING_EXCEPTIONS: readonly GradingException[] = [
+  {
+    script: 'HalfAdder',
+    hdl: 'CHIP HalfAdder { IN a, b; OUT sum, carry; BUILTIN; }',
+    hacer: 'error',
+    decisions: ['R771', 'ADR-0020 §1.11 rule 4'],
+  },
+]
 
-export const exceptionFor = (_vector: Pick<Vector, 'script' | 'hdl'>): GradingException | undefined => undefined
+export const exceptionFor = ({ script, hdl }: Pick<Vector, 'script' | 'hdl'>): GradingException | undefined =>
+  GRADING_EXCEPTIONS.find((exception) => exception.script === script && exception.hdl === hdl)
 
 /** A script's verdict: two scripts over one chip, as `ALU.tst` and `ALU-basic.tst`, get one each. */
 export type Verdict =
@@ -78,6 +86,20 @@ export function compareOutputs(script: string, expected: string, actual: string)
 export const formatDisagreement = ({ script, line, expected, actual }: Disagreement): string =>
   `${script} line ${line}: expected ${expected}, actual ${actual}`
 
+function describeGrades(hacer: HacerGrade, reference: ReferenceGrade): string {
+  const side = `the reference ${reference === 'pass' ? 'passes' : 'fails'}; HACER`
+  switch (hacer.status) {
+    case 'pass':
+      return `${side} passes`
+    case 'fail': {
+      const { row, column, expected, actual } = hacer.failure
+      return `${side} fails at row ${row} on ${column}: expected ${expected}, actual ${actual}`
+    }
+    case 'error':
+      return `${side} errors: ${hacer.error}`
+  }
+}
+
 export function describeVerdict(verdict: Verdict): string {
   switch (verdict.status) {
     case 'agree':
@@ -89,8 +111,9 @@ export function describeVerdict(verdict: Verdict): string {
     case 'disagree':
       return ['DISAGREE', ...verdict.disagreements.map(formatDisagreement)].join('\n')
     case 'misgraded':
+      return `MISGRADED ${verdict.script}.tst on ${verdict.chip}.hdl: ${describeGrades(verdict.hacer, verdict.reference)}`
     case 'excepted':
-      return 'not implemented'
+      return `EXCEPTED ${verdict.script}.tst on ${verdict.chip}.hdl (${verdict.decisions.join(', ')}): ${describeGrades(verdict.hacer, verdict.reference)}`
   }
 }
 
@@ -105,8 +128,18 @@ function hacerOut({ script, chip, hdl, tst }: Vector): Out {
   return exitCode === 0 ? { out: stdout } : { error: stderr.trim() }
 }
 
-/** Both engines on one vector. A pass needs both: the same `.out` line for line, and the reference accepting it as the `.cmp`. */
-export async function differential(reference: ReferenceSimulator, vector: Vector, _grade: Grader = testChip): Promise<Verdict> {
+function hacerGrade(grade: Grader, { script, chip, hdl, tst, cmp }: Vector): HacerGrade {
+  const report = grade({ path: `${chip}.hdl`, source: hdl }, { path: `${script}.tst`, source: tst }, { path: `${script}.cmp`, source: cmp })
+  if (report.status === 'pass') return { status: 'pass' }
+  if (report.status === 'fail' && report.failure !== null) return { status: 'fail', failure: report.failure }
+  return { status: 'error', error: report.error ?? 'the test did not pass' }
+}
+
+/**
+ * Both engines on one vector. A pass needs the same `.out` line for line, the reference accepting it as the `.cmp`,
+ * and HACER's grading agreeing with the reference's, unless an exception records that divergence.
+ */
+export async function differential(reference: ReferenceSimulator, vector: Vector, grade: Grader = testChip): Promise<Verdict> {
   const { script } = vector
   const expected = await reference.run(vector.hdl, vector.tst)
   if ('error' in expected) return { script, status: 'error', engine: 'reference', error: expected.error }
@@ -114,7 +147,12 @@ export async function differential(reference: ReferenceSimulator, vector: Vector
   if ('error' in actual) return { script, status: 'error', engine: 'hacer', error: actual.error }
   const disagreements = compareOutputs(script, expected.out, actual.out)
   if (disagreements.length > 0) return { script, status: 'disagree', disagreements }
-  return expected.out.trim() === vector.cmp.trim() ? { script, status: 'agree' } : { script, status: 'rejected' }
+  const referenceGrade: ReferenceGrade = expected.out.trim() === vector.cmp.trim() ? 'pass' : 'fail'
+  const hacer = hacerGrade(grade, vector)
+  if ((hacer.status === 'pass') === (referenceGrade === 'pass')) return referenceGrade === 'pass' ? { script, status: 'agree' } : { script, status: 'rejected' }
+  const misgraded = { script, chip: vector.chip, hacer, reference: referenceGrade }
+  const exception = exceptionFor(vector)
+  return exception?.hacer === hacer.status ? { ...misgraded, status: 'excepted', decisions: exception.decisions } : { ...misgraded, status: 'misgraded' }
 }
 
 /** jiffies' `Result`, the shape every reference call returns. */
