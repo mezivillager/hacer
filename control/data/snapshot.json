@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T18:34:11.084Z",
+  "generatedAt": "2026-12-05T18:44:52.798Z",
   "head": {
-    "sha": "7c26638908ef4fd4c85b31c7245167c9003f58e3",
-    "date": "2026-12-05T21:33:11+03:00",
-    "subject": "chore(merge-on-green): refuse a merge without a trusted Verifier verdict PASS (#1050)"
+    "sha": "4e65624386f2b29d22b3d721bf359857fa31ff8d",
+    "date": "2026-12-05T21:44:07+03:00",
+    "subject": "chore(inbox): Review accepts CRLF, queue usage says batches, template marks Review optional"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T18:34:11.084Z",
+      "fetchedAt": "2026-12-05T18:44:52.798Z",
       "status": "ok"
     }
   },
@@ -100,12 +100,12 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 28,
-        "ready": 12,
+        "open": 27,
+        "ready": 11,
         "inProgress": 0,
         "needsHuman": 3,
         "staleClaims": [],
-        "agentReady": 13,
+        "agentReady": 12,
         "filedElsewhere": [
           151,
           1047
@@ -116,8 +116,8 @@
         },
         "title": "Epic: harness — autonomous-run improvements & agent-readiness",
         "subIssues": {
-          "completed": 57,
-          "percentCompleted": 78,
+          "completed": 58,
+          "percentCompleted": 79,
           "total": 73
         }
       },
@@ -468,11 +468,6 @@
         "project": "harness"
       },
       {
-        "number": 1032,
-        "title": "Inbox: Review line accepts CRLF, the queue usage line says batches, the template marks Review optional (PR #1031 follow-up)",
-        "project": "harness"
-      },
-      {
         "number": 1049,
         "title": "A `Decisions:` line may name an inbox or judge entry, a malformed one is warned by `pr-hygiene`, and `lineage parse --github` exits 0 (HRN-020)",
         "project": "harness"
@@ -698,21 +693,6 @@
           "project:harness",
           "agent-ready",
           "risk:2"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": true,
-        "reason": null
-      },
-      {
-        "number": 1032,
-        "title": "Inbox: Review line accepts CRLF, the queue usage line says batches, the template marks Review optional (PR #1031 follow-up)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "risk:1"
         ],
         "blocking": [],
         "project": "harness",
@@ -2305,7 +2285,6 @@
         958,
         965,
         992,
-        1032,
         1049,
         1051,
         1052,
@@ -2630,6 +2609,32 @@
       }
     ],
     "merged": [
+      {
+        "number": 1100,
+        "title": "chore(inbox): Review accepts CRLF, queue usage says batches, template marks Review optional",
+        "url": "https://github.com/mezivillager/hacer/pull/1100",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:1"
+        ],
+        "headRefName": "chore/1032-inbox-crlf",
+        "isDraft": false,
+        "createdAt": "2026-12-05T18:41:21Z",
+        "mergedAt": "2026-12-05T18:44:08Z",
+        "closes": [
+          1032
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5 (the tier the rule gives: risk:1, no src/core/ or src/simulation/ change)",
+            "at": "2026-12-05T18:43:33Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1100#issuecomment-7443377486"
+          }
+        ]
+      },
       {
         "number": 1099,
         "title": "chore(merge-on-green): refuse a merge without a trusted Verifier verdict PASS (#1050)",
@@ -4210,33 +4215,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/953#issuecomment-6337894228"
           }
         ]
-      },
-      {
-        "number": 952,
-        "title": "feat(layout): layout(doc, surface, options), the first layered placement (N.4a)",
-        "url": "https://github.com/mezivillager/hacer/pull/952",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "risk:1",
-          "project:foundation"
-        ],
-        "headRefName": "feat/379-layout",
-        "isDraft": false,
-        "createdAt": "2026-10-22T09:48:48Z",
-        "mergedAt": "2026-10-22T10:08:44Z",
-        "closes": [
-          379
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Claude Opus 5.5 (claude-opus-5-5)",
-            "at": "2026-10-22T10:04:00Z",
-            "url": "https://github.com/mezivillager/hacer/pull/952#issuecomment-6338098445"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4250,6 +4228,31 @@
   },
   "claims": {
     "items": [
+      {
+        "number": 1032,
+        "ref": "refs/heads/claim/1032",
+        "sha": "7c26638908ef4fd4c85b31c7245167c9003f58e3",
+        "state": "CLOSED",
+        "title": "Inbox: Review line accepts CRLF, the queue usage line says batches, the template marks Review optional (PR #1031 follow-up)",
+        "url": "https://github.com/mezivillager/hacer/issues/1032",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:1"
+        ],
+        "onClosedIssue": true,
+        "claim": {
+          "claimedBy": "claude-implementer-1032",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "chore/1032-inbox-crlf",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T18:34:45Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1032#issuecomment-7443248561"
+        }
+      },
       {
         "number": 1043,
         "ref": "refs/heads/claim/1043",
@@ -4565,7 +4568,7 @@
         }
       }
     ],
-    "onClosedIssues": 9
+    "onClosedIssues": 10
   },
   "cloudLane": {
     "items": [
@@ -6655,7 +6658,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 15
+        "merges": 14
       },
       {
         "date": "2026-10-23",
@@ -6675,26 +6678,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 9
+        "merges": 10
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T18:34:11.084Z",
-      "merged": 9,
+      "since": "2026-11-21T18:44:52.798Z",
+      "merged": 10,
       "openToMergeHours": {
         "median": 1.2,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 9,
+        "of": 10,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 8,
-          "withVerdict": 8,
+          "merged": 9,
+          "withVerdict": 9,
           "without": []
         },
         "nonCode": {
@@ -18030,11 +18033,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "7c26638908ef4fd4c85b31c7245167c9003f58e3",
+        "sha": "4e65624386f2b29d22b3d721bf359857fa31ff8d",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47554398768/job/145781196796",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47555458001/job/145784556740",
         "line": null,
         "verdict": null,
         "fields": {},
