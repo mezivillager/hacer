@@ -45,7 +45,6 @@ const CORE_EXPORTS = [
   'chipTestError',
   'combineRegistries',
   'commandsRun',
-  'compareCmpRow',
   'compileHDL',
   'compileSpec',
   'createChipRegistry',

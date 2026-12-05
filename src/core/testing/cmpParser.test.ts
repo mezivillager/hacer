@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { CmpParseResult } from './cmpParser'
-import { compareCmpRow, parseCmp } from './cmpParser'
+import { parseCmp } from './cmpParser'
 import { project1CmpFixtures } from './project1CmpFixtures'
 
 function expectSuccess(result: CmpParseResult) {
@@ -101,23 +101,37 @@ describe('CMP Parser', () => {
     it('reports accurate line numbers when blank lines are present', () => {
       const result = parseCmp(`| a | b |
 
-| 0 |`)
+0`)
 
       expect(result.success).toBe(false)
       if (!result.success) {
         expect(result.errors[0]?.line).toBe(3)
-        expect(result.errors[0]?.message).toMatch(/column count/i)
+        expect(result.errors[0]?.message).toMatch(/pipe-delimited/i)
       }
     })
 
-    it('returns errors on row with mismatched column count', () => {
-      const result = parseCmp(`| a | b |
-| 0 |`)
+    it('keeps every cell as written between its pipes, padding included', () => {
+      const cmp = expectSuccess(parseCmp(MUX4WAY16_CMP))
 
-      expect(result.success).toBe(false)
-      if (!result.success) {
-        expect(result.errors[0]?.message).toMatch(/column count/i)
-      }
+      expect(cmp.header[4]).toBe(' sel  ')
+      expect(cmp.rows[1]?.cells[4]).toBe('  01  ')
+      expect(cmp.rows[1]?.line).toBe(3)
+    })
+
+    it('keeps a cell that is not a number as text', () => {
+      const cmp = expectSuccess(parseCmp(`| a  | b  | c  | d |
+|12abc| 000A | 0+ | * |`))
+
+      expect(cmp.rows[0]?.cells).toEqual(['12abc', ' 000A ', ' 0+ ', ' * '])
+    })
+
+    it('parses a line with another column count, which the engine grades against its output-list', () => {
+      const cmp = expectSuccess(parseCmp(`| a | b |
+| 0 | 1 |
+| a |
+| 0 |`))
+
+      expect(cmp.rows.map((row) => row.cells)).toEqual([[' 0 ', ' 1 '], [' a '], [' 0 ']])
     })
 
     it('returns errors on malformed row without pipe boundaries', () => {
@@ -128,66 +142,6 @@ describe('CMP Parser', () => {
       if (!result.success) {
         expect(result.errors[0]?.message).toMatch(/pipe-delimited/i)
       }
-    })
-
-    it('returns errors on partial numeric values like 12abc', () => {
-      const result = parseCmp(`| a |
-| 12abc |`)
-
-      expect(result.success).toBe(false)
-      if (!result.success) {
-        expect(result.errors[0]?.message).toMatch(/non-numeric/i)
-      }
-    })
-  })
-
-  describe('comparison', () => {
-    it('returns null for matching row', () => {
-      const cmp = expectSuccess(parseCmp(NAND_CMP))
-      const result = compareCmpRow([0, 0, 1], cmp.rows[0], cmp.columns)
-
-      expect(result).toBeNull()
-    })
-
-    it('returns mismatch detail for wrong value', () => {
-      const cmp = expectSuccess(parseCmp(NAND_CMP))
-      const result = compareCmpRow([0, 0, 0], cmp.rows[0], cmp.columns)
-
-      expect(result).toEqual({
-        row: 0,
-        column: 'out',
-        expected: 1,
-        actual: 0,
-      })
-    })
-
-    it('returns first mismatch when multiple columns differ', () => {
-      const cmp = expectSuccess(parseCmp(NAND_CMP))
-      const result = compareCmpRow([1, 1, 1], cmp.rows[0], cmp.columns)
-
-      expect(result?.column).toBe('a')
-    })
-
-    it('reports row index provided by caller', () => {
-      const cmp = expectSuccess(parseCmp(NAND_CMP))
-      const result = compareCmpRow([0, 1, 1], cmp.rows[0], cmp.columns, 3)
-
-      expect(result?.row).toBe(3)
-    })
-
-    it('reports first missing value as mismatch when actual row is shorter', () => {
-      const cmp = expectSuccess(
-        parseCmp(`| a | b | c |
-| 1 | 0 | 1 |`),
-      )
-      const result = compareCmpRow([1, 0], cmp.rows[0], cmp.columns)
-
-      expect(result).toEqual({
-        row: 0,
-        column: 'c',
-        expected: 1,
-        actual: NaN,
-      })
     })
   })
 

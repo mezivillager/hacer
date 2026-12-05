@@ -102,3 +102,73 @@ describe('a bare output-list name takes its width from the chip (#599)', () => {
     expect(testChip(hdl, tst, cmp).failure).toEqual({ row: 1, column: 'out', expected: '1111111111110000', actual: '0000000000000000' })
   })
 })
+
+describe('a .cmp line is graded as text, cell by cell, as the reference grades it (#1058)', () => {
+  const src = (path: string, source: string): TestSource => ({ path, source })
+  const ADDER = src('Adder.hdl', 'CHIP Adder { IN a[16], b[16]; OUT out[16]; PARTS: Add16(a=a, b=b, out=out); }')
+  const INV16 = src('Inv16.hdl', 'CHIP Inv16 { IN in[16]; OUT out[16]; PARTS: Not16(in=in, out=out); }')
+  const MUX2 = src('Mux2.hdl', 'CHIP Mux2 { IN a[16], b[16], sel; OUT out[16]; PARTS: Mux16(a=a, b=b, sel=sel, out=out); }')
+  const TWO_LISTS = 'load Mux2.hdl,\noutput-list sel out;\nset a 1, set b 2, set sel 0, eval, output;\noutput-list sel;\nset sel 1, eval, output;\n'
+
+  // Each .cmp is the web IDE's own .out for its script at 52611ad.
+  const SHAPES = {
+    'a %D cell of 10': [ADDER, 'load Adder.hdl,\noutput-list a%D1.6.1 b%D1.6.1 out%D1.6.1;\nset a 5, set b 5, eval, output;\n', '|   a    |   b    |  out   |\n|      5 |      5 |     10 |\n'],
+    'a %D cell of -1': [INV16, 'load Inv16.hdl,\noutput-list in%D1.6.1 out%D1.6.1;\nset in 0, eval, output;\n', '|   in   |  out   |\n|      0 |     -1 |\n'],
+    'a %B1.4.1 cell on a 16-bit pin': [INV16, 'load Inv16.hdl,\noutput-list in%B1.16.1 out%B1.4.1;\nset in %B0000000000001010, eval, output;\n', '|        in        | out  |\n| 0000000000001010 | 0101 |\n'],
+    '%X cells': [INV16, 'load Inv16.hdl,\noutput-list in%X1.4.1 out%X1.4.1;\nset in %X000A, eval, output;\n', '|  in  | out  |\n| 000A | FFF5 |\n'],
+    'two output-lists': [MUX2, TWO_LISTS, '|sel|       out        |\n| 0 | 0000000000000001 |\n|sel|\n| 1 |\n'],
+  } as const satisfies Record<string, readonly [TestSource, string, string]>
+  type Shape = keyof typeof SHAPES
+
+  const grade = (shape: Shape, cmp: (official: string) => string = (official) => official) => {
+    const [hdl, tst, official] = SHAPES[shape]
+    const name = hdl.path.replace('.hdl', '')
+    return testChip(hdl, src(`${name}.tst`, tst), src(`${name}.cmp`, cmp(official)))
+  }
+  const failsAt = (row: number, column: string, expected: string, actual: string) => ({ status: 'fail', failure: { row, column, expected, actual }, error: null })
+
+  it.each(Object.keys(SHAPES) as Shape[])("a correct chip passes a .cmp that is the web IDE's .out: %s", (shape) => {
+    expect(grade(shape)).toMatchObject({ status: 'pass', failure: null, error: null })
+  })
+
+  it('counts only the data lines of a .cmp with two output-lists as its rows', () => {
+    expect(grade('two output-lists').rows).toEqual({ passed: 2, expected: 2 })
+  })
+
+  it('a wrong value fails in every format', () => {
+    const wrongs = [
+      ['a %D cell of 10', '|     10 |', '|     11 |', 1, 'out', '11', '10'],
+      ['a %D cell of -1', '|     -1 |', '|     -2 |', 1, 'out', '-2', '-1'],
+      ['a %B1.4.1 cell on a 16-bit pin', '| 0101 |', '| 0111 |', 1, 'out', '0111', '0101'],
+      ['%X cells', '| FFF5 |', '| FFF6 |', 1, 'out', 'FFF6', 'FFF5'],
+      ['two output-lists', '| 1 |', '| 0 |', 3, 'sel', '0', '1'],
+    ] as const
+    for (const [shape, right, wrong, row, column, expected, actual] of wrongs) {
+      expect(grade(shape, (official) => official.replace(right, wrong)), shape).toMatchObject(failsAt(row, column, expected, actual))
+    }
+  })
+
+  it('a * cell in the .cmp matches any value', () => {
+    expect(grade('a %D cell of 10', (official) => official.replace('|     10 |', '|   *    |'))).toMatchObject({ status: 'pass' })
+    expect(grade('%X cells', (official) => official.replace('| FFF5 |', '|**|'))).toMatchObject({ status: 'pass' })
+    expect(grade('a %D cell of -1', (official) => official.replace('|   in   |', '| * |'))).toMatchObject({ status: 'pass' })
+  })
+
+  it('a .cmp padded differently from the .out fails', () => {
+    expect(grade('a %D cell of 10', (official) => official.replace('|      5 |      5 |', '|  5     |      5 |'))).toMatchObject(failsAt(1, 'a', '  5     ', '      5 '))
+    expect(grade('a %D cell of 10', (official) => official.replace('|   a    |', '| a      |'))).toMatchObject(failsAt(0, 'a', ' a      ', '   a    '))
+    const allZeros = src('Inv16.tst', 'load Inv16.hdl,\noutput-list in%B1.16.1 out%B1.16.1;\nset in 0, eval, output;\n')
+    const zeroCell = src('Inv16.cmp', '|        in        |       out        |\n| 0                | 1111111111111111 |\n')
+    expect(testChip(INV16, allZeros, zeroCell)).toMatchObject(failsAt(1, 'in', '0', '0000000000000000'))
+  })
+
+  it("a later output-list's header line is graded as the first", () => {
+    expect(grade('two output-lists', (official) => official.replace('|sel|\n| 1 |', '|sec|\n| 1 |'))).toMatchObject(failsAt(2, 'sel', 'sec', 'sel'))
+    expect(grade('two output-lists', (official) => official.replace('|sel|\n| 1 |', '| sel|\n| 1 |'))).toMatchObject(failsAt(2, 'sel', ' sel', 'sel'))
+    expect(grade('two output-lists', (official) => official.replace('|sel|\n| 1 |', '|sel|out|\n| 1 |'))).toMatchObject({
+      status: 'error',
+      failure: null,
+      error: '.cmp line 3 has 2 columns, but the output list has 1',
+    })
+  })
+})
