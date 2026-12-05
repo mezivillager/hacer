@@ -126,6 +126,11 @@ const VERIFIER_SCRATCH_SENTENCE =
 const SCRATCH_ONLY_SENTENCE = 'Write every scratch file (PR bodies, logs) only in the folder `SCRATCH:` names.'
 const BODY_FILE_SENTENCE = 'Pass every body you write with `--body-file`, never inline.'
 
+const WORKER_SWEEP_SENTENCE =
+  'Before reporting, check for test workers left with PPID 1 by a killed run, and kill them.'
+const NO_ARTIFICIAL_LOAD_SENTENCE =
+  "Never generate artificial CPU load on the owner's machine to reproduce a load-dependent failure."
+
 /**
  * The rules each harness brief exists to state. `present` must still be there; `absent`
  * was deliberately taken out and must not come back.
@@ -167,6 +172,8 @@ export const BRIEF_INVARIANTS = [
         phrases: ['pnpm run lint', 'pnpm run test:run', 'pnpm run build', 'pnpm run lint:docs', 'verification command'],
       },
       { id: 'stop-after-the-pr', phrases: ['do **not** keep watching CI'] },
+      { id: 'sweep-orphaned-test-workers', phrases: [WORKER_SWEEP_SENTENCE] },
+      { id: 'no-artificial-cpu-load', phrases: [NO_ARTIFICIAL_LOAD_SENTENCE] },
       // Parallel agents sharing one scratchpad overwrote each other's PR bodies and logs (L069).
       { id: 'scratch-only-in-the-worktree-folder', phrases: [SCRATCH_ONLY_SENTENCE] },
       { id: 'body-file-never-inline', phrases: [BODY_FILE_SENTENCE] },
@@ -254,6 +261,8 @@ export const BRIEF_INVARIANTS = [
       { id: 'worktree-makes-scratch', phrases: [VERIFIER_WORKTREE_SENTENCE] },
       { id: 'scratch-and-body-file', phrases: [VERIFIER_SCRATCH_SENTENCE] },
       { id: 'tier-at-dispatch', phrases: [VERIFIER_TIER_AT_DISPATCH_SENTENCE] },
+      { id: 'sweep-orphaned-test-workers', phrases: [WORKER_SWEEP_SENTENCE] },
+      { id: 'no-artificial-cpu-load', phrases: [NO_ARTIFICIAL_LOAD_SENTENCE] },
       {
         id: 'refactor-changed-assertion-is-a-stop',
         phrases: [
@@ -303,6 +312,32 @@ export const BRIEF_INVARIANTS = [
       },
     ],
     absent: [],
+  },
+  {
+    file: 'docs/harness/inbox-panel-brief.md',
+    present: [
+      {
+        id: 'prd-reviews-run-opus-read-only',
+        phrases: ['`<models>` is `opus,grok`, and `opus:read-only,grok` for a PRD entry (R868'],
+      },
+      { id: 'review-commands-take-the-models', phrases: ['`run-reviews --check --models <models>', '--models <models> --spec docs/north-star.md'] },
+      { id: 'opus-mode-is-named', phrases: ['**Opus (<mode>):** <position>', '`<mode>` is `verify`, or `read-only` for a PRD entry'] },
+      { id: 'verified-on-names-the-mode', phrases: ['reviewers Opus (<mode>) and Grok (read-only)'] },
+      {
+        id: 'owner-step-is-needs-human',
+        phrases: [
+          "A step only the owner's hand can carry out",
+          'is filed `needs-human`',
+          'with the command, the undo and the check',
+          'any in-repo part is its own `agent-ready` issue',
+          '(R865)',
+        ],
+      },
+      { id: 'filed-status-may-name-both-issues', phrases: ["`filed (#871), with #870 as the owner's one ln -s (R865)`"] },
+    ],
+    absent: [
+      { id: 'opus-verify-for-every-entry', phrases: ['--models opus,grok --spec'], why: 'R868: a PRD entry runs opus:read-only' },
+    ],
   },
   {
     file: '.claude/skills/ha-next/SKILL.md',
