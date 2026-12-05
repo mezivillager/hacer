@@ -168,6 +168,30 @@ describe('runTest — a .cmp header and its column count are graded as the refer
     expect(atWidthOne).toMatchObject({ passed: false, error: null, passedSteps: 0 })
     expect(atWidthOne.firstFailure).toEqual({ row: -1, column: 'output', expected: 'out', actual: 'output' })
   })
+
+  it("a bare internal-bus name is sized from the pin's real width", () => {
+    const reg = createChipRegistry()
+    registerBuiltin(reg, 'Not4', [{ name: 'in', width: 4 }], [{ name: 'out', width: 4 }], (i) => ({ out: ~i.in & 0xf }))
+    const src = 'CHIP Inner { IN a[4]; OUT out[4]; PARTS: Not4(in=a, out=inner); Not4(in=inner, out=out); }'
+    const parsed = parseHDL(src)
+    if (!parsed.success) throw new Error('hdl parse failed')
+    reg.register(hdlChipDefinition(parsed.chip, src))
+    const s = script('load Inner.hdl, output-list inner; set a %B1111, eval, output;')
+    expect(runTest(s, { registry: reg, cmpData: cmp('|inner |\n| 0000 |\n') })).toMatchObject({ passed: true, error: null, passedSteps: 1 })
+    const cut = runTest(s, { registry: reg, cmpData: cmp('|inn|\n| 0000 |\n') })
+    expect(cut).toMatchObject({ passed: false, error: null, passedSteps: 0 })
+    expect(cut.firstFailure).toEqual({ row: -1, column: 'inner', expected: 'inn', actual: 'inner' })
+  })
+
+  it('a .cmp whose only line is a header is still graded', () => {
+    const reg = createChipRegistry()
+    registerBuiltin(reg, 'Not', [{ name: 'in', width: 1 }], [{ name: 'out', width: 1 }], (i) => ({ out: i.in === 0 ? 1 : 0 }))
+    const s = script('load Not.hdl, output-list in out; set in 0, eval;')
+    expect(runTest(s, { registry: reg, cmpData: cmp('|in |out|\n') })).toMatchObject({ passed: true, error: null, totalSteps: 0, passedSteps: 0 })
+    const relabelled = runTest(s, { registry: reg, cmpData: cmp('|in |cry|\n') })
+    expect(relabelled).toMatchObject({ passed: false, error: null, totalSteps: 0, passedSteps: 0 })
+    expect(relabelled.firstFailure).toEqual({ row: -1, column: 'out', expected: 'cry', actual: 'out' })
+  })
 })
 
 describe('runTest — error paths', () => {
