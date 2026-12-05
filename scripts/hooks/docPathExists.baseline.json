@@ -20,7 +20,7 @@
   "docs/decisions/0020-spec-only-writes-read-only-projections.md": 33,
   "docs/decisions/0022-node-entries.md": 5,
   "docs/development/observed-bugs.md": 20,
-  "docs/harness/README.md": 14,
+  "docs/harness/README.md": 13,
   "docs/harness/cloud-queue.md": 4,
   "docs/harness/cursor-lane.md": 20,
   "docs/harness/fidelity-inbox.md": 12,

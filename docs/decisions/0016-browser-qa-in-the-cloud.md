@@ -1,6 +1,6 @@
 # 0016. Browser QA in the cloud is required for critical changes
 
-- **Status:** Accepted — amends [ADR-0012](0012-e2e-tests-manual-only.md); amended 2026-09-19 (#282) and 2026-09-29 (#316), see the *Amendment* sections below
+- **Status:** Accepted — amends [ADR-0012](0012-e2e-tests-manual-only.md); amended 2026-09-19 (#282), 2026-09-29 (#316) and 2026-10-22 (#257, R904/R905), see the *Amendment* sections below
 - **Date:** 2026-09-18
 - **Amends:** ADR-0012 §1
 - **Deciders:** Repo owner (issue #220; QA agent in #257)
@@ -50,6 +50,7 @@ policy: the other half is an *independent* QA that drives the changed flow in a 
    never runs on the owner's laptop** — CI or a cloud session only.
    *Amended 2026-09-19 (#282): locally, only suites that do not mount the 3D canvas — see below.*
    *Amended 2026-09-29 (#316): the canvas-less `@shell` suite may run locally, as a pre-flight — see below.*
+   *Amended 2026-10-22 (R904/R905): a local QA verdict on a canvas-less page gates a merge where `local=required` — see below.*
 4. **Playwright in CI tests what ships** (#218 folded in): with `CI` set, the `webServer` in
    `playwright.config.ts` runs `vite build` and serves the bundle with `vite preview`; locally
    it keeps the dev server and reuses one already running.
@@ -58,6 +59,7 @@ policy: the other half is an *independent* QA that drives the changed flow in a 
 6. **The independent QA agent (#257) is the second half.** For a critical PR, merge requires the
    `browser-qa` check *and* a QA verdict from an agent that drives the changed flow against the
    PR preview in a fresh context. That brief is #257's deliverable, not this ADR's.
+   *Replaced 2026-10-22 (R904/R905) by the two QA lanes — see below.*
 
 ## Consequences
 - Critical PRs regain a browser-level net without taxing every commit: a docs or `src/core`
@@ -123,6 +125,8 @@ now exists. This replaces the last sentence of the 2026-09-19 amendment's point 
    check asks for it or reads its result. The merge gate is still `browser-qa`'s `@store` run in
    CI against the built bundle (§2, §4). In CI, `@shell` runs by hand:
    `gh workflow run e2e.yml -f suite=shell`.
+   *Qualified 2026-10-22 (R905): the QA agent's local verdict, not `@shell`, gates a merge where
+   `local=required` — see below.*
 3. **What a local run may conclude:** the DOM shell (toolbar, panels, status bar, overlays) mounts
    with no canvas, and the flows its specs drive through the DOM and the store bridge work in a
    real browser against the dev server. A local failure is a real finding, to fix before pushing.
@@ -138,6 +142,28 @@ by switching WebGL off rather than trusting each spec. Updated alongside: `playw
 `.github/workflows/e2e.yml` (the `shell` suite), `docs/harness/README.md` (checks row), and the
 local-run notes in `docs/testing/README.md`, `docs/testing/standards.md`, `HACER_LLM_GUIDE.md`,
 `docs/llm-workflow.md` and `docs/cognitive-protocols.md`.
+
+## Amendment 2026-10-22 (#257, R904, R905)
+The owner re-scoped the QA agent of §6: "3d browser qa shouldn't block a merge, non-3d browser qa
+however should block a merge if the pr does need it" (R905, superseding R904 in part). This replaces
+§6 and qualifies §3 and the 2026-09-29 amendment's point 2; the rest stands.
+
+1. **Two QA lanes**, decided by `qaLanes` (`scripts/browser-qa.logic.mjs`) and printed by
+   `node scripts/browser-qa.mjs lanes <pr>` as `QA-LANES: local=required|none grok=queue|none`.
+   The brief for both is `docs/harness/qa-brief.md`.
+2. **Local (non-3D), blocking.** A PR that changes a canvas-less surface (Mission Control, the DOM
+   shell, styles) merges only after a fresh-context QA agent posts `## QA verdict: PASS` on its head,
+   run on the laptop against the PR preview with Playwright or Claude in Chrome, whichever is lighter.
+   It boots `?renderer=none` with WebGL off and stops `UNVERIFIED` if a canvas mounts.
+3. **3D, never blocking.** A PR whose change shows on the canvas gets a row in the `## 3D browser QA`
+   table of `docs/harness/sessions/cloud-queue-inbox.md`. The grok bot runs it on its own machine
+   and files each reproduced bug as a `bot-filed` issue, fixed in a follow-up PR.
+4. **What still holds.** The 3D canvas never renders on the laptop (§3). The `browser-qa` check and
+   the code verifier stay merge gates; `@shell` stays a pre-flight, never a gate.
+
+Consequences: `ha-next` step 5 holds the local QA PASS, as it holds the verifier's;
+`scripts/merge-on-green.mjs` does not read it yet. Updated alongside: `.claude/skills/ha-next/SKILL.md`
+(steps 4 and 5), `docs/harness/cloud-queue.md`, `docs/harness/README.md` (checks and roles rows).
 
 ## Affected living docs
 `docs/decisions/0012-e2e-tests-manual-only.md` (status), `docs/decisions/README.md` (index),

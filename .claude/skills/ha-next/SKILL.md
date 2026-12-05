@@ -119,12 +119,20 @@ to `docs/harness/fidelity-inbox.md`, which the inbox panel decides; it files no 
 coordinator waives this review; a waiver is the judge's (R889), as a `docs/harness/judge-inbox.md` entry, or the
 owner's. After a qualifying merge, dispatch `docs/harness/routines/fidelity-digest.md` once.
 
+**Browser QA (ADR-0016, `docs/harness/qa-brief.md`).** Run `node scripts/browser-qa.mjs lanes <pr>`.
+On `local=required`, after the code verifier's PASS, dispatch a **fresh-context** QA agent with `docs/harness/qa-brief.md`, local lane.
+Give it the terminal postconditions for each scenario. On `grok=queue`, or when you judge that the changed state shows on the canvas, append a row
+to the `## 3D browser QA` table of `docs/harness/sessions/cloud-queue-inbox.md` and say why in it.
+
 ## 5. Merge on green + PASS
 ```bash
 gh pr checks <pr>                          # ci must be green; the ruleset enforces it
 node scripts/merge-on-green.mjs <pr>       # merges on green + a trusted PASS, recovers a stuck box; exit 4 = needs a person, exit 5 = no trusted PASS (no-verdict / verdict-block)
 node scripts/backlog.mjs release <n> --by <coordinator-id>   # the holder releases the claim
 ```
+Merge only on green, the verifier's PASS and, where `local=required`, a `## QA verdict: PASS` whose `Tested at:` is the head
+or whose later commits touch no local path. `BLOCK` or `UNVERIFIED` → fix, push, then a fresh QA run.
+`scripts/merge-on-green.mjs` does not read the QA verdict, so check it before running it. Step 5 never waits on a grok row.
 A merge to `main` cuts a release (`feat`/`fix`) and deploys Pages — permitted (ADR-0013), so no
 extra ask. Prune the worktree when the PR is merged.
 

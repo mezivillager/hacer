@@ -20,6 +20,15 @@ that are not actually queued. An empty table means the queue is empty.
 
 **Spending before-shot 2026-09-25 ~11:17 EAT:** Cursor Models 10% / Other Models 99% / Grok Bot weekly 10% (on-demand disabled). **After-shot:** pending.
 
+## 3D browser QA
+
+Non-blocking 3D QA passes for Grok Bot, one row per PR. Process: `docs/harness/cloud-queue.md`
+§ 3D browser QA rows; the lane itself: `docs/harness/qa-brief.md` § 3D lane.
+
+| PR | SHA | Flow and terminal postconditions | Target | Queued by | Status | Verdict | Bugs filed |
+|---|---|---|---|---|---|---|---|
+| [#995](https://github.com/mezivillager/hacer/pull/995) | `ef1558be` | The autosaved circuit is restored on the canvas after a reload: ui-tour step 19 `after-reload` (`e2e/tour/app-tour.spec.ts`), which R907 merged without inspecting. Postconditions: after the reload, the store (`__CIRCUIT_STORE__`) and the scene bridge (`__SCENE_HELPERS__`) hold the gates and wires saved before it, and a screenshot shows them on the canvas. | `build ef1558be` (merged; no preview) | claude-implementer-257 | queued | | |
+
 ## Why this lane exists: access, not efficiency
 
 **Grok Bot can launch Cursor Cloud Agents on Cursor's *included* usage. Local Claude cannot reach
