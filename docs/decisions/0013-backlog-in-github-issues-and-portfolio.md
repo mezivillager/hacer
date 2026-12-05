@@ -59,6 +59,12 @@ lets an agent answer "what can you do next?", pick it up, and get it merged with
    `code_scanning` rules were dropped (none could be satisfied by a PR branch).
    `delete_branch_on_merge` and `allow_auto_merge` are on. Merges are permitted for agents when the
    definition of done and CI are green (owner grant, 2026-09-18).
+   *Amended 2026-12-05 (#958), from the inbox panel's approval of HRN-019 (#929): under rebase-only
+   history every commit of a PR lands on `main`, red commits included, so a PR cannot land as one
+   commit. A test-only PR's red is a fault in the test files, or a production change that is never
+   committed, and it merges through `merge-on-green` with as many commits as it has. R604 rewrote #444
+   into one commit and R859 re-opened #837 as #841 after GitHub refused the squash; neither is needed
+   again.*
 5. **The process is itself a project** (`harness` row): its docs, skills, checks and ledger are
    changed by PRs like anything else.
 
