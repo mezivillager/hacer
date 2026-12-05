@@ -8,6 +8,7 @@ import { generateTruthTable, DEFAULT_MAX_INPUT_BITS, MAX_INPUT_BITS_CEILING } fr
 
 const getState = () => useCircuitStore.getState()
 const origin = { x: 0, y: 0, z: 0 }
+const bits = (cell: string): number => Number.parseInt(cell.trim(), 2)
 
 const wire = (from: WireEndpoint, to: WireEndpoint) => getState().addWire(from, to, [])
 
@@ -33,8 +34,8 @@ function expectedFromCmp(chipName: string, inputCount: number) {
   return {
     headers: { inputs: columns.slice(0, inputCount), outputs: columns.slice(inputCount) },
     rows: parsed.file.rows.map((r) => ({
-      inputs: r.values.slice(0, inputCount),
-      outputs: r.values.slice(inputCount),
+      inputs: r.cells.slice(0, inputCount).map(bits),
+      outputs: r.cells.slice(inputCount).map(bits),
     })),
   }
 }

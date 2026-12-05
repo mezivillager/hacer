@@ -77,6 +77,7 @@ const CORE_EXPORTS = [
   'runTest',
   'testChip',
   'validateChipDefinition',
+  'valueCell',
 ]
 
 const SIMULATION_EXPORTS = ['clampToWidth', 'createBusPins', 'MAX_PIN_WIDTH', 'maskForWidth', 'readSubBus', 'writeSubBus']

@@ -13,6 +13,7 @@ const CMP = import.meta.glob<string>('../../../../conformance/vectors/02/{HalfAd
 const official = (chip: string): string => CMP[`../../../../conformance/vectors/02/${chip}.cmp`]
 
 const pin = (name: string, width = 1): ChipPin => ({ name, width })
+const bits = (cell: string): number => Number.parseInt(cell.trim(), 2)
 
 // The web IDE's pins (simulator/src/chip/builtins/arithmetic/), in the order each official .tst lists them.
 const PINS: Record<string, { inputs: ChipPin[]; outputs: ChipPin[] }> = {
@@ -49,9 +50,9 @@ describe('registerProject2Builtins', () => {
     const { inputs, outputs } = PINS[name]
     expect(parsed.file.columns).toHaveLength(inputs.length + outputs.length)
     expect(parsed.file.rows.length).toBeGreaterThan(0)
-    for (const [row, { values }] of parsed.file.rows.entries()) {
-      const given = Object.fromEntries(inputs.map(({ name: input }, i) => [input, values[i]]))
-      const expected = Object.fromEntries(outputs.map(({ name: output }, i) => [output, values[inputs.length + i]]))
+    for (const [row, { cells }] of parsed.file.rows.entries()) {
+      const given = Object.fromEntries(inputs.map(({ name: input }, i) => [input, bits(cells[i])]))
+      const expected = Object.fromEntries(outputs.map(({ name: output }, i) => [output, bits(cells[inputs.length + i])]))
       expect(chip.implementation.evaluate(given), `row ${row + 1}`).toEqual(expected)
     }
   })
