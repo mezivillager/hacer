@@ -21,9 +21,19 @@ const refuse = (code: SpecDiagnostic['code'], message: string) => ({
   diagnostics: [{ code, severity: 'error' as const, message }],
 })
 
+/** layout's `fixed()` rounds a coordinate to thousandths; past a safe integer of them it overflows. */
+const onLattice = (at: number): boolean => Number.isSafeInteger(Math.round(at * 1000))
+
 /** A JSON number too large for a double, such as `1e400`, reads as ±Infinity. */
-const notFinite = (hint: unknown): string[] =>
-  isRecord(hint) ? AXES.filter((axis) => !Number.isFinite(hint[axis])).map((axis) => `${axis} = ${String(hint[axis])}`) : []
+function faults(hint: Record<string, unknown>): string[] {
+  const finite = (key: string): boolean => Number.isFinite(hint[key])
+  const keyed: [string[], string][] = [
+    [AXES.filter((axis) => !finite(axis)), 'a hint coordinate must be a finite number'],
+    [AXES.filter((axis) => finite(axis) && !onLattice(hint[axis] as number)), "a hint coordinate must lie within the layout lattice's range"],
+    [hint.rotation === undefined || finite('rotation') ? [] : ['rotation'], 'a hint rotation must be a finite number'],
+  ]
+  return keyed.filter(([keys]) => keys.length > 0).map(([keys, must]) => `${keys.map((key) => `${key} = ${String(hint[key])}`).join(', ')}: ${must}`)
+}
 
 /** Read a sidecar's JSON at the version it was written at; a version this build does not know is refused, never read best-effort. */
 export function parseSidecar(json: string): { sidecar: Sidecar | SpecV1['sidecar'] } | { diagnostics: SpecDiagnostic[] } {
@@ -46,11 +56,9 @@ export function parseSidecar(json: string): { sidecar: Sidecar | SpecV1['sidecar
     return refuse('invalid-sidecar', 'Every hint needs numeric x, y and z and an origin of user or tidy')
   }
   const unplaceable = SURFACES.flatMap((surface, s) =>
-    Object.entries(surfaces[s]).flatMap(([id, hint]) => {
-      const axes = notFinite(hint)
-      const message = `The '${surface}' hint for ${id} has ${axes.join(', ')}: a hint coordinate must be a finite number`
-      return axes.length === 0 ? [] : [{ code: 'invalid-sidecar' as const, severity: 'error' as const, message }]
-    }),
+    Object.entries(surfaces[s]).flatMap(([id, hint]) =>
+      (isRecord(hint) ? faults(hint) : []).map((fault) => ({ code: 'invalid-sidecar' as const, severity: 'error' as const, message: `The '${surface}' hint for ${id} has ${fault}` })),
+    ),
   )
   if (unplaceable.length > 0) return { diagnostics: unplaceable }
   return { sidecar: value as unknown as Sidecar | SpecV1['sidecar'] }
