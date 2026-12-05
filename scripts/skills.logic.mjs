@@ -356,6 +356,58 @@ export const BRIEF_INVARIANTS = [
     ],
   },
   {
+    file: 'docs/harness/qa-brief.md',
+    present: [
+      { id: 'who-is-fresh-context', phrases: ['fresh context', "never the PR's builder or its code verifier"] },
+      {
+        id: 'inputs',
+        phrases: ['`QA-LANES` line', '`## 🚀 Deploy Preview` comment', '`<preview>control/`', '`browser-qa-pr-<n>` artifact'],
+      },
+      {
+        id: 'local-lane-mounts-no-canvas',
+        phrases: [
+          '`<preview>?notour=1&renderer=none`',
+          'no `canvas` element and no `__SCENE_READY__`',
+          'a canvas that mounts stops the run `UNVERIFIED`',
+          '`--disable-webgl --disable-3d-apis`',
+          'The verdict records which driver ran and why.',
+        ],
+      },
+      {
+        id: '3d-lane-on-the-grok-machine',
+        phrases: ["builds the row's SHA itself", '`__SCENE_HELPERS__`', 'never by eye alone', 'never on the laptop'],
+      },
+      {
+        id: 'one-verdict-comment',
+        phrases: [
+          '## QA verdict: PASS | BLOCK | UNVERIFIED',
+          '**Lane:** local (blocking) | 3D (non-blocking)',
+          '**Verified on:** <model>',
+          '**Tested at:** <sha> · <url>',
+          '**Driver:**',
+          '### Not covered',
+          '--body-file',
+        ],
+      },
+      {
+        id: '3d-findings-under-the-bot-issue-contract',
+        phrases: ['bot issue contract', 'at most 3 per run', 'at most 10 open `bot-filed`', 'never makes it `agent-ready`', '(R889)'],
+      },
+      { id: 'terminal-postconditions-before-the-run', phrases: ['**Terminal postconditions, written before the run.**'] },
+      { id: 'unverified-is-a-third-verdict', phrases: ['Missing or unreadable evidence is `UNVERIFIED`, never PASS.'] },
+      {
+        id: 'oracle-order',
+        phrases: [
+          "the issue's acceptance criteria → the ADR or spec → the official `.tst`/`.cmp` vectors → the code",
+          'A finding with no oracle is a question on the issue, not a BLOCK.',
+        ],
+      },
+      { id: 're-verify-before-filing', phrases: ['must reproduce through the scene bridge or store state'] },
+      { id: 'recurring-finding-becomes-an-e2e-spec', phrases: ['becomes an `e2e/` spec, not a repeated agent run'] },
+    ],
+    absent: [],
+  },
+  {
     file: '.claude/skills/ha-next/SKILL.md',
     present: [
       { id: 'tier-at-dispatch', phrases: [VERIFIER_TIER_AT_DISPATCH_SENTENCE] },
@@ -365,6 +417,18 @@ export const BRIEF_INVARIANTS = [
       },
       { id: 'ledger-rows-at-close', phrases: [LEDGER_ROWS_AT_CLOSE_SENTENCE] },
       { id: 'one-picking-loop-at-a-time', phrases: ['One picking loop per repository at a time', 'Multiple coordinators and paused claims'] },
+      {
+        id: 'qa-lanes-at-verify',
+        phrases: [
+          'Run `node scripts/browser-qa.mjs lanes <pr>`.',
+          "On `local=required`, after the code verifier's PASS, dispatch a **fresh-context** QA agent with `docs/harness/qa-brief.md`, local lane.",
+          'On `grok=queue`, or when you judge that the changed state shows on the canvas, append a row',
+        ],
+      },
+      {
+        id: 'qa-pass-at-merge',
+        phrases: ['where `local=required`, a `## QA verdict: PASS` whose `Tested at:` is the head', 'Step 5 never waits on a grok row.'],
+      },
     ],
     absent: [
       {

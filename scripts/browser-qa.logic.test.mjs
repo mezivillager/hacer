@@ -5,11 +5,13 @@ import {
   SEVERITY_LABELS,
   decide,
   formatDecision,
+  formatLanes,
   formatSummary,
   formatVerdict,
   grepFor,
   isCritical,
   isCriticalPath,
+  qaLanes,
   suitesFor,
   summarizeResults,
   verdict,
@@ -273,5 +275,88 @@ describe('formatSummary', () => {
     expect(md).toContain('## browser-qa: skipped')
     expect(md).toContain('no critical paths')
     expect(md).not.toContain('PASS')
+  })
+})
+
+describe('qaLanes', () => {
+  it('a Mission Control collector change needs the local lane', () => {
+    const lanes = qaLanes([
+      'scripts/mission-control/collect.logic.mjs',
+      'scripts/mission-control/collect.logic.test.mjs',
+      'scripts/mission-control/collect.mjs',
+    ])
+    expect(lanes).toEqual({
+      local: 'required',
+      grok: 'none',
+      reasons: ['local scripts/mission-control/collect.logic.mjs', 'local scripts/mission-control/collect.mjs'],
+    })
+  })
+
+  it('a DOM-shell change needs the local lane and no grok row', () => {
+    const lanes = qaLanes([
+      'src/components/ui/BootNotices.test.tsx',
+      'src/components/ui/BootNotices.tsx',
+      'src/main.test.tsx',
+      'src/main.tsx',
+      'src/store/actions/persistenceActions/autosave.test.ts',
+      'src/store/actions/persistenceActions/autosave.ts',
+    ])
+    expect(lanes).toEqual({
+      local: 'required',
+      grok: 'none',
+      reasons: ['local src/components/ui/BootNotices.tsx', 'local src/main.tsx'],
+    })
+  })
+
+  it('a canvas change queues a grok row and needs no local lane', () => {
+    const lanes = qaLanes(['src/components/canvas/CanvasArea.tsx', 'src/gates/ChipBody3D.tsx', 'src/store/types.ts'])
+    expect(lanes).toEqual({
+      local: 'none',
+      grok: 'queue',
+      reasons: ['grok src/components/canvas/CanvasArea.tsx', 'grok src/gates/ChipBody3D.tsx'],
+    })
+  })
+
+  it('a change to both needs the local lane and queues a grok row', () => {
+    const lanes = qaLanes(['src/App.tsx', 'src/nodes/InputNode.tsx', 'mission-control/src/main.ts'])
+    expect(lanes).toEqual({
+      local: 'required',
+      grok: 'queue',
+      reasons: ['local src/App.tsx', 'local mission-control/src/main.ts', 'grok src/nodes/InputNode.tsx'],
+    })
+  })
+
+  it('a test-only change under a surface needs no lane', () => {
+    const lanes = qaLanes([
+      'src/components/ui/Toolbar.test.tsx',
+      'src/components/canvas/CanvasArea.test.tsx',
+      'mission-control/src/view.spec.ts',
+    ])
+    expect(lanes).toEqual({ local: 'none', grok: 'none', reasons: [] })
+  })
+
+  it('a core- or scripts-only change needs no lane', () => {
+    const lanes = qaLanes([
+      'src/core/hdl/parser.ts',
+      'src/simulation/topologicalEval.ts',
+      'src/store/circuitStore.ts',
+      'src/utils/grid.ts',
+      'e2e/shell/canvas-less-shell.spec.ts',
+      'scripts/backlog.mjs',
+      'docs/harness/README.md',
+    ])
+    expect(lanes).toEqual({ local: 'none', grok: 'none', reasons: [] })
+  })
+})
+
+describe('formatLanes', () => {
+  it('prints one greppable QA-LANES line with its reasons', () => {
+    expect(formatLanes(qaLanes(['src/App.tsx', 'src/gates/ChipBody3D.tsx']))).toBe(
+      'QA-LANES: local=required grok=queue — local src/App.tsx, grok src/gates/ChipBody3D.tsx',
+    )
+  })
+
+  it('says why when no lane applies', () => {
+    expect(formatLanes(qaLanes(['docs/x.md']))).toBe('QA-LANES: local=none grok=none — no QA paths')
   })
 })
