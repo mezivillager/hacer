@@ -32,7 +32,7 @@ beforeAll(() => {
   const build = spawnSync(
     process.execPath,
     [vite, ...args, '--outDir', path.dirname(bin), '--emptyOutDir', '--logLevel', 'error'],
-    { cwd: ROOT, encoding: 'utf8' },
+    { cwd: ROOT, encoding: 'utf8', timeout: 55_000 },
   )
   expect(build.status, build.stderr).toBe(0)
 }, 60_000)
@@ -41,7 +41,7 @@ afterAll(() => {
   rmSync(work, { recursive: true, force: true })
 })
 
-const hacer = (...args: string[]) => spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8' })
+const hacer = (...args: string[]) => spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8', timeout: SPAWN_TIMEOUT })
 const vector = (chip: string, ext: 'hdl' | 'tst' | 'cmp'): string => path.join(VECTORS, `${chip}.${ext}`)
 
 describe('the hacer bin under plain node', { timeout: SPAWN_TIMEOUT }, () => {

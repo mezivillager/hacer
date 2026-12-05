@@ -43,7 +43,7 @@ function fakeGhBin() {
 function disposableGhPagesRepo(folders) {
   const dir = mkdtempSync(path.join(tmpdir(), 'pr-preview-sweep-repo-'))
   cleanupDirs.push(dir)
-  const git = (args) => execFileSync('git', args, { cwd: dir, stdio: 'ignore' })
+  const git = (args) => execFileSync('git', args, { cwd: dir, stdio: 'ignore', timeout: SPAWN_TIMEOUT_MS })
   git(['init', '-q'])
   git(['config', 'user.name', 'test'])
   git(['config', 'user.email', 'test@example.com'])
@@ -68,12 +68,13 @@ describe('pr-preview-sweep.mjs (subprocess, gh stubbed)', () => {
     const result = spawnSync('node', [SCRIPT, '--dir', repoDir], {
       env: { ...process.env, PATH: `${ghBinDir}:${process.env.PATH}`, GITHUB_TOKEN: 'test-token' },
       encoding: 'utf8',
+      timeout: SPAWN_TIMEOUT_MS,
     })
 
     for (const folder of folders) {
       expect(existsSync(path.join(repoDir, 'pr-preview', folder, 'index.html'))).toBe(true)
     }
-    const log = execFileSync('git', ['log', '--oneline'], { cwd: repoDir, encoding: 'utf8' }).trim().split('\n')
+    const log = execFileSync('git', ['log', '--oneline'], { cwd: repoDir, encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS }).trim().split('\n')
     expect(log).toHaveLength(1) // only the seed commit — no destructive sweep commit landed
     expect(result.status).toBe(0)
     expect(result.stdout).not.toMatch(/^SWEEP: removed/m)

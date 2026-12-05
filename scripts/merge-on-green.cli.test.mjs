@@ -286,5 +286,5 @@ describe('merge-on-green.mjs (gh is a test double)', () => {
     expect(result.status).toBe(1)
     expect(result.stderr).toMatch(/usage/)
     expect(outcomeLine(result)).toBe('MERGE-ON-GREEN: usage pr=- head=- exit=1')
-  })
+  }, SPAWN_TIMEOUT_MS)
 })

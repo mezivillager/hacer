@@ -120,9 +120,11 @@ const held = (number, overrides = {}) =>
 const claimNote = (login, body, createdAt) => ({ author: { login }, body, createdAt, url: `https://example.test/${createdAt}` })
 
 const BACKLOG_SCRIPT = path.join(import.meta.dirname, 'backlog.mjs')
+// The CLI tests measured up to 3.1 s alone and timed out at the 5 s default under load (L049); a child's own timeout stops a hang.
+const SPAWN_TIMEOUT_MS = 15_000
 /** backlog.mjs with only `bin` on PATH and no home: the only `gh` is `bin`'s, and there is no `git`. */
 const runBacklog = (bin, args, env = {}) => spawnSync(process.execPath, [BACKLOG_SCRIPT, ...args],
-  { encoding: 'utf8', env: { PATH: bin, HOME: '/nonexistent-backlog-test', ...env } })
+  { encoding: 'utf8', env: { PATH: bin, HOME: '/nonexistent-backlog-test', ...env }, timeout: SPAWN_TIMEOUT_MS })
 /** `test(bin)` with `script` as `bin/gh`, in a folder removed afterwards. */
 function withFakeGh(script, test) {
   const bin = mkdtempSync(path.join(tmpdir(), 'backlog-gh-'))
@@ -817,11 +819,11 @@ describe('tasks <slug>', () => {
   })
 })
 
-describe('the command line', () => {
+describe('the command line', { timeout: SPAWN_TIMEOUT_MS }, () => {
   const SCRIPT = path.join(import.meta.dirname, 'backlog.mjs')
   // No gh on PATH or in ~/.local/bin: a command that got past its arguments fails to find gh and never reaches GitHub.
   const run = (...args) => spawnSync(process.execPath, [SCRIPT, ...args],
-    { encoding: 'utf8', env: { PATH: '/nonexistent-backlog-test/bin', HOME: '/nonexistent-backlog-test' } })
+    { encoding: 'utf8', env: { PATH: '/nonexistent-backlog-test/bin', HOME: '/nonexistent-backlog-test' }, timeout: SPAWN_TIMEOUT_MS })
 
   // `--by` is claim's and release's flag, so it is unknown to `ready`.
   it.each([
@@ -1401,7 +1403,7 @@ describe('the verifier tier', () => {
     expect(formatVerifierTier(12, { tier: 'sonnet', because: 'none' })).toBe('VERIFIER-TIER: sonnet pr=12 because=none')
   })
 
-  describe('tier <pr>', () => {
+  describe('tier <pr>', { timeout: SPAWN_TIMEOUT_MS }, () => {
     // PR 7's labels and its two pages, served only to a call that reads every page; anything else fails as gh does.
     const FAKE_GH = `#!/bin/sh
 case "$*" in
@@ -1553,7 +1555,7 @@ describe('main workflows', () => {
     expect(header).toMatch(/node scripts\/backlog\.mjs ready[\s\S]*`main: <workflow> failing`[\s\S]*node scripts\/backlog\.mjs next/)
   })
 
-  describe('in ready and next', () => {
+  describe('in ready and next', { timeout: SPAWN_TIMEOUT_MS }, () => {
     const releaseRuns = [run('Release', 300, null, 'in_progress'), run('Release', 240, 'failure'),
       run('Release', 230, 'cancelled'), { ...run('Release', 203, 'failure'), createdAt: '2026-10-15T03:23:27Z' },
       run('Release', 200, 'success')]
@@ -1715,7 +1717,7 @@ describe('process review due', () => {
     expect(header).toMatch(/node scripts\/backlog\.mjs ready[\s\S]*`process review due: <n> days since <cycle>`[\s\S]*node scripts\/backlog\.mjs next/)
   })
 
-  describe('in ready and next', () => {
+  describe('in ready and next', { timeout: SPAWN_TIMEOUT_MS }, () => {
     const EMPTY_HISTORY = { data: { repository: { issues: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [] } } } }
     const FAKE_GH = `#!/bin/sh
 case "$*" in
@@ -1823,7 +1825,7 @@ describe('judge due', () => {
     expect(header).toMatch(/node scripts\/backlog\.mjs ready[\s\S]*`judge due: <n> \(#a, …\)`[\s\S]*node scripts\/backlog\.mjs next/)
   })
 
-  describe('in ready and next', () => {
+  describe('in ready and next', { timeout: SPAWN_TIMEOUT_MS }, () => {
     const EMPTY_HISTORY = { data: { repository: { issues: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [] } } } }
     const FAKE_GH = `#!/bin/sh
 case "$*" in

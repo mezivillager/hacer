@@ -179,7 +179,10 @@ describe('scratchFolder', () => {
   }
 })
 
-describe('wt-new.mjs scratch <worktree-path>', () => {
+// Each test here measured ≤0.6 s alone (L049); the child's own timeout stops a hang the test's limit cannot.
+const SPAWN_TIMEOUT_MS = 10_000
+
+describe('wt-new.mjs scratch <worktree-path>', { timeout: SPAWN_TIMEOUT_MS }, () => {
   const CLI = path.join(import.meta.dirname, 'wt-new.mjs')
   const roots = []
   afterEach(() => {
@@ -192,7 +195,7 @@ describe('wt-new.mjs scratch <worktree-path>', () => {
     const repo = path.join(root, 'repo')
     const git = (...args) =>
       execFileSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false', ...args], {
-        cwd: root, encoding: 'utf8', stdio: 'pipe',
+        cwd: root, encoding: 'utf8', stdio: 'pipe', timeout: SPAWN_TIMEOUT_MS,
       })
     git('init', '-q', repo)
     git('-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'init')
@@ -202,7 +205,7 @@ describe('wt-new.mjs scratch <worktree-path>', () => {
       return path.join(parent, name)
     }
     const scratch = (target, tmpDir = tmp) =>
-      spawnSync(process.execPath, [CLI, 'scratch', target], { cwd: repo, env: { ...process.env, TMPDIR: tmpDir }, encoding: 'utf8' })
+      spawnSync(process.execPath, [CLI, 'scratch', target], { cwd: repo, env: { ...process.env, TMPDIR: tmpDir }, encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS })
     return { root, repo, tmp, git, addWorktree, scratch }
   }
 
