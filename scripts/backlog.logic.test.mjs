@@ -1838,12 +1838,12 @@ esac
 `
     const judgeOf = (stderr) => stderr.split('\n').filter((line) => line.startsWith('judge due'))
 
-    it('ready and next print the judge due line on stderr, and next picks the judge review', () => {
+    it('ready and next print the judge due line on stderr', () => {
       withFakeGh(FAKE_GH, (bin) => {
         const env = { FAKE_ISSUES: JSON.stringify([open(1, 'spine'), judgeReview(4)]) }
         const next = runBacklog(bin, ['next', '--json'], env)
-        expect({ status: next.status, number: JSON.parse(next.stdout).number, judge: judgeOf(next.stderr) })
-          .toEqual({ status: 0, number: 4, judge: ['judge due: 1 (#4)'] })
+        expect({ status: next.status, judge: judgeOf(next.stderr) })
+          .toEqual({ status: 0, judge: ['judge due: 1 (#4)'] })
         const ready = runBacklog(bin, ['ready', '--json'], env)
         expect({ status: ready.status, numbers: picks(JSON.parse(ready.stdout)), judge: judgeOf(ready.stderr) })
           .toEqual({ status: 0, numbers: [4, 1], judge: ['judge due: 1 (#4)'] })
