@@ -1,7 +1,9 @@
 # Coordinator handoff — multi-coordinator claims and pauses
 
-The harness loop is **coordinator-agnostic for product work**: portfolio, Issues, `claim/<n>`
-refs, PRs, verifier comments, and `docs/harness/ledger.md` are the source of truth. Chat memory is not.
+Coordinators hand off **in sequence**: the harness loop is **coordinator-agnostic for product work**, so a
+later coordinator resumes from portfolio, Issues, `claim/<n>` refs, PRs, verifier comments, and
+`docs/harness/ledger.md`, which are the source of truth. Chat memory is not.
+**One picking loop per repository at a time** runs; the rule is in `docs/harness/README.md` § *Multiple coordinators and paused claims*.
 
 **Coordinator meta-state** (who holds a claim, why a claim is idle, a metering pause, a foreign
 coordinator trial) is *not* recoverable from those alone unless it is written down. This page is

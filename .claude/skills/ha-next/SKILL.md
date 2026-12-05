@@ -17,6 +17,8 @@ node scripts/backlog.mjs ready
 git ls-remote origin 'refs/heads/claim/*' # open claims (holder is in the issue's claim comment)
 ls docs/harness/sessions/*-handoff.md 2>/dev/null   # foreign / paused coordinator state
 ```
+**One picking loop per repository at a time:** if another coordinator run is already picking from `ready`, do not start a second; the rule and what claims do not guard are in `docs/harness/README.md` § *Multiple coordinators and paused claims*.
+
 `inbox.mjs queue` files review issues for the `proposed` entries in the four inboxes that no review
 lists yet, open or closed, so it never files twice for one entry: `inbox-review` for the inbox panel
 (`docs/harness/inbox-panel-brief.md`), one per FID or PRD entry and one per batch of at most five
