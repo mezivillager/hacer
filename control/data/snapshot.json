@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:11:22.908Z",
+  "generatedAt": "2026-12-05T19:21:39.139Z",
   "head": {
-    "sha": "2c53566a88144963143fa43cb530c126c78d74de",
-    "date": "2026-12-05T22:10:49+03:00",
-    "subject": "chore(lineage): a Decisions: line may name an inbox entry; pr-hygiene warns on a malformed one"
+    "sha": "794ff197df0a99d0df578da5992a18013484bfa3",
+    "date": "2026-12-05T22:20:33+03:00",
+    "subject": "refactor(testing): one .out value cell in @/core, and drop CmpRow.values (#1101)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T19:11:22.908Z",
+      "fetchedAt": "2026-12-05T19:21:39.139Z",
       "status": "ok"
     }
   },
@@ -101,8 +101,8 @@
         "slug": "harness",
         "epicNumber": 138,
         "open": 26,
-        "ready": 10,
-        "inProgress": 0,
+        "ready": 9,
+        "inProgress": 1,
         "needsHuman": 3,
         "staleClaims": [],
         "agentReady": 11,
@@ -215,9 +215,9 @@
         "lane": "feature",
         "slug": "spine",
         "epicNumber": 139,
-        "open": 16,
+        "open": 15,
         "ready": 0,
-        "inProgress": 1,
+        "inProgress": 0,
         "needsHuman": 0,
         "staleClaims": [],
         "agentReady": 0,
@@ -468,11 +468,6 @@
         "project": "harness"
       },
       {
-        "number": 1051,
-        "title": "A test that runs a child process synchronously names its own limits, and a lint fails one that does not (HRN-022)",
-        "project": "harness"
-      },
-      {
         "number": 1052,
         "title": "The panel, implementer and verifier briefs carry four standing rules: R865, R868, L068 and L074 (HRN-025)",
         "project": "harness"
@@ -688,21 +683,6 @@
           "project:harness",
           "agent-ready",
           "risk:2"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": true,
-        "reason": null
-      },
-      {
-        "number": 1051,
-        "title": "A test that runs a child process synchronously names its own limits, and a lint fails one that does not (HRN-022)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "risk:1"
         ],
         "blocking": [],
         "project": "harness",
@@ -2183,6 +2163,22 @@
         "reason": "claimed"
       },
       {
+        "number": 1051,
+        "title": "A test that runs a child process synchronously names its own limits, and a lint fails one that does not (HRN-022)",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:1"
+        ],
+        "blocking": [],
+        "project": "harness",
+        "rank": 2,
+        "lane": "process",
+        "pickable": false,
+        "reason": "claimed"
+      },
+      {
         "number": 1056,
         "title": "Test Lab: a .cmp header failure shows the engine's row −1 instead of the header line (PR #1048 follow-up)",
         "labels": [
@@ -2226,21 +2222,6 @@
         "reason": "unshaped"
       },
       {
-        "number": 1101,
-        "title": "One .out value-cell formatter in @/core, and drop CmpRow.values",
-        "labels": [
-          "project:spine",
-          "in-progress",
-          "risk:0"
-        ],
-        "blocking": [],
-        "project": "spine",
-        "rank": 7,
-        "lane": "feature",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 1104,
         "title": "Test Lab: the failing-row highlight counts later output-list header lines (PR #1102 follow-up)",
         "labels": [
@@ -2274,7 +2255,6 @@
         958,
         965,
         992,
-        1051,
         1052,
         1073,
         154,
@@ -2292,7 +2272,8 @@
         870,
         993,
         994,
-        1037
+        1037,
+        1051
       ],
       "foundation": [
         151,
@@ -2331,7 +2312,6 @@
         236,
         1089,
         1092,
-        1101,
         1104
       ],
       "core": [
@@ -2598,6 +2578,32 @@
       }
     ],
     "merged": [
+      {
+        "number": 1106,
+        "title": "refactor(testing): one .out value cell in @/core, and drop CmpRow.values (#1101)",
+        "url": "https://github.com/mezivillager/hacer/pull/1106",
+        "author": "mezivillager",
+        "labels": [
+          "project:spine",
+          "risk:0"
+        ],
+        "headRefName": "refactor/1101-value-cell",
+        "isDraft": false,
+        "createdAt": "2026-12-05T19:15:14Z",
+        "mergedAt": "2026-12-05T19:20:34Z",
+        "closes": [
+          1101
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Opus 5.5 (claude-opus-5-5)",
+            "at": "2026-12-05T19:20:06Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1106#issuecomment-7443900209"
+          }
+        ]
+      },
       {
         "number": 1105,
         "title": "chore(lineage): a Decisions: line may name an inbox entry; pr-hygiene warns on a malformed one",
@@ -4175,35 +4181,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/959#issuecomment-6343306427"
           }
         ]
-      },
-      {
-        "number": 957,
-        "title": "fix(hdl): refuse a pin wider than MAX_PIN_WIDTH in the parser and the registry (#878)",
-        "url": "https://github.com/mezivillager/hacer/pull/957",
-        "author": "mezivillager",
-        "labels": [
-          "bug",
-          "released",
-          "risk:1",
-          "project:foundation"
-        ],
-        "headRefName": "fix/878-pin-width-limit",
-        "isDraft": false,
-        "createdAt": "2026-10-22T10:46:36Z",
-        "mergedAt": "2026-10-22T10:59:54Z",
-        "closes": [
-          453,
-          878
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "claude-opus-5-5 (Opus 5.5); backlog.mjs tier 957 gives opus, so the tier is correct",
-            "at": "2026-10-22T10:58:46Z",
-            "url": "https://github.com/mezivillager/hacer/pull/957#issuecomment-6339088604"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4344,6 +4321,31 @@
           "author": "mezivillager",
           "at": "2026-12-05T18:14:11Z",
           "url": "https://github.com/mezivillager/hacer/issues/1050#issuecomment-7442948990"
+        }
+      },
+      {
+        "number": 1051,
+        "ref": "refs/heads/claim/1051",
+        "sha": "2c53566a88144963143fa43cb530c126c78d74de",
+        "state": "OPEN",
+        "title": "A test that runs a child process synchronously names its own limits, and a lint fails one that does not (HRN-022)",
+        "url": "https://github.com/mezivillager/hacer/issues/1051",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:1"
+        ],
+        "onClosedIssue": false,
+        "claim": {
+          "claimedBy": "claude-implementer-1051",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "chore/1051-test-timeouts",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T19:11:56Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1051#issuecomment-7443784336"
         }
       },
       {
@@ -4563,7 +4565,7 @@
         "number": 1101,
         "ref": "refs/heads/claim/1101",
         "sha": "ae3142a33d4acc2cc209223753d266d03a00a5b4",
-        "state": "OPEN",
+        "state": "CLOSED",
         "title": "One .out value-cell formatter in @/core, and drop CmpRow.values",
         "url": "https://github.com/mezivillager/hacer/issues/1101",
         "labels": [
@@ -4571,7 +4573,7 @@
           "in-progress",
           "risk:0"
         ],
-        "onClosedIssue": false,
+        "onClosedIssue": true,
         "claim": {
           "claimedBy": "claude-implementer-1101",
           "intent": "building",
@@ -4609,7 +4611,7 @@
         }
       }
     ],
-    "onClosedIssues": 12
+    "onClosedIssues": 13
   },
   "cloudLane": {
     "items": [
@@ -6704,7 +6706,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 11
+        "merges": 10
       },
       {
         "date": "2026-10-23",
@@ -6724,26 +6726,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 13
+        "merges": 14
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T19:11:22.908Z",
-      "merged": 13,
+      "since": "2026-11-21T19:21:39.139Z",
+      "merged": 14,
       "openToMergeHours": {
         "median": 1.1,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 13,
+        "of": 14,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 11,
-          "withVerdict": 11,
+          "merged": 12,
+          "withVerdict": 12,
           "without": []
         },
         "nonCode": {
@@ -17915,10 +17917,47 @@
       },
       {
         "date": "2026-12-05",
-        "at": "2026-12-05T17:58:28.500Z",
+        "at": "2026-12-05T19:11:22.908Z",
         "byProject": {
+          "upkeep": [
+            939,
+            945,
+            946,
+            1009,
+            1010,
+            1062,
+            229,
+            256
+          ],
+          "harness": [
+            257,
+            949,
+            951,
+            955,
+            958,
+            965,
+            992,
+            1051,
+            1052,
+            1073,
+            154,
+            156,
+            270,
+            435,
+            436,
+            454,
+            500,
+            504,
+            505,
+            550,
+            607,
+            677,
+            870,
+            993,
+            994,
+            1037
+          ],
           "foundation": [
-            1087,
             151,
             184,
             325,
@@ -17938,11 +17977,9 @@
             722,
             728,
             742,
-            1047,
-            1064
+            1047
           ],
           "spine": [
-            1058,
             165,
             167,
             169,
@@ -17956,50 +17993,9 @@
             235,
             236,
             1089,
-            1092
-          ],
-          "upkeep": [
-            939,
-            945,
-            946,
-            1009,
-            1010,
-            1062,
-            229,
-            256
-          ],
-          "harness": [
-            257,
-            949,
-            951,
-            955,
-            958,
-            965,
-            992,
-            1032,
-            1049,
-            1050,
-            1051,
-            1052,
-            1073,
-            154,
-            156,
-            270,
-            435,
-            436,
-            454,
-            500,
-            504,
-            505,
-            550,
-            607,
-            677,
-            870,
-            993,
-            994,
-            1037,
-            1072,
-            1075
+            1092,
+            1101,
+            1104
           ],
           "core": [
             179,
@@ -18079,11 +18075,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "2c53566a88144963143fa43cb530c126c78d74de",
+        "sha": "794ff197df0a99d0df578da5992a18013484bfa3",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47558077009/job/145792791277",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47559038092/job/145795775845",
         "line": null,
         "verdict": null,
         "fields": {},
