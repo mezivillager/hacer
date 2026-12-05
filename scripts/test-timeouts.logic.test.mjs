@@ -84,7 +84,7 @@ describe('findTimeoutGaps', () => {
     expect(gaps(source)).toEqual(['call execFileSync @2', 'test checks @3'])
   })
 
-  it('follows every helper of one name, when two scopes each declare one', () => {
+  it('follows the helper a name resolves to in its own scope, not one another scope declares', () => {
     const source = [
       "import { spawnSync } from 'node:child_process'",
       "describe('cli', () => {",
@@ -96,7 +96,7 @@ describe('findTimeoutGaps', () => {
       "  it('builds', () => { run('x') })",
       '})',
     ].join('\n')
-    expect(gaps(source)).toEqual(['test runs @4', 'test builds @8'])
+    expect(gaps(source)).toEqual(['test runs @4'])
   })
 
   it('reads TypeScript', () => {
