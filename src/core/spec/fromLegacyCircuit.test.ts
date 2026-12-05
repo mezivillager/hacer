@@ -395,6 +395,31 @@ describe('fromLegacyCircuit', () => {
     ])
   })
 
+  it('a legacy rotation with a missing or non-finite axis imports without a rotation and with a note', () => {
+    const saved = circuit('Unturned', {
+      inputNodes: [{ ...node('ia', 'a'), rotation: { x: 0, y: Number.NEGATIVE_INFINITY, z: 0 } }, node('ib', 'b')],
+      outputNodes: [{ ...node('oo', 'out'), rotation: { x: 0, y: Number.NaN, z: 0 } }],
+      gates: [{ ...gate('g1', 'And'), position: { x: 1, y: 2, z: 3 }, rotation: { x: 0, z: 0 } as typeof ZERO }],
+      wires: [wire('w1', fromIn('ia'), pinIn('g1', 0)), wire('w2', fromIn('ib'), pinIn('g1', 1)), wire('w3', pinOut('g1'), toOut('oo'))],
+    })
+    const { sidecar } = load(saved)
+    expect(sidecar.hints).toStrictEqual({
+      '3d': {
+        p1: { x: 1, y: 2, z: 3, origin: 'user' },
+        'in:a': { x: 0, y: 0, z: 0, origin: 'user' },
+        'in:b': { x: 0, y: 0, z: 0, rotation: 0, origin: 'user' },
+        'out:out': { x: 0, y: 0, z: 0, origin: 'user' },
+      },
+      '2d': {},
+    })
+    const why = 'a rotation needs a finite number, so the hint imports without one'
+    expect(sidecar.notes).toEqual([
+      { kind: 'rotation-dropped', partId: 'p1', detail: `The gate "g1" (p1) has rotation y missing: ${why}` },
+      { kind: 'rotation-dropped', pin: 'a', detail: `The input "a" (ia) has rotation y -Infinity: ${why}` },
+      { kind: 'rotation-dropped', pin: 'out', detail: `The output "out" (oo) has rotation y NaN: ${why}` },
+    ])
+  })
+
   it('a name that is not an HDL identifier, or that repeats, is renamed deterministically, with a renamed note', () => {
     const xor = load(golden('xor-fanout-junctions'))
     expect(xor.doc.name).toBe('xorFanoutJunctions')

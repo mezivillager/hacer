@@ -28,6 +28,28 @@ describe('the sidecar', () => {
     })
   })
 
+  it("a hint coordinate beyond the lattice's representable range is refused with its node id", () => {
+    const hint = (x: string, z: string) => `{ "x": ${x}, "y": 0, "z": ${z}, "origin": "user" }`
+    const json = `{ "schemaVersion": 2, "hints": { "3d": { "p1": ${hint('9e12', '-9e12')}, "p2": ${hint('1.7e308', '0')} }, "2d": { "in:a": ${hint('0', '-1e16')} } }, "meta": {}, "tests": [], "notes": [] }`
+    expect(parseSidecar(json)).toEqual({
+      diagnostics: [
+        { code: 'invalid-sidecar', severity: 'error', message: "The '3d' hint for p2 has x = 1.7e+308: a hint coordinate must lie within the layout lattice's range" },
+        { code: 'invalid-sidecar', severity: 'error', message: "The '2d' hint for in:a has z = -10000000000000000: a hint coordinate must lie within the layout lattice's range" },
+      ],
+    })
+  })
+
+  it('a hint rotation that is not finite is refused', () => {
+    const hint = (rotation: string) => `{ "x": 0, "y": 0, "z": 0, "rotation": ${rotation}, "origin": "user" }`
+    const json = `{ "schemaVersion": 2, "hints": { "3d": { "p1": ${hint('1.5')}, "p2": ${hint('1e400')} }, "2d": { "in:a": ${hint('-1e400')} } }, "meta": {}, "tests": [], "notes": [] }`
+    expect(parseSidecar(json)).toEqual({
+      diagnostics: [
+        { code: 'invalid-sidecar', severity: 'error', message: "The '3d' hint for p2 has rotation = Infinity: a hint rotation must be a finite number" },
+        { code: 'invalid-sidecar', severity: 'error', message: "The '2d' hint for in:a has rotation = -Infinity: a hint rotation must be a finite number" },
+      ],
+    })
+  })
+
   it.each([
     ['a version this build does not know', '{ "schemaVersion": 3, "hints": { "3d": {}, "2d": {} }, "meta": {}, "tests": [], "notes": [] }', 'unknown-schema-version'],
     ['no version at all', '{ "hints": { "3d": {}, "2d": {} }, "meta": {}, "tests": [], "notes": [] }', 'unknown-schema-version'],
