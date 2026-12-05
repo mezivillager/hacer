@@ -277,7 +277,8 @@ function lower(chip: HDLChip, wires: WireStatement[], chips: ChipRegistry, diagn
 
 /**
  * Read a `.spec` document: HDL-shaped text (plain `.hdl` included) and an optional trailing sidecar.
- * Valid if it parses (§1.1): only non-HDL text, a BUILTIN chip or an unread version returns no doc.
+ * Valid if it parses (§1.1): only non-HDL text, a BUILTIN chip, an unread version or an invalid sidecar
+ * (a misplaced tag, malformed JSON, or one hint that cannot be placed) returns no doc.
  */
 export function parseSpec(source: string, options: ParseSpecOptions = {}): ParseSpecResult {
   const refuse = (diagnostics: SpecDiagnostic[]): ParseSpecResult => ({ doc: null, sidecar: null, diagnostics })
