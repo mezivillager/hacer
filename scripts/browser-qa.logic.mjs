@@ -1,5 +1,5 @@
 // Pure logic for the browser-qa check (ADR-0016): is a PR critical, which Playwright suites
-// it needs, and the verdict from a Playwright JSON report. No I/O — unit tested in
+// it needs, which QA lanes it needs, and the verdict from a Playwright JSON report. No I/O — unit tested in
 // browser-qa.logic.test.mjs. The GitHub API and the runner live in scripts/browser-qa.mjs.
 
 // ---------------------------------------------------------------- what is critical
@@ -68,14 +68,46 @@ export function decide(filenames, labels, linkedIssues = []) {
   return { critical, reasons, suites: critical ? suitesFor(filenames) : [] }
 }
 
-// ---------------------------------------------------------------- QA lanes
+// ---------------------------------------------------------------- QA lanes (docs/harness/qa-brief.md)
 
-export function qaLanes(_filenames) {
-  throw new Error('not implemented')
+/** Canvas-less surfaces: a change here needs a local QA verdict before merge. */
+export const LOCAL_QA_PATHS = [
+  'mission-control/',
+  'scripts/mission-control/',
+  'src/components/ui/',
+  'src/components/ui-kit/',
+  'src/components/Shell.tsx',
+  'src/App.tsx',
+  'src/main.tsx',
+  'src/styles/',
+  'index.html',
+  'src/surfaces/',
+]
+
+/** 3D canvas surfaces: a change here queues a non-blocking grok-bot QA row. */
+export const GROK_QA_PATHS = ['src/components/canvas/', 'src/components/scene/', 'src/gates/', 'src/nodes/']
+
+const isTestFile = (filename) => /\.(test|spec)\./.test(filename.split('/').pop())
+
+/**
+ * @param {string[]} filenames  the PR's files, as for decide
+ * @returns {{local:'required'|'none', grok:'queue'|'none', reasons:string[]}}
+ */
+export function qaLanes(filenames) {
+  const changed = filenames.filter((f) => !isTestFile(f))
+  const local = changed.filter((f) => matchesAny(f, LOCAL_QA_PATHS))
+  const grok = changed.filter((f) => matchesAny(f, GROK_QA_PATHS))
+  return {
+    local: local.length > 0 ? 'required' : 'none',
+    grok: grok.length > 0 ? 'queue' : 'none',
+    reasons: [...local.map((f) => `local ${f}`), ...grok.map((f) => `grok ${f}`)],
+  }
 }
 
-export function formatLanes(_lanes) {
-  throw new Error('not implemented')
+/** One greppable `QA-LANES:` line. */
+export function formatLanes(lanes) {
+  const why = lanes.reasons.length > 0 ? lanes.reasons.join(', ') : 'no QA paths'
+  return `QA-LANES: local=${lanes.local} grok=${lanes.grok} — ${why}`
 }
 
 // ---------------------------------------------------------------- the verdict
