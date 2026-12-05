@@ -54,29 +54,32 @@ export function commandsRun(script: TSTScript): TSTScript['commands'] {
 }
 
 /**
- * Names a `.tst` may use for a chip: its input and output pins and, for an HDL chip, the wires
- * between its parts, which the reference IDE resolves as well. The evaluator returns only the
- * outputs, so an internal wire's column still prints 0.
+ * Names a `.tst` may use for a chip, each with its width when known: its input and output pins
+ * and, for an HDL chip, the wires between its parts, which the reference IDE resolves as well and
+ * sizes from the part pin that writes them. The evaluator returns only the outputs, so an internal
+ * wire's column still prints 0.
  */
-function knownNames(chip: ChipDefinition): Set<string> {
-  const names = new Set([...chip.inputs, ...chip.outputs].map((p) => p.name))
-  if (chip.implementation.type !== 'hdl') return names
+function pinWidths(chip: ChipDefinition, registry: ChipRegistry): Map<string, number | undefined> {
+  const widths = new Map<string, number | undefined>([...chip.inputs, ...chip.outputs].map((p) => [p.name, p.width]))
+  if (chip.implementation.type !== 'hdl') return widths
   const parsed = parseHDL(chip.implementation.source)
-  if (!parsed.success) return names
+  if (!parsed.success) return widths
   for (const part of parsed.chip.parts) {
-    for (const conn of part.connections) {
-      if (conn.external !== 'true' && conn.external !== 'false') names.add(conn.external)
+    const outputs = registry.get(part.name)?.outputs ?? []
+    for (const { internal, internalSlice, external, externalSlice } of part.connections) {
+      if (external === 'true' || external === 'false' || widths.get(external) !== undefined) continue
+      const pin = externalSlice ? undefined : outputs.find((p) => p.name === internal)
+      widths.set(external, pin && (internalSlice ? internalSlice.end - internalSlice.start + 1 : pin.width))
     }
   }
-  return names
+  return widths
 }
 
 /** The reference's clock column: any `output-list` may name it (Project 3 onward). */
 const TIME_COLUMN = 'time'
 
 /** Each bare output-list name at its pin's width, as the reference IDE sizes it once it holds the chip. */
-function resolveColumns(columns: readonly TSTOutputColumn[], chip: ChipDefinition): TSTOutputColumn[] {
-  const widths = new Map([...chip.inputs, ...chip.outputs].map((pin) => [pin.name, pin.width]))
+function resolveColumns(columns: readonly TSTOutputColumn[], widths: ReadonlyMap<string, number | undefined>): TSTOutputColumn[] {
   return columns.map((column) => {
     const width = column.widthFromChip ? widths.get(column.name) : undefined
     return width === undefined ? column : { ...column, width }
@@ -85,7 +88,8 @@ function resolveColumns(columns: readonly TSTOutputColumn[], chip: ChipDefinitio
 
 /** The script with each bare output-list name at its pin's width. */
 export function resolveOutputColumns(script: TSTScript, chip: ChipDefinition): TSTScript {
-  return { commands: script.commands.map((cmd) => (cmd.type === 'output-list' ? { ...cmd, columns: resolveColumns(cmd.columns, chip) } : cmd)) }
+  const widths = new Map([...chip.inputs, ...chip.outputs].map((pin) => [pin.name, pin.width]))
+  return { commands: script.commands.map((cmd) => (cmd.type === 'output-list' ? { ...cmd, columns: resolveColumns(cmd.columns, widths) } : cmd)) }
 }
 
 /** The row of a failure in a `.cmp`'s header line, which comes before its data row 0. */
@@ -100,8 +104,8 @@ function gradeHeader(cmp: CmpFile, columns: readonly TSTOutputColumn[]): string 
 }
 
 /** Column i of the `.cmp` is output-list entry i; before the `.cmp`'s first row, its header line is graded. */
-function gradeRow(cmp: CmpFile, row: number, values: Record<string, number>, columns: readonly TSTOutputColumn[], chip: ChipDefinition | null): string | TestFailure | null {
-  const header = row === 0 ? gradeHeader(cmp, chip ? resolveColumns(columns, chip) : columns) : null
+function gradeRow(cmp: CmpFile, row: number, values: Record<string, number>, columns: readonly TSTOutputColumn[]): string | TestFailure | null {
+  const header = row === 0 ? gradeHeader(cmp, columns) : null
   if (header !== null) return header
   const named = cmp.columns.map((c, i) => ({ ...c, name: i < columns.length ? columns[i].name : c.name }))
   const mismatch = compareCmpRow(named.map((c) => values[c.name] ?? 0), cmp.rows[row], named, row)
@@ -128,15 +132,18 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
     error,
   })
 
-  const known = new Map<ChipDefinition, Set<string>>()
-  const hasPin = (chip: ChipDefinition, name: string): boolean => {
-    let names = known.get(chip)
-    if (!names) {
-      names = knownNames(chip)
-      known.set(chip, names)
+  const known = new Map<ChipDefinition, Map<string, number | undefined>>()
+  const widthsOf = (chip: ChipDefinition): Map<string, number | undefined> => {
+    let widths = known.get(chip)
+    if (!widths) {
+      widths = pinWidths(chip, registry)
+      known.set(chip, widths)
     }
-    return names.has(name)
+    return widths
   }
+  const hasPin = (chip: ChipDefinition, name: string): boolean => widthsOf(chip).has(name)
+  const printed = (): TSTOutputColumn[] => (activeChip ? resolveColumns(outputList, widthsOf(activeChip)) : outputList)
+  const failed = (failure: TestFailure): TestResult => ({ passed: false, totalSteps: outputRows.length, passedSteps: cmpRowIndex, outputRows, firstFailure: failure, error: null })
   // The reference web IDE skips an unknown name without a word, so a typo in a script
   // passes unnoticed; here it fails the run instead.
   const unknownPin = (chip: ChipDefinition, command: 'set' | 'output-list', pin: string, line: number | undefined): TestResult =>
@@ -194,9 +201,9 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
           if (cmpRowIndex >= cmpData.rows.length) {
             return fail(`Output row count ${outputRows.length} exceeds .cmp row count ${cmpData.rows.length}`)
           }
-          const graded = gradeRow(cmpData, cmpRowIndex, values, outputList, activeChip)
+          const graded = gradeRow(cmpData, cmpRowIndex, values, cmpRowIndex === 0 ? printed() : outputList)
           if (typeof graded === 'string') return fail(graded)
-          if (graded) return { passed: false, totalSteps: outputRows.length, passedSteps: cmpRowIndex, outputRows, firstFailure: graded, error: null }
+          if (graded) return failed(graded)
           cmpRowIndex++
         }
         break
@@ -210,6 +217,10 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
     // Parallel to the surplus-row guard above; both report emitted vs expected counts.
     return fail(`Output row count ${outputRows.length} is fewer than .cmp row count ${cmpData.rows.length}`)
   }
+  // With no row printed, the header line is all the reference compares.
+  const header = cmpData && outputRows.length === 0 ? gradeHeader(cmpData, printed()) : null
+  if (typeof header === 'string') return fail(header)
+  if (header) return failed(header)
 
   return {
     passed: true,
