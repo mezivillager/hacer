@@ -227,9 +227,11 @@ const scenariosOf = (report) => (report?.testResults ?? []).flatMap((file) => fi
 
 /** The scenario file's own failure (it did not load, or a hook threw) as `metrics`' caveat; a failing scenario is a result. */
 function suiteError({ scenarios }) {
-  const file = (scenarios?.testResults ?? []).find(({ status, message, assertionResults = [] }) =>
-    status === 'failed' && (message || assertionResults.length === 0))
-  return file ? `scenarios: ${file.message || 'failed with no tests'}` : null
+  const file = (scenarios?.testResults ?? []).find(({ status, message, assertionResults }) =>
+    status === 'failed' && (message || !(assertionResults ?? []).some((test) => test.status === 'failed')))
+  if (!file) return null
+  const none = (file.assertionResults ?? []).length === 0 ? 'no tests' : 'no failed test'
+  return `scenarios: ${file.message || `${(file.name ?? SCENARIO_FILE).split('/').at(-1)} failed with ${none}`}`
 }
 
 /** The vendored nand2tetris projects (#539): each directory under conformance/vectors/, its files counted by extension,

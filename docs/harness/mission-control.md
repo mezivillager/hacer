@@ -95,7 +95,9 @@ scripts. The pass count (#950) comes from the Project 1 scenario suite, `src/sce
 of its `project<N>/<Chip>: testChip passes` tests runs HACER's own HDL (`src/core/hdl/project1HdlSources.ts`) against
 the vendored `0<N>/<Chip>.tst` and `.cmp`. The collector runs that file once with vitest's JSON reporter and reads the
 report even when vitest exits 1, since a failing scenario is a result; any other exit, or output that is not a
-report, fails the `scenarios` input and leaves `metrics` `partial`. Only that exact title is a scenario, bare or as
+report, fails the `scenarios` input and leaves `metrics` `partial`. A scenario suite that fails to run — the file
+does not load, or a hook throws, so it fails with no failed test — reads as `partial` with the suite's error, not as
+no runner. Only that exact title is a scenario, bare or as
 vitest renders it with the name quoted (`'project1/And': testChip passes`); the file's `fails project1/Xor on the
 vendored empty template…` is not. A project's `passed` is how many of its `.tst` a passing scenario ran, over `of`, all its `.tst`: today
 `01` 16 of 16, and `02`–`05` 0 of their 23, a measured zero, until scenarios exist for them. `runner` is
