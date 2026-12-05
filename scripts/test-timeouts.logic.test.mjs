@@ -84,6 +84,21 @@ describe('findTimeoutGaps', () => {
     expect(gaps(source)).toEqual(['call execFileSync @2', 'test checks @3'])
   })
 
+  it('follows every helper of one name, when two scopes each declare one', () => {
+    const source = [
+      "import { spawnSync } from 'node:child_process'",
+      "describe('cli', () => {",
+      "  const run = () => spawnSync('git', [], { timeout: 20_000 })",
+      "  it('runs', () => { run() })",
+      '})',
+      "describe('data', () => {",
+      '  const run = (name) => ({ name })',
+      "  it('builds', () => { run('x') })",
+      '})',
+    ].join('\n')
+    expect(gaps(source)).toEqual(['test runs @4', 'test builds @8'])
+  })
+
   it('reads TypeScript', () => {
     const source = [
       "import { spawnSync } from 'node:child_process'",
