@@ -4,9 +4,10 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterAll, describe, it, expect } from 'vitest'
 import {
-  applyFixes, check, checkFailures, classifyPremise, commandDisposition, cutOverDate, downstream, expiryIssue, formatCheck, formatTree,
-  markPulls, matchesExpect, nextRulingId, parseAdr, parseLedger, parseLineage, parsePremises, parseRulings, planExpiryUpserts,
-  premisesFor, radius, readUnlinkedBaseline, shrunkBaseline, subgraph, toMermaid, trace, validateGraph, verifyExitCode,
+  MALFORMED_BASELINE_FILE, applyFixes, check, checkFailures, classifyPremise, commandDisposition, cutOverDate, downstream, expiryIssue,
+  formatCheck, formatTree, holdMalformed, markPulls, matchesExpect, nextRulingId, parseAdr, parseLedger, parseLineage, parsePremises,
+  parseRulings, planExpiryUpserts, premisesFor, radius, readMalformedBaseline, readUnlinkedBaseline, shrunkBaseline, sourceKind, subgraph,
+  toMermaid, trace, validateGraph, verifyExitCode,
 } from './lineage.logic.mjs'
 import { checkWorkflow, concurrencyGroups } from './required-checks.logic.mjs'
 
@@ -945,5 +946,90 @@ describe('lineage verify (#468)', () => {
     expect(yml).toMatch(/cancel-in-progress:\s*false/)
     // It posts no required context, so #530's rule against shared groups does not reach it.
     expect(checkWorkflow('lineage-verify.yml', yml)).toEqual([])
+  })
+})
+
+describe('a Decisions: line may name an inbox or judge entry (#1049)', () => {
+  const inboxText = (prefix, entries) => [
+    '# Inbox', '', '## Entry format', '', '```markdown', `### ${prefix}-NNN · <proposal>`, '- **Status:** proposed | approved | filed (#n)', '```', '',
+    ...entries.flatMap((id) => [`### ${id} · an entry`, '- **Status:** approved', '']),
+  ].join('\n')
+  const HARNESS = 'docs/harness/harness-inbox.md'
+  const JUDGE = 'docs/harness/judge-inbox.md'
+  const INBOX_SOURCES = [{ path: HARNESS, text: inboxText('HRN', ['HRN-016']) }, { path: JUDGE, text: inboxText('JDG', ['JDG-013']) }]
+  const pull = (number, line) => ({ number, title: `PR ${number}`, url: `https://github.com/mezivillager/hacer/pull/${number}`, body: `Fixes #1\n\n${line}\n` })
+  const errorsOf = (graph) => graph.errors.map(({ kind, id, value }) => [kind, id, value])
+
+  it('reads every inbox through parseInbox, each entry an inbox-entry artefact defined like a ledger row', () => {
+    expect(['fidelity', 'harness', 'product', 'judge'].map((name) => sourceKind(`docs/harness/${name}-inbox.md`))).toEqual(Array(4).fill('inbox'))
+    expect(sourceKind('docs/harness/other-inbox.md')).toBeNull()
+    const graph = parseLineage(INBOX_SOURCES)
+    expect(graph.artefacts.filter((artefact) => artefact.kind === 'inbox-entry')).toEqual([
+      { id: 'HRN-016', kind: 'inbox-entry', title: 'an entry', status: 'approved', source: `${HARNESS}:10` },
+      { id: 'JDG-013', kind: 'inbox-entry', title: 'an entry', status: 'approved', source: `${JUDGE}:10` },
+    ])
+    expect(graph.errors).toEqual([])
+  })
+
+  it('HRN-016 (#834) and JDG-013 write an implements edge and no error, and the graph keeps to the schema', () => {
+    const graph = parseLineage(INBOX_SOURCES, [pull(902, 'Decisions: HRN-016 (#834)'), pull(1045, '- **Decisions:** JDG-013')])
+    expect(edgeLines(graph.edges)).toEqual(['#902 implements HRN-016', '#1045 implements JDG-013'])
+    expect(graph.errors).toEqual([])
+    expect(validateGraph(graph)).toEqual([])
+  })
+
+  it('an inbox-shaped id with no entry is dangling-id', () => {
+    expect(errorsOf(parseLineage(INBOX_SOURCES, [pull(903, 'Decisions: HRN-999')]))).toEqual([['dangling-id', 'HRN-999', undefined]])
+  })
+
+  it('prose after none, a range and a ruling with a note stay malformed, each naming its value', () => {
+    const lines = ['Decisions: none. This implements the panel approval', 'Decisions: R843–R851', 'Decisions: R850 (the panel rule)', 'Decisions: HRN-016(#834)']
+    expect(errorsOf(parseLineage(INBOX_SOURCES, lines.map((line, k) => pull(910 + k, line))))).toEqual([
+      ['malformed', '#910', 'none. This implements the panel approval'],
+      ['malformed', '#911', 'R843–R851'],
+      ['malformed', '#912', 'R850 (the panel rule)'],
+      ['malformed', '#913', 'HRN-016(#834)'],
+    ])
+  })
+
+  it('takes an inbox id only on a Decisions: line', () => {
+    const rulings = parseRulings(`${DECISIONS}/rulings/2026-10-30-x.md`, '## R1 — t\nBuilds on: HRN-016\n')
+    expect(errorsOf(rulings)).toEqual([['malformed', 'R1', 'HRN-016']])
+  })
+
+  it('an inbox parseInbox refuses is an error at its line, not a crash', () => {
+    const broken = inboxText('HRN', []).concat('### HRN-016 · no status\n')
+    expect(parseLineage([{ path: HARNESS, text: broken }]).errors).toMatchObject([{ kind: 'malformed', where: [`${HARNESS}:10`] }])
+  })
+})
+
+describe('the malformed baseline holds history (#1049)', () => {
+  const pull = (number, line) => ({ number, title: `PR ${number}`, url: `https://github.com/mezivillager/hacer/pull/${number}`, body: `${line}\n` })
+  const errorsOf = (graph) => graph.errors.map(({ kind, id, value }) => [kind, id, value])
+
+  it('holds a listed error, keeps a new one, and reports a row nothing matches any more', () => {
+    const graph = parseLineage([], [pull(815, 'Decisions: R843–R851'), pull(816, 'Decisions: R1–R2')])
+    const held = holdMalformed(graph, [{ item: '#815', value: 'R843–R851' }, { item: '#9', value: 'gone' }])
+    expect(errorsOf(held)).toEqual([['malformed', '#816', 'R1–R2'], ['stale-baseline', '#9', 'gone']])
+    expect(held.errors[1].where).toEqual([MALFORMED_BASELINE_FILE])
+    expect(errorsOf(holdMalformed(graph, [{ item: '#815', value: 'R843–R851' }, { item: '#816', value: 'R1–R2' }]))).toEqual([])
+  })
+
+  it('reads { malformed: [{ item, value }] }, nothing from a missing file, and null from any other shape', () => {
+    expect(readMalformedBaseline(null)).toEqual([])
+    expect(readMalformedBaseline('{ "malformed": [{ "item": "#1", "value": "x" }] }')).toEqual([{ item: '#1', value: 'x' }])
+    for (const text of ['[]', 'nope', '{ "malformed": {} }', '{ "malformed": [{ "item": 1, "value": "x" }] }', '{ "malformed": [{ "item": "#1" }] }']) {
+      expect(readMalformedBaseline(text)).toBeNull()
+    }
+    expect(errorsOf(holdMalformed(parseLineage([]), null))).toEqual([['unreadable-baseline', MALFORMED_BASELINE_FILE, undefined]])
+  })
+
+  it('commits one row per line, each a PR or issue and one value, none twice', () => {
+    const text = readFileSync(path.join(REPO, MALFORMED_BASELINE_FILE), 'utf8')
+    const rows = readMalformedBaseline(text)
+    expect(rows.length).toBeGreaterThan(0)
+    expect(rows.every((row) => /^#\d+$/.test(row.item))).toBe(true)
+    expect(new Set(rows.map((row) => JSON.stringify(row))).size).toBe(rows.length)
+    expect(text.split('\n').filter((line) => line.includes('"item"'))).toHaveLength(rows.length)
   })
 })

@@ -444,6 +444,16 @@ export function checkFailures({ unlinked, unresolved, cutOver, withoutBuildsOn, 
 /** The baseline text `check --shrink` writes, or null unless `unlinked` is below what it allows: it never rises. */
 export const shrunkBaseline = (unlinked, allowed) => (allowed !== null && unlinked < allowed ? `${JSON.stringify({ unlinked }, null, 2)}\n` : null)
 
+export const MALFORMED_BASELINE_FILE = 'scripts/lineage-malformed.baseline.json'
+
+export function readMalformedBaseline() {
+  throw new Error('not implemented')
+}
+
+export function holdMalformed() {
+  throw new Error('not implemented')
+}
+
 /** An ADR's header bullets: the fields above its first `##` section. */
 function headerFields(text) {
   const lines = proseLines(text)

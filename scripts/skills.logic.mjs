@@ -180,7 +180,7 @@ export const BRIEF_INVARIANTS = [
       {
         id: 'pr-body-names-decisions',
         phrases: [
-          'a `Decisions:` line (the decision ids this PR implements — `ADR-NNNN`, `R<n>` or `P-<n>`, comma-separated — or `none`',
+          'a `Decisions:` line (the decisions this PR implements, written as **Decisions line:** says',
         ],
       },
       {
@@ -441,6 +441,12 @@ export const TWIN_SENTENCES = [
     owner: 'docs/harness/verifier-brief.md',
     anchor: '**Showing nits:** ',
     twins: [{ file: '.claude/agents/hacer-verifier.md', part: 'body' }],
+  },
+  {
+    id: 'decisions-line-ids-or-none',
+    owner: 'docs/harness/implementer-brief.md',
+    anchor: '**Decisions line:** ',
+    twins: [{ file: 'docs/harness/issue-form.md', part: 'body' }],
   },
   {
     id: 'queue-up-risk-2-plan-slices',
