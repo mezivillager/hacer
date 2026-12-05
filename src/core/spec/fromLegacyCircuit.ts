@@ -250,9 +250,9 @@ export function tracer(legacy: DeserializedCircuit, ins: Port[], partOf: Parts, 
 
 /**
  * Import a version-1 canvas document as a spec (ADR-0020 §1, §10), one way. Everything inferred, kept or
- * lost is an `ImportNote` in `sidecar.notes`; `doc` is null when the document cannot be imported at all.
+ * lost is an `ImportNote` in `sidecar.notes`; `doc` is null when the document cannot be imported at all. `placeOf` is for tests, as in `tracer`.
  */
-export function fromLegacyCircuit(saved: SerializedCircuit): LegacyImport {
+export function fromLegacyCircuit(saved: SerializedCircuit, { placeOf }: Pick<TraceOptions, 'placeOf'> = {}): LegacyImport {
   const sidecar = emptySidecar()
   const notes = sidecar.notes
   const note = (kind: string, detail: string, at: { partId?: PartId; pin?: string } = {}): void => {
@@ -292,7 +292,7 @@ export function fromLegacyCircuit(saved: SerializedCircuit): LegacyImport {
   legacy.inputNodes.forEach((n, i) => addHint(`in:${ins[i].name}`, n, `The input "${n.name}" (${n.id})`, { pin: ins[i].name }))
   legacy.outputNodes.forEach((n, i) => addHint(`out:${outs[i].name}`, n, `The output "${n.name}" (${n.id})`, { pin: outs[i].name }))
 
-  const resolve = tracer(legacy, ins, partOf)
+  const resolve = tracer(legacy, ins, partOf, { placeOf })
 
   const sinkKey = ({ type, entityId, pinId }: Endpoint): string | null => {
     if (type === 'gate') return partOf.get(entityId)?.gate.inputs.some((p) => p.id === pinId) ? `gate:${entityId}:${pinId}` : null
