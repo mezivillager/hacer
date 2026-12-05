@@ -66,7 +66,7 @@ function join(inputs: Value[][]): Value[] {
 }
 interface Placed { position: { x: number; y: number; z: number }; rotation: { y: number } }
 const AXES = ['x', 'y', 'z'] as const
-const hint = (at: Placed): Hint => ({ x: at.position.x, y: at.position.y, z: at.position.z, rotation: at.rotation.y, origin: 'user' })
+const hint = (at: Placed): Hint => ({ x: at.position.x, y: at.position.y, z: at.position.z, ...(Number.isFinite(at.rotation.y) && { rotation: at.rotation.y }), origin: 'user' })
 const placeable = ({ position }: Placed): boolean => AXES.every((axis) => Number.isFinite(position[axis]))
 const shown = (value: unknown): string => (value === undefined ? 'missing' : typeof value === 'number' ? String(value) : JSON.stringify(value))
 const whereAt = ({ position }: Placed): string => AXES.map((axis) => `${axis} ${shown(position[axis])}`).join(', ')
@@ -281,8 +281,12 @@ export function fromLegacyCircuit(saved: SerializedCircuit): LegacyImport {
   const parts: Part[] = legacy.gates.map((g, i) => ({ id: `p${i + 1}`, chip: g.chipName }))
   const partOf = new Map(legacy.gates.map((gate, index) => [gate.id, { gate, index, id: parts[index].id }]))
   const addHint = (id: NodeId, at: Placed, what: string, on: { partId?: PartId; pin?: string }): void => {
-    if (placeable(at)) sidecar.hints['3d'][id] = hint(at)
-    else note('position-dropped', `${what} is at ${whereAt(at)}: a position needs three finite numbers, so it imports without a hint`, on)
+    if (!placeable(at)) {
+      note('position-dropped', `${what} is at ${whereAt(at)}: a position needs three finite numbers, so it imports without a hint`, on)
+      return
+    }
+    sidecar.hints['3d'][id] = hint(at)
+    if (!Number.isFinite(at.rotation.y)) note('rotation-dropped', `${what} has rotation y ${shown(at.rotation.y)}: a rotation needs a finite number, so the hint imports without one`, on)
   }
   legacy.gates.forEach((g, i) => addHint(parts[i].id, g, `The gate "${g.id}" (${parts[i].id})`, { partId: parts[i].id }))
   legacy.inputNodes.forEach((n, i) => addHint(`in:${ins[i].name}`, n, `The input "${n.name}" (${n.id})`, { pin: ins[i].name }))
