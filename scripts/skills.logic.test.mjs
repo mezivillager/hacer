@@ -184,6 +184,7 @@ describe('the harness briefs keep their load-bearing rules', () => {
       'docs/harness/product-brief.md',
       'docs/harness/fidelity-brief.md',
       'docs/harness/retro-brief.md',
+      'docs/harness/inbox-panel-brief.md',
       '.claude/skills/ha-next/SKILL.md',
     ])
     expect(BRIEF_INVARIANTS.every((i) => i.present.length > 0)).toBe(true)
