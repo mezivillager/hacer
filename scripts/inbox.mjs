@@ -13,7 +13,7 @@ const ROOT = path.join(import.meta.dirname, '..')
 const USAGE = `usage: node scripts/inbox.mjs list [--status <s>] [--json]   every entry: id, status, file:line, title
        node scripts/inbox.mjs status <id> [--not <s>]        exit 1 while the entry's status is still <s>
        node scripts/inbox.mjs set <id> <status>              rewrite the entry's Status line, within its file's grammar (filed, declined, deferred: a note may follow)
-       node scripts/inbox.mjs queue [--dry-run]              a review issue per proposed entry that has none yet`
+       node scripts/inbox.mjs queue [--dry-run]              a review issue per proposed entry that has none yet; HRN entries share one, at most five to a batch`
 const COMMANDS = {
   list: [{ status: { type: 'string' }, json: { type: 'boolean' } }, 0],
   status: [{ not: { type: 'string' } }, 1],
