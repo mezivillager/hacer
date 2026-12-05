@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:36:13.393Z",
+  "generatedAt": "2026-12-05T19:40:36.703Z",
   "head": {
-    "sha": "e08253d87440f80397e4b86d3b81062aa62f35bf",
-    "date": "2026-12-05T22:34:56+03:00",
-    "subject": "docs(harness): the records PR gives each section 3 failure a ledger row (HRN-031)"
+    "sha": "f5be67281af6a8711f3638d3850ca5803e784be7",
+    "date": "2026-12-05T22:39:34+03:00",
+    "subject": "test(harness): every synchronous child in a test names its timeout, and its test a limit (#1051)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T19:36:13.393Z",
+      "fetchedAt": "2026-12-05T19:40:36.703Z",
       "status": "ok"
     }
   },
@@ -100,12 +100,12 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 26,
+        "open": 25,
         "ready": 8,
-        "inProgress": 1,
+        "inProgress": 0,
         "needsHuman": 3,
         "staleClaims": [],
-        "agentReady": 10,
+        "agentReady": 9,
         "filedElsewhere": [
           151,
           1047
@@ -476,7 +476,6 @@
     "dormant": {
       "dormant": false,
       "agentPrs": [
-        1107,
         1071,
         514
       ]
@@ -2144,22 +2143,6 @@
         "reason": "claimed"
       },
       {
-        "number": 1051,
-        "title": "A test that runs a child process synchronously names its own limits, and a lint fails one that does not (HRN-022)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "in-progress",
-          "risk:1"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 1056,
         "title": "Test Lab: a .cmp header failure shows the engine's row −1 instead of the header line (PR #1048 follow-up)",
         "labels": [
@@ -2267,7 +2250,6 @@
         993,
         994,
         1037,
-        1051,
         1109
       ],
       "foundation": [
@@ -2383,32 +2365,6 @@
   },
   "prs": {
     "open": [
-      {
-        "number": 1107,
-        "title": "chore(harness): lint:test-timeouts — a synchronous child in a test names its timeout and its test a limit (#1051)",
-        "url": "https://github.com/mezivillager/hacer/pull/1107",
-        "author": "mezivillager",
-        "labels": [
-          "project:harness",
-          "risk:1"
-        ],
-        "headRefName": "chore/1051-test-timeouts",
-        "isDraft": false,
-        "createdAt": "2026-12-05T19:30:06Z",
-        "mergedAt": null,
-        "closes": [
-          1051
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Sonnet 5.5",
-            "at": "2026-12-05T19:34:25Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1107#issuecomment-7444097300"
-          }
-        ]
-      },
       {
         "number": 1086,
         "title": "chore(deps): bump github/codeql-action/upload-sarif from 4.38.3 to 4.39.5",
@@ -2622,6 +2578,32 @@
             "model": "Sonnet 5.5",
             "at": "2026-12-05T19:33:32Z",
             "url": "https://github.com/mezivillager/hacer/pull/1108#issuecomment-7444084751"
+          }
+        ]
+      },
+      {
+        "number": 1107,
+        "title": "chore(harness): lint:test-timeouts — a synchronous child in a test names its timeout and its test a limit (#1051)",
+        "url": "https://github.com/mezivillager/hacer/pull/1107",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:1"
+        ],
+        "headRefName": "chore/1051-test-timeouts",
+        "isDraft": false,
+        "createdAt": "2026-12-05T19:30:06Z",
+        "mergedAt": "2026-12-05T19:39:35Z",
+        "closes": [
+          1051
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5",
+            "at": "2026-12-05T19:34:25Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1107#issuecomment-7444097300"
           }
         ]
       },
@@ -4169,31 +4151,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/961#issuecomment-6339575802"
           }
         ]
-      },
-      {
-        "number": 960,
-        "title": "docs(decisions): rulings R880-R887 of the 2026-10-22 run, with ledger rows and inbox statuses",
-        "url": "https://github.com/mezivillager/hacer/pull/960",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/2026-10-22-rulings-ledger",
-        "isDraft": false,
-        "createdAt": "2026-10-22T11:11:53Z",
-        "mergedAt": "2026-10-22T11:15:51Z",
-        "closes": [],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "coordinator (risk:0 docs-only exception, ha-next §4)",
-            "at": "2026-10-22T11:14:50Z",
-            "url": "https://github.com/mezivillager/hacer/pull/960#issuecomment-6339382518"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4340,7 +4297,7 @@
         "number": 1051,
         "ref": "refs/heads/claim/1051",
         "sha": "2c53566a88144963143fa43cb530c126c78d74de",
-        "state": "OPEN",
+        "state": "CLOSED",
         "title": "A test that runs a child process synchronously names its own limits, and a lint fails one that does not (HRN-022)",
         "url": "https://github.com/mezivillager/hacer/issues/1051",
         "labels": [
@@ -4349,7 +4306,7 @@
           "in-progress",
           "risk:1"
         ],
-        "onClosedIssue": false,
+        "onClosedIssue": true,
         "claim": {
           "claimedBy": "claude-implementer-1051",
           "intent": "building",
@@ -4649,7 +4606,7 @@
         }
       }
     ],
-    "onClosedIssues": 14
+    "onClosedIssues": 15
   },
   "cloudLane": {
     "items": [
@@ -6744,7 +6701,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 9
+        "merges": 8
       },
       {
         "date": "2026-10-23",
@@ -6764,26 +6721,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 15
+        "merges": 16
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T19:36:13.393Z",
-      "merged": 15,
+      "since": "2026-11-21T19:40:36.703Z",
+      "merged": 16,
       "openToMergeHours": {
         "median": 0.2,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 15,
+        "of": 16,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 13,
-          "withVerdict": 13,
+          "merged": 14,
+          "withVerdict": 14,
           "without": []
         },
         "nonCode": {
@@ -18113,11 +18070,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "e08253d87440f80397e4b86d3b81062aa62f35bf",
+        "sha": "f5be67281af6a8711f3638d3850ca5803e784be7",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47560419649/job/145800161592",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560863508/job/145801573047",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18549,52 +18506,6 @@
         "conclusion": "SUCCESS",
         "completedAt": "2026-12-03T23:48:04Z",
         "url": "https://github.com/mezivillager/hacer/actions/runs/47230284847/job/144695242431",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
-        "verdict": "PASS",
-        "fields": {
-          "known": 68,
-          "new": 0
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1107,
-        "sha": "ec63b376ed6a56b970f0672226be938a66bf561b",
-        "check": "pr-hygiene",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T19:30:24Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47559948231/job/145798693804",
-        "line": "HYGIENE: WARN reviewable=198 test=247 excluded=0 files=4 issue=#1051 linked=fixes",
-        "verdict": "WARN",
-        "fields": {
-          "reviewable": 198,
-          "test": 247,
-          "excluded": 0,
-          "files": 4,
-          "issue": "#1051",
-          "linked": "fixes"
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1107,
-        "sha": "ec63b376ed6a56b970f0672226be938a66bf561b",
-        "check": "browser-qa",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T19:30:25Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47559948367/job/145798693694",
-        "line": "BROWSER-QA: skipped (no critical paths)",
-        "verdict": "SKIPPED",
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1107,
-        "sha": "ec63b376ed6a56b970f0672226be938a66bf561b",
-        "check": "ci",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T19:33:55Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47559947957/job/145798694668",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
