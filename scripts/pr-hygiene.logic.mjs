@@ -58,11 +58,12 @@ const EXCLUSIONS = [
   ['vectors', (p) => p.startsWith('conformance/vectors/')],
   ['fixture', (p) => p.startsWith('scripts/fixtures/')],
   ['changelog', (p) => p === 'CHANGELOG.md'],
-  // A research deliverable's appendices — measurements, outside research, review transcripts — are
-  // evidence a reader consults, not prose anyone line-reviews. The report beside them still counts.
-  // Decided (#345): a directory rule, so an appendix's scripts are evidence too, whatever the
-  // extension; matched in any case, since a case-insensitive checkout cannot tell `Evidence/` apart.
-  ['evidence', (p) => /^docs\/research\/[^/]+\/evidence\//.test(p.toLowerCase())],
+  // A research deliverable's or a review cycle's appendices — measurements, outside research,
+  // transcripts — are evidence a reader consults, not prose anyone line-reviews. The report beside
+  // them still counts. Decided (#345): a directory rule, so an appendix's scripts are evidence
+  // too, whatever the extension; matched in any case, since a case-insensitive checkout cannot tell
+  // `Evidence/` apart.
+  ['evidence', (p) => /^docs\/(research|harness\/reviews)\/[^/]+\/evidence\//.test(p.toLowerCase())],
 ]
 
 /**

@@ -36,9 +36,8 @@ ask what enforces it:
 - **a required check** (`ci`, `pr-hygiene`, `browser-qa`);
 - **only an agent following a brief.**
 
-Part of the loop runs on the owner's machine, and neither cloud sessions nor the cloud lane
-(`docs/harness/cloud-queue.md`) can see it: the `autonomous` skill, the hooks, and the run
-directories. You may describe it by path and purpose.
+Part of the loop runs on the owner's machine, and a cloud session cannot see it: the `autonomous`
+skill, the hooks, and the run directories. You may describe it by path and purpose.
 
 ## 3. Questions to answer
 
