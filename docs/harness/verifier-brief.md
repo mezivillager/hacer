@@ -30,6 +30,9 @@ model its `VERIFIER-TIER:` line names.
 7. **Try to break it:** 2–3 throwaway tests for edge cases the author is likely to have missed. Do not commit them.
 8. Remove the worktree.
 
+- **Orphaned workers (L068):** Before reporting, check for test workers left with PPID 1 by a killed run, and kill them.
+- **No artificial load (L074):** Never generate artificial CPU load on the owner's machine to reproduce a load-dependent failure.
+
 ## Verdict rules
 - **BLOCK** only with `file:line` plus a failing command or a concrete input/output. Never for taste.
 - **Refactor PRs:** each assertion line `pr-hygiene` names as changed in a refactor PR is a stop: show that it was generalised (the same check over more cases) or moved, or **BLOCK** on it, citing that line.

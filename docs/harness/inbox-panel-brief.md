@@ -5,8 +5,8 @@ For the coordinator, on one `inbox-review` issue. `node scripts/inbox.mjs queue`
 new `proposed` entries in `harness-inbox.md` (§5). An HRN entry marked `**Review:** own`, a policy
 change to a correctness gate, gets one of its own. Each is labelled `agent-ready` `risk:0`
 `project:upkeep`, so the loop picks them at the upkeep slot's pace. Opus
-(verify) and Grok (read-only) review the entry through the `multi-review` skill on the owner's
-machine; a fresh-context Opus **panel** weighs the two reports and decides `approved`,
+(verify; read-only for a PRD entry, R868) and Grok (read-only) review the entry through the
+`multi-review` skill on the owner's machine; a fresh-context Opus **panel** weighs the two reports and decides `approved`,
 `declined (<reason>)` or `deferred (<until>)`. Its decision stands in for the owner's (owner,
 2026-10-17, #778): there is no split verdict, nothing waits for the owner, and the owner may
 override any status at any time. A question the panel finds is the owner's to decide, beyond the
@@ -27,15 +27,17 @@ The commit, the one line approval changes, is what the reviewers review. It is n
 
 ## 2. The reviews
 
-`run-reviews` is the `multi-review` skill's launcher. First
-`run-reviews --check --models opus,grok --worktree ../hacer-wt-inbox-<id>`. If either model is
+`run-reviews` is the `multi-review` skill's launcher. `<models>` is `opus,grok`, and
+`opus:read-only,grok` for a PRD entry (R868: a verify-mode Opus ran three browser runs that mounted
+the 3D canvas, which ADR-0016 bars on the laptop, so it can read and cannot run). First
+`run-reviews --check --models <models> --worktree ../hacer-wt-inbox-<id>`. If either model is
 unavailable, release the claim (`node scripts/backlog.mjs release <n> --by <id>`): the task is
 retried at its next pick, and no decision is made on one model. Otherwise launch it in the
 background:
 
 ```bash
 run-reviews --summary-file <scratch>/summary-<id>.txt --worktree ../hacer-wt-inbox-<id> --base origin/main \
-  --run-dir ~/.claude/runs/reviews/<YYYY-MM-DD>-inbox-<id>/ --models opus,grok --spec docs/north-star.md
+  --run-dir ~/.claude/runs/reviews/<YYYY-MM-DD>-inbox-<id>/ --models <models> --spec docs/north-star.md
 ```
 
 Write the summary file with the Write tool or a quoted heredoc (`<<'EOF'`): the template contains
@@ -68,25 +70,32 @@ own. The panel:
 
    ```markdown
    ## Inbox panel: APPROVED | DECLINED | DEFERRED
-   - **Opus (verify):** <position>
+   - **Opus (<mode>):** <position>
    - **Grok (read-only):** <position>
    - **Reason:** <why, and which position it found more reasonable>
    - **Findings accepted:** <one line each, or none>
 
-   Verified on: panel Opus (<model id>); reviewers Opus (verify) and Grok (read-only) · origin/main <SHA> · run dir <YYYY-MM-DD>-inbox-<id>
+   Verified on: panel Opus (<model id>); reviewers Opus (<mode>) and Grok (read-only) · origin/main <SHA> · run dir <YYYY-MM-DD>-inbox-<id>
    ```
+
+   `<mode>` is `verify`, or `read-only` for a PRD entry (R868).
 
 5. If approved, files the entry's draft issue, amended by the findings it accepted, with the
    entry's own labels and `agent-ready` at any risk, since its approval is the owner's (#778):
    `fidelity` and `--parent <target epic>` for FID, `project:harness` for HRN, the target epic's
    `project:` label for PRD, and the draft's `risk:`. A FID issue takes the `project:` bucket its
    work belongs to, never `core` (an enabler) or `surfaces` (outside the cycle), and the target
-   epic as `--parent` (R851).
+   epic as `--parent` (R851). A step only the owner's hand can carry out (his machine's
+   configuration outside the repo, a ruleset or security setting, an account connection, or a
+   secret) is filed `needs-human` instead, with the command, the undo and the check, and any
+   in-repo part is its own `agent-ready` issue, as `judge-brief.md` §3 item 6 does for the judge
+   (R865).
 
 ## 4. The status
 
 The coordinator writes it with `node scripts/inbox.mjs set <ID> "<status>"` in a docs-only PR
-(`risk:0`, `project:harness`; the run's records PR may carry it): `filed (#<issue>)`, or
+(`risk:0`, `project:harness`; the run's records PR may carry it): `filed (#<issue>)`, which may name both
+issues when R865 split the entry (`filed (#871), with #870 as the owner's one ln -s (R865)`), or
 `declined (inbox panel, #<n>: <reason>)`, or `deferred (inbox panel, #<n>: <until>)`. `set` refuses
 a value outside the file's own grammar. Once the PR merges,
 `node scripts/inbox.mjs status <ID> --not proposed` exits 0: close `<n>`, release the claim, and
@@ -128,14 +137,16 @@ A batch issue lists up to five HRN entries, one `Inbox-entry:` line each; `<IDs>
   ```markdown
   ## Inbox panel: batch
   ### <ID>: APPROVED | DECLINED | DEFERRED
-  - **Opus (verify):** <position on this entry>
+  - **Opus (<mode>):** <position on this entry>
   - **Grok (read-only):** <position on this entry>
   - **Reason:** <why, and which position it found more reasonable>
   - **Findings accepted:** <one line each, or none>
 
   ### <next ID>: …
 
-  Verified on: panel Opus (<model id>); reviewers Opus (verify) and Grok (read-only) · origin/main <SHA> · run dir <YYYY-MM-DD>-inbox-batch-<n>
+  Verified on: panel Opus (<model id>); reviewers Opus (<mode>) and Grok (read-only) · origin/main <SHA> · run dir <YYYY-MM-DD>-inbox-batch-<n>
   ```
+
+  A batch holds HRN entries only, so `<mode>` is `verify` (R868).
 
 - **The status** of every listed entry is written in one PR, by §4.
