@@ -157,9 +157,11 @@ and seeds within the threshold; any other `risk:2` issue goes to the judge:
    risk, with no ruling in front of it (R844, R889; `docs/harness/inbox-panel-brief.md` §3 item 5,
    `docs/harness/judge-brief.md` §3 item 5).
 3. **Plan slices at `risk:2`:** the coordinator may file a `risk:2` issue `agent-ready` only when
-   all four hold: it is a slice of an owner-approved plan, or a follow-up filed from a review of a
-   PR in that plan's series and inside the plan's scope; its body links the owner's approval of that
-   plan; a ruling names the issue and the plan and makes the issue `agent-ready` (a ruling that only
+   all four hold: it is a slice of a plan approved by the owner, or by the inbox panel or the judge
+   on his behalf (R844, R889), or a follow-up filed from a review of a PR in that plan's series and
+   inside the plan's scope; its body links that approval: the owner's own words, or the panel's or
+   the judge's decision comment on the `inbox-review` or `judge-review` issue that approved the plan;
+   a ruling names the issue and the plan and makes the issue `agent-ready` (a ruling that only
    reports a label applied against this rule does not count); and an Opus builder builds it and a
    fresh Opus verifier checks it, with an ADR-0018 §2 fidelity review added when it changes
    semantics under `src/core/**` or `src/simulation/**`.
