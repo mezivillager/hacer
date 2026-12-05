@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import {
   CANNOT_REBASE,
+  DEPENDABOT,
   decide,
   mergeCommits,
   missingScope,
@@ -10,6 +11,7 @@ import {
   requiredContexts,
   stopOnRefusal,
   tokenScopes,
+  verdictGate,
   withRerunMarker,
 } from './merge-on-green.logic.mjs'
 
@@ -423,8 +425,51 @@ describe('outcome — the last line of every run', () => {
     for (const action of ending) expect(outcome(action.kind, { pr: '1', head }).exit).toBe(action.exit)
   })
 
+  it('no trusted PASS: its own outcome word for missing and for block, exit 5, never needs-person or exit 4', () => {
+    expect(outcome('no-verdict', { pr: '775', head })).toEqual({ exit: 5, line: `MERGE-ON-GREEN: no-verdict pr=775 head=${head} exit=5` })
+    expect(outcome('verdict-block', { pr: '399', head })).toEqual({
+      exit: 5,
+      line: `MERGE-ON-GREEN: verdict-block pr=399 head=${head} exit=5`,
+    })
+  })
+
   it('has no line for an action that does not end a run', () => {
     expect(() => outcome('wait', { pr: '1', head })).toThrow(/wait/)
+  })
+})
+
+describe('verdictGate — the newest trusted verdict, read as Mission Control reads it (#1050)', () => {
+  const allowlist = ['mezivillager']
+  // The heading and first field of #1097's verdict, comment 7441846667.
+  const PASS = '## Verifier verdict: PASS\n**Verified on:** Sonnet 5.5 (claude-sonnet-5-5) · **Reviewable lines:** 182 added / 4 removed (budget 400)'
+  const BLOCK = '## Verifier verdict: BLOCK\n**Verified on:** Opus 5.5 (claude-opus-5-5)'
+  const by = (login, body) => ({ author: { login }, body, createdAt: '2026-12-05T00:00:00Z', url: `https://example.test/${login}` })
+
+  it('a `## Verifier verdict: PASS` from an allowlisted login is pass', () => {
+    expect(verdictGate('mezivillager', [by('mezivillager', PASS)], allowlist)).toBe('pass')
+  })
+
+  it('`## Verdict: PASS` alone is missing (#913, #925), and so is no comment at all (#775)', () => {
+    expect(verdictGate('mezivillager', [by('mezivillager', '## Verdict: PASS\nAll criteria met.')], allowlist)).toBe('missing')
+    expect(verdictGate('mezivillager', [], allowlist)).toBe('missing')
+  })
+
+  it('the newest trusted verdict decides: BLOCK after PASS is block, PASS after BLOCK is pass', () => {
+    expect(verdictGate('mezivillager', [by('mezivillager', PASS), by('mezivillager', BLOCK)], allowlist)).toBe('block')
+    expect(verdictGate('mezivillager', [by('mezivillager', BLOCK), by('mezivillager', PASS)], allowlist)).toBe('pass')
+  })
+
+  it('a PASS from a login off the allowlist is missing', () => {
+    expect(verdictGate('mezivillager', [by('outsider', PASS)], allowlist)).toBe('missing')
+  })
+
+  it('a BLOCK from a login off the allowlist, after a trusted PASS, is pass', () => {
+    expect(verdictGate('mezivillager', [by('mezivillager', PASS), by('outsider', BLOCK)], allowlist)).toBe('pass')
+  })
+
+  it('a dependabot PR with no comment is pass', () => {
+    expect(DEPENDABOT).toBe('app/dependabot')
+    expect(verdictGate(DEPENDABOT, [], allowlist)).toBe('pass')
   })
 })
 
