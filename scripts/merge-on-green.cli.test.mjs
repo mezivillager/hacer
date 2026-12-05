@@ -12,6 +12,9 @@ const SCRIPT = path.join(import.meta.dirname, 'merge-on-green.mjs')
 const FIXTURES = path.join(import.meta.dirname, 'fixtures/merge-on-green')
 const read = (name) => readFileSync(path.join(FIXTURES, name), 'utf8')
 const cleanup = []
+/** A comment as the tool's jq maps `gh api repos/<repo>/issues/<n>/comments`. */
+const comment = (login, body) => ({ author: { login }, body, createdAt: '2026-12-05T00:00:00Z', url: `https://example.test/${login}` })
+const TRUSTED_PASS = comment('mezivillager', '## Verifier verdict: PASS\n**Verified on:** Sonnet 5.5 (claude-sonnet-5-5)')
 
 afterEach(() => {
   while (cleanup.length > 0) rmSync(cleanup.pop(), { recursive: true, force: true })
@@ -43,6 +46,7 @@ case "$2" in
   */activity*) cat "$STUB/pushes.json"; exit 0 ;;
   */pulls/*/commits*) cat "$STUB/commits.json"; exit 0 ;;
   */pulls/*/files*) cat "$STUB/files.txt"; exit 0 ;;
+  */issues/*/comments*) cat "$STUB/comments.txt"; exit 0 ;;
   */jobs*) echo '[]'; exit 0 ;;
   *actions/runs*) cat "$STUB/runs.json"; exit 0 ;;
 esac
@@ -54,9 +58,10 @@ exit 1
  * Runs the tool once against a recorded state. `rules: false` makes the rulesets call fail too;
  * `refuse` maps `view`, `merge`, `graphql` or `user` to the stderr line gh prints when GitHub refuses that call;
  * `checks` replaces the head's check runs; `user` is what `gh api -i user` prints; `files` are the
- * pages of the PR's files; `afterMerge` is the PR an accepted merge leaves.
+ * pages of the PR's files; `comments` the pages of its comments (default: one trusted PASS);
+ * `afterMerge` is the PR an accepted merge leaves.
  */
-function runTool(state, { rules = true, args = ['1'], pr = {}, refuse = {}, checks, user, files = [[]], afterMerge, env = {} } = {}) {
+function runTool(state, { rules = true, args = ['1'], pr = {}, refuse = {}, checks, user, files = [[]], comments = [[TRUSTED_PASS]], afterMerge, env = {} } = {}) {
   const stub = mkdtempSync(path.join(tmpdir(), 'merge-on-green-'))
   cleanup.push(stub)
   const fixture = JSON.parse(read(`${state}.json`))
@@ -66,6 +71,7 @@ function runTool(state, { rules = true, args = ['1'], pr = {}, refuse = {}, chec
   writeFileSync(path.join(stub, 'runs.json'), `${JSON.stringify(fixture.workflowRuns)}\n`)
   writeFileSync(path.join(stub, 'commits.json'), `${JSON.stringify(fixture.commits ?? [])}\n`)
   writeFileSync(path.join(stub, 'files.txt'), files.map((page) => `${JSON.stringify(page)}\n`).join(''))
+  writeFileSync(path.join(stub, 'comments.txt'), comments.map((page) => `${JSON.stringify(page)}\n`).join(''))
   if (user) writeFileSync(path.join(stub, 'user.txt'), user)
   if (afterMerge) writeFileSync(path.join(stub, 'after-merge.json'), JSON.stringify({ ...fixture.pr, ...pr, ...afterMerge }))
   for (const [call, line] of Object.entries(refuse)) writeFileSync(path.join(stub, `${call}-error.txt`), `${line}\n`)
@@ -227,6 +233,37 @@ describe('merge-on-green.mjs (gh is a test double)', () => {
     expect(result.calls).toMatch(/^pr merge 645 -R mezivillager\/hacer --rebase --match-head-commit a75b5930bb8a8e9f6541ccacd957a919d96d2ab9$/m)
     expect(result.calls).not.toMatch(/--auto/)
   }, SPAWN_TIMEOUT_MS)
+
+  describe('the verifier verdict, read before the first update and again before the merge (#1050)', () => {
+    const head645 = 'a75b5930bb8a8e9f6541ccacd957a919d96d2ab9'
+    const commentsCall = (number) => new RegExp(`^api repos/mezivillager/hacer/issues/${number}/comments\\?per_page=100 --paginate `, 'm')
+
+    it('refuses to merge a fresh green with no trusted verdict, exit 5', () => {
+      const result = runTool('fresh-green', { args: ['645', 'mezivillager/hacer', '0'], comments: [[comment('mezivillager', '## Verdict: PASS')]] })
+      expect(result.status).toBe(5)
+      expect(result.calls).toMatch(commentsCall(645))
+      expect(result.calls).not.toMatch(/^pr merge /m)
+      expect(result.stdout).toMatch(/no-verdict: /)
+      expect(outcomeLine(result)).toBe(`MERGE-ON-GREEN: no-verdict pr=645 head=${head645} exit=5`)
+    }, SPAWN_TIMEOUT_MS)
+
+    it('refuses when the newest trusted verdict, on a later page, is a BLOCK, exit 5', () => {
+      const block = comment('mezivillager', '## Verifier verdict: BLOCK\n**Verified on:** Opus 5.5')
+      const result = runTool('fresh-green', { args: ['645', 'mezivillager/hacer', '0'], comments: [[TRUSTED_PASS], [block]] })
+      expect(result.status).toBe(5)
+      expect(result.calls).not.toMatch(/^pr merge /m)
+      expect(outcomeLine(result)).toBe(`MERGE-ON-GREEN: verdict-block pr=645 head=${head645} exit=5`)
+    }, SPAWN_TIMEOUT_MS)
+
+    it('reads the verdict before its first update of the branch, and does not update without one', () => {
+      const outsider = comment('outsider', '## Verifier verdict: PASS')
+      const result = runTool('stale-green', { args: ['646', 'mezivillager/hacer', '0'], pr: { id: PR_646 }, comments: [[outsider]] })
+      expect(result.status).toBe(5)
+      expect(result.calls).toMatch(commentsCall(646))
+      expect(result.calls).not.toMatch(/^api graphql /m)
+      expect(outcomeLine(result)).toBe('MERGE-ON-GREEN: no-verdict pr=646 head=f9ecfbda4bc8ba6f77359f1aeb024a1b4a0b8713 exit=5')
+    }, SPAWN_TIMEOUT_MS)
+  })
 
   it('ends with an error line, exit 1, when a malformed read throws inside the loop, and does nothing', () => {
     const result = runTool('fresh-green', { args: ['645', 'mezivillager/hacer', '0'], checks: [null] })

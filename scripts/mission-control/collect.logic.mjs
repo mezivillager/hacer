@@ -46,6 +46,10 @@ const verdictsOf = (comments, allowlist) => comments
     return { verdict: verdict.toUpperCase(), round, model: model ?? null, at: comment.createdAt, url: comment.url }
   })
 
+export const trustedVerdicts = () => {
+  throw new Error('not implemented')
+}
+
 const prOf = (allowlist) => (pr) => ({
   number: pr.number, title: pr.title, url: pr.url, author: pr.author?.login ?? null, labels: pr.labels.map((label) => label.name),
   headRefName: pr.headRefName, isDraft: pr.isDraft, createdAt: pr.createdAt, mergedAt: pr.mergedAt,

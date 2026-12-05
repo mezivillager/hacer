@@ -7,7 +7,7 @@ import {
 import { VENDORED_PROJECTS } from '../sync-vectors.logic.mjs'
 import {
   FLOW_PAGES, SCHEMA_VERSION, archiveDays, buildSnapshot, checksQuery, claimHistoryQuery, claimsQuery, flowQuery, parsePrevious, readFlowPages, report,
-  validateSnapshot,
+  trustedVerdicts, validateSnapshot,
 } from './collect.logic.mjs'
 
 // scripts/fixtures/mission-control/ holds recordings of the collector's own calls, taken 2026-09-25 at
@@ -247,6 +247,15 @@ describe('collect.logic', () => {
       comment('outsider', '## Verifier verdict: BLOCK\n**Verified on:** Opus 5')] }
     expect(verdictsOf(build({ prsOpen: ok('gh pr list --state open', [edited]) }).prs.open, pr.number))
       .toEqual([['PASS', 1, 'Sonnet 5']])
+  })
+
+  it('exports the trusted-verdict reader the collector applies, so merge-on-green reads verdicts the same way (#1050)', () => {
+    const [pr] = fixture('gh-prs-open.json')
+    const comments = [comment('mezivillager', '## Verifier verdict: PASS\n**Verified on:** Sonnet 5'),
+      comment('outsider', '## Verifier verdict: BLOCK\n**Verified on:** Opus 5'), comment('mezivillager', '## Verdict: BLOCK')]
+    const collected = build({ prsOpen: ok('gh pr list --state open', [{ ...pr, comments }]) }).prs.open[0].verdicts
+    expect(trustedVerdicts(comments, ['mezivillager'])).toEqual(collected)
+    expect(collected.map((each) => each.verdict)).toEqual(['PASS'])
   })
 
   it('joins claim refs to issue state and to the latest claim-comment fields; flags refs on closed issues', () => {

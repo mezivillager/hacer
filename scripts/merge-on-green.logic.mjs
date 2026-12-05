@@ -36,7 +36,7 @@ export const CANNOT_REBASE = /can(?:['’]|no)t be rebased/i
 const MERGE_EVENT = 'pull_request'
 const MARKER = /\n*<!-- merge-on-green: edited to re-run the required checks on ([0-9a-f]{40}) at [^>]*-->/g
 const WORKFLOWS = '.github/workflows/'
-const DEPENDABOT = 'app/dependabot'
+export const DEPENDABOT = 'app/dependabot'
 /** The refused actions a missing `workflow` scope can explain, as a reason names them. */
 const REFUSED = Object.freeze({ 'update-branch': `the ${UPDATE_METHOD} update`, merge: 'the rebase merge' })
 
@@ -123,6 +123,10 @@ function staleGreen(snapshot, states) {
   if (Date.parse(pushes[0].timestamp) <= Date.parse(ranAt)) return null
   const against = pushes.find((push) => Date.parse(push.timestamp) <= Date.parse(ranAt))
   return { name: tested[0].name, ranAt, against: against?.after, now: pushes[0].after }
+}
+
+export function verdictGate() {
+  throw new Error('not implemented')
 }
 
 /** The commits with more than one parent, from `[{sha, parents: [sha]}]`. */
