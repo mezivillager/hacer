@@ -389,7 +389,7 @@ export function fromLegacyCircuit(saved: SerializedCircuit, { placeOf }: Pick<Tr
     if (bare) nets.push({ id: first.net.id, driver: null, sinks: [...first.net.sinks] })
     for (const { wire, piece, sink } of floats) {
       const outcome = sink.kind === 'part-pin' ? `${describe(sink)} is bound to false` : bare ? `it is kept as a driverless net on ${first.net.id} beside the other drivers` : `OUT ${printPinRef(sink.pin, sink.slice)} is left undriven`
-      note('floating-source', `Wire "${wire.id}" reads nothing at ${piece.lost ?? `${wire.from.type} "${wire.from.entityId}"`}, so ${outcome}`, where(site.ref))
+      note('floating-source', `Wire "${wire.id}" reads nothing at ${placed(piece) ? piece.lost : placeOfEnd(wire.from)}, so ${outcome}`, where(site.ref))
     }
   }
   return finish({ schemaVersion: SPEC_SCHEMA_VERSION, name: chip.name, ins, outs, parts, nets })
