@@ -3,21 +3,15 @@
  * `padLeft + width + padRight` characters, names centred, B/X/S values left and D values right.
  * For a correct chip it is the chip's `.cmp`, byte for byte.
  */
-import { commandsRun, formatColumnValue, headerCell, type OutputRow, type TSTOutputColumn, type TSTScript } from '@/core'
+import { commandsRun, headerCell, valueCell, type OutputRow, type TSTOutputColumn, type TSTScript } from '@/core'
 
 const line = (cells: readonly string[]): string => `|${cells.join('|')}|`
-
-function valueCell(column: TSTOutputColumn, value: number): string {
-  const { format, padLeft, width, padRight } = column
-  const text = formatColumnValue(value, column)
-  return ' '.repeat(padLeft) + (format === 'D' ? text.padStart(width) : text.padEnd(width)) + ' '.repeat(padRight)
-}
 
 export const outHeader = (columns: readonly TSTOutputColumn[]): string => line(columns.map(headerCell))
 
 /** One `output` line; `values` follow `columns`. */
 export const outRow = (columns: readonly TSTOutputColumn[], values: readonly number[]): string =>
-  line(columns.map((column, index) => valueCell(column, values[index] ?? 0)))
+  line(columns.map((column, index) => valueCell(values[index] ?? 0, column)))
 
 /** A run's `.out`: a header at each `output-list`, a line per row, up to where a failed run stopped. */
 export function outTable(script: TSTScript, rows: readonly OutputRow[]): string {

@@ -8,8 +8,6 @@ export interface CmpColumn {
 
 /** A line after the header: a data row, or the header line of a later output-list. */
 export interface CmpRow {
-  /** Each cell read as a number, NaN when it is not one; grading compares `cells`, never these. */
-  values: number[]
   /** Each cell as written between its pipes, padding included. */
   cells: string[]
   /** The 1-based line in the file. */
@@ -56,13 +54,6 @@ function toPipeCells(
   return line.slice(1, -1).split('|')
 }
 
-function cellValue(cell: string): number {
-  const text = cell.trim()
-  if (text === '') return 0
-  if (text.length > 1 && /^[01]+$/.test(text)) return Number.parseInt(text, 2)
-  return /^-?\d+$/.test(text) ? Number.parseInt(text, 10) : Number.NaN
-}
-
 /**
  * Parses a `.cmp` into its lines of cells, kept as text: which line is a header, and how each is graded, is the engine's.
  *
@@ -100,7 +91,7 @@ export function parseCmp(source: string): CmpParseResult {
   const rows: CmpRow[] = []
   for (const { text, lineNumber } of nonEmptyLines.slice(1)) {
     const cells = toPipeCells(text, lineNumber, errors)
-    if (cells !== null) rows.push({ values: cells.map(cellValue), cells, line: lineNumber })
+    if (cells !== null) rows.push({ cells, line: lineNumber })
   }
 
   if (errors.length > 0) {

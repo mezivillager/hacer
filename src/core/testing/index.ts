@@ -17,7 +17,7 @@ export type {
 export { parseCmp } from './cmpParser'
 
 export { commandsRun, runTest } from './engine'
-export { formatColumnValue } from './formatColumnValue'
+export { formatColumnValue, valueCell } from './formatColumnValue'
 export { headerCell } from './headerCell'
 export type { RunTestOptions, OutputRow, TestFailure, TestResult } from './engine'
 export { chipTestError, loadChipTest, testChip } from './testChip'
