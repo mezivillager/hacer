@@ -790,10 +790,28 @@ describe('metrics.flow and metrics.conformance', () => {
     const hook = build({ scenarios: ok(SCENARIOS, scenarioReport(PROJECT1.map((chip) => scenario(chip, 'skipped')), 'hook boom')) })
     expect([hook.metrics.conformance.runner, hook.freshness.metrics.error]).toEqual([null, 'scenarios: hook boom'])
     const silent = { success: false, testResults: [{ name: RUNNER, status: 'failed', message: '', assertionResults: [] }] }
-    expect(build({ scenarios: ok(SCENARIOS, silent) }).freshness.metrics).toMatchObject({ status: 'partial', error: 'scenarios: failed with no tests' })
+    expect(build({ scenarios: ok(SCENARIOS, silent) }).freshness.metrics).toMatchObject({ status: 'partial', error: 'scenarios: core.test.ts failed with no tests' })
     // A failing scenario is a result, not a suite error.
     const failing = build({ scenarios: ok(SCENARIOS, scenarioReport(PROJECT1.map((chip) => scenario(chip, chip === 'And' ? 'failed' : 'passed')))) })
     expect([failing.metrics.conformance.runner, failing.freshness.metrics.status]).toEqual([{ source: RUNNER, passed: 15, of: 39 }, 'ok'])
+  })
+
+  it('a failed scenario file with no failed test marks metrics partial with the suite\'s error', () => {
+    // As vitest reports a beforeAll that throws inside describe('core scenario driver'): the file failed, message '', all skipped.
+    const report = scenarioReport(PROJECT1.map((chip) => scenario(chip, 'skipped')))
+    report.success = false
+    report.testResults[0].status = 'failed'
+    const snapshot = build({ scenarios: ok(SCENARIOS, report) })
+    expect(snapshot.metrics.conformance.runner).toBe(null)
+    expect(snapshot.freshness.metrics).toMatchObject({ status: 'partial', error: 'scenarios: core.test.ts failed with no failed test' })
+    expect(validateSnapshot(snapshot)).toEqual([])
+  })
+
+  it('suiteError tolerates a null assertionResults', () => {
+    const report = (assertionResults) => ({ success: false, testResults: [{ name: RUNNER, status: 'failed', message: '', assertionResults }] })
+    const none = build({ scenarios: ok(SCENARIOS, report(null)) })
+    expect(none.freshness.metrics).toEqual(build({ scenarios: ok(SCENARIOS, report([])) }).freshness.metrics)
+    expect(none.freshness.metrics).toMatchObject({ status: 'partial', error: 'scenarios: core.test.ts failed with no tests' })
   })
 
   it('a report whose scenarios are all skipped gives runner null', () => {
