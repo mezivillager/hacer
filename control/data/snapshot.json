@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T18:13:48.611Z",
+  "generatedAt": "2026-12-05T18:26:56.129Z",
   "head": {
-    "sha": "63c2e5ea38e45db7479d33fd1e9688e3bf6a337b",
-    "date": "2026-12-05T21:12:45+03:00",
-    "subject": "fix(spec): the floating-source note reads its place through placed (#1064)"
+    "sha": "3722a6b914b934a06b71c0ad741a552cd6f2afee",
+    "date": "2026-12-05T21:25:49+03:00",
+    "subject": "fix(spec): a legacy position off the layout lattice imports without a hint (#1087)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T18:13:48.611Z",
+      "fetchedAt": "2026-12-05T18:26:56.129Z",
       "status": "ok"
     }
   },
@@ -80,17 +80,14 @@
         "lane": "feature",
         "slug": "foundation",
         "epicNumber": 318,
-        "open": 21,
-        "ready": 1,
+        "open": 20,
+        "ready": 0,
         "inProgress": 1,
         "needsHuman": 0,
         "staleClaims": [],
-        "agentReady": 2,
+        "agentReady": 1,
         "filedElsewhere": [],
-        "next": {
-          "number": 1087,
-          "title": "Legacy import: a finite but off-lattice position still imports as a hint the sidecar then refuses (#1054 follow-up)"
-        },
+        "next": null,
         "title": "Foundation audit: is the codebase structured for the autonomous loop? Measured audit, prioritized refactorings, fitness functions",
         "subIssues": {
           "completed": 32,
@@ -104,8 +101,8 @@
         "slug": "harness",
         "epicNumber": 138,
         "open": 29,
-        "ready": 13,
-        "inProgress": 0,
+        "ready": 12,
+        "inProgress": 1,
         "needsHuman": 3,
         "staleClaims": [],
         "agentReady": 14,
@@ -409,11 +406,6 @@
     ],
     "next": [
       {
-        "number": 1087,
-        "title": "Legacy import: a finite but off-lattice position still imports as a hint the sidecar then refuses (#1054 follow-up)",
-        "project": "foundation"
-      },
-      {
         "number": 1058,
         "title": "Test engine: a correct chip fails or errors on a .cmp that is the web IDE's own .out, because .cmp cells are graded as guessed numbers, not as text",
         "project": "spine"
@@ -494,11 +486,6 @@
         "project": "harness"
       },
       {
-        "number": 1050,
-        "title": "`merge-on-green` refuses a PR whose newest trusted verdict is not `## Verifier verdict: PASS`, read as Mission Control reads it (HRN-021)",
-        "project": "harness"
-      },
-      {
         "number": 1051,
         "title": "A test that runs a child process synchronously names its own limits, and a lint fails one that does not (HRN-022)",
         "project": "harness"
@@ -517,6 +504,7 @@
     "dormant": {
       "dormant": false,
       "agentPrs": [
+        1099,
         1071,
         514
       ]
@@ -524,21 +512,6 @@
   },
   "tasks": {
     "items": [
-      {
-        "number": 1087,
-        "title": "Legacy import: a finite but off-lattice position still imports as a hint the sidecar then refuses (#1054 follow-up)",
-        "labels": [
-          "agent-ready",
-          "risk:1",
-          "project:foundation"
-        ],
-        "blocking": [],
-        "project": "foundation",
-        "rank": 1,
-        "lane": "feature",
-        "pickable": true,
-        "reason": null
-      },
       {
         "number": 1058,
         "title": "Test engine: a correct chip fails or errors on a .cmp that is the web IDE's own .out, because .cmp cells are graded as guessed numbers, not as text",
@@ -779,21 +752,6 @@
       {
         "number": 1049,
         "title": "A `Decisions:` line may name an inbox or judge entry, a malformed one is warned by `pr-hygiene`, and `lineage parse --github` exits 0 (HRN-020)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "risk:1"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": true,
-        "reason": null
-      },
-      {
-        "number": 1050,
-        "title": "`merge-on-green` refuses a PR whose newest trusted verdict is not `## Verifier verdict: PASS`, read as Mission Control reads it (HRN-021)",
         "labels": [
           "project:harness",
           "agent-ready",
@@ -2293,6 +2251,22 @@
         "reason": "claimed"
       },
       {
+        "number": 1050,
+        "title": "`merge-on-green` refuses a PR whose newest trusted verdict is not `## Verifier verdict: PASS`, read as Mission Control reads it (HRN-021)",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:1"
+        ],
+        "blocking": [],
+        "project": "harness",
+        "rank": 2,
+        "lane": "process",
+        "pickable": false,
+        "reason": "claimed"
+      },
+      {
         "number": 1056,
         "title": "Test Lab: a .cmp header failure shows the engine's row −1 instead of the header line (PR #1048 follow-up)",
         "labels": [
@@ -2337,29 +2311,6 @@
       }
     ],
     "byProject": {
-      "foundation": [
-        1087,
-        151,
-        184,
-        325,
-        380,
-        381,
-        382,
-        383,
-        384,
-        385,
-        386,
-        389,
-        395,
-        400,
-        462,
-        506,
-        719,
-        722,
-        728,
-        742,
-        1047
-      ],
       "spine": [
         1058,
         165,
@@ -2397,7 +2348,6 @@
         992,
         1032,
         1049,
-        1050,
         1051,
         1052,
         1073,
@@ -2416,7 +2366,30 @@
         870,
         993,
         994,
-        1037
+        1037,
+        1050
+      ],
+      "foundation": [
+        151,
+        184,
+        325,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        389,
+        395,
+        400,
+        462,
+        506,
+        719,
+        722,
+        728,
+        742,
+        1047
       ],
       "core": [
         179,
@@ -2492,6 +2465,24 @@
   },
   "prs": {
     "open": [
+      {
+        "number": 1099,
+        "title": "chore(merge-on-green): refuse a merge without a trusted Verifier verdict PASS (#1050)",
+        "url": "https://github.com/mezivillager/hacer/pull/1099",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:1"
+        ],
+        "headRefName": "chore/1050-merge-verdict-gate",
+        "isDraft": false,
+        "createdAt": "2026-12-05T18:24:42Z",
+        "mergedAt": null,
+        "closes": [
+          1050
+        ],
+        "verdicts": []
+      },
       {
         "number": 1086,
         "title": "chore(deps): bump github/codeql-action/upload-sarif from 4.38.3 to 4.39.5",
@@ -2683,11 +2674,38 @@
     ],
     "merged": [
       {
+        "number": 1098,
+        "title": "fix(spec): a legacy position off the layout lattice imports without a hint (#1087)",
+        "url": "https://github.com/mezivillager/hacer/pull/1098",
+        "author": "mezivillager",
+        "labels": [
+          "risk:1",
+          "project:foundation"
+        ],
+        "headRefName": "fix/1087-legacy-range",
+        "isDraft": false,
+        "createdAt": "2026-12-05T18:20:53Z",
+        "mergedAt": "2026-12-05T18:25:50Z",
+        "closes": [
+          1087
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Opus 5.5",
+            "at": "2026-12-05T18:25:16Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1098#issuecomment-7443109989"
+          }
+        ]
+      },
+      {
         "number": 1097,
         "title": "chore(differential): grade each vector through testChip and fail on a grading mismatch",
         "url": "https://github.com/mezivillager/hacer/pull/1097",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:harness",
           "risk:1"
         ],
@@ -2714,6 +2732,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1096",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:harness",
           "risk:0"
         ],
@@ -2740,6 +2759,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1095",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:harness",
           "risk:1"
         ],
@@ -2766,6 +2786,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1094",
         "author": "mezivillager",
         "labels": [
+          "released",
           "risk:1",
           "project:foundation"
         ],
@@ -2792,6 +2813,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1093",
         "author": "mezivillager",
         "labels": [
+          "released",
           "risk:1",
           "project:mission-control"
         ],
@@ -4259,31 +4281,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/948#issuecomment-6337879651"
           }
         ]
-      },
-      {
-        "number": 947,
-        "title": "docs(harness): process review 1 of cycle 2026-10-22",
-        "url": "https://github.com/mezivillager/hacer/pull/947",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/process-review-2026-10-22-r1",
-        "isDraft": false,
-        "createdAt": "2026-10-22T09:30:31Z",
-        "mergedAt": "2026-10-22T09:37:33Z",
-        "closes": [],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "coordinator (risk:0 docs-only exception, ha-next §4)",
-            "at": "2026-10-22T09:32:44Z",
-            "url": "https://github.com/mezivillager/hacer/pull/947#issuecomment-6337522669"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4305,6 +4302,7 @@
         "title": "Mission Control: a failed scenario file with no failed test (a hook inside a describe) reads as the suite error, suiteError tolerates null assertionResults, and the Flow doc says so (PR #1042 follow-up)",
         "url": "https://github.com/mezivillager/hacer/issues/1043",
         "labels": [
+          "released",
           "agent-ready",
           "in-progress",
           "risk:1",
@@ -4346,6 +4344,31 @@
           "author": "mezivillager",
           "at": "2026-10-30T00:41:41Z",
           "url": "https://github.com/mezivillager/hacer/issues/1047#issuecomment-6512032903"
+        }
+      },
+      {
+        "number": 1050,
+        "ref": "refs/heads/claim/1050",
+        "sha": "63c2e5ea38e45db7479d33fd1e9688e3bf6a337b",
+        "state": "OPEN",
+        "title": "`merge-on-green` refuses a PR whose newest trusted verdict is not `## Verifier verdict: PASS`, read as Mission Control reads it (HRN-021)",
+        "url": "https://github.com/mezivillager/hacer/issues/1050",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:1"
+        ],
+        "onClosedIssue": false,
+        "claim": {
+          "claimedBy": "claude-implementer-1050",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "chore/1050-merge-verdict-gate",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T18:14:11Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1050#issuecomment-7442948990"
         }
       },
       {
@@ -4409,6 +4432,7 @@
         "title": "fromLegacyCircuit: the floating-source note reads a place a third way (piece.lost ??) (PR #1061 follow-up)",
         "url": "https://github.com/mezivillager/hacer/issues/1064",
         "labels": [
+          "released",
           "agent-ready",
           "in-progress",
           "risk:1",
@@ -4434,6 +4458,7 @@
         "title": "Verifier brief: the agent file lacks the 'never folded into plus N similar' sentence, and the nit cap is silent on a fourth showing-carrying nit (PR #1070 follow-up)",
         "url": "https://github.com/mezivillager/hacer/issues/1072",
         "labels": [
+          "released",
           "project:harness",
           "agent-ready",
           "in-progress",
@@ -4459,6 +4484,7 @@
         "title": "`inbox.mjs set` writes a status with its note, as the file's grammar already reads it (HRN-032)",
         "url": "https://github.com/mezivillager/hacer/issues/1074",
         "labels": [
+          "released",
           "project:harness",
           "agent-ready",
           "in-progress",
@@ -4484,6 +4510,7 @@
         "title": "The differential grades each vector through `testChip` and fails when HACER's pass or fail differs from the reference's (HRN-033)",
         "url": "https://github.com/mezivillager/hacer/issues/1075",
         "labels": [
+          "released",
           "project:harness",
           "agent-ready",
           "in-progress",
@@ -4499,6 +4526,31 @@
           "author": "mezivillager",
           "at": "2026-12-05T16:51:24Z",
           "url": "https://github.com/mezivillager/hacer/issues/1075#issuecomment-7441652139"
+        }
+      },
+      {
+        "number": 1087,
+        "ref": "refs/heads/claim/1087",
+        "sha": "63c2e5ea38e45db7479d33fd1e9688e3bf6a337b",
+        "state": "CLOSED",
+        "title": "Legacy import: a finite but off-lattice position still imports as a hint the sidecar then refuses (#1054 follow-up)",
+        "url": "https://github.com/mezivillager/hacer/issues/1087",
+        "labels": [
+          "agent-ready",
+          "in-progress",
+          "risk:1",
+          "project:foundation"
+        ],
+        "onClosedIssue": true,
+        "claim": {
+          "claimedBy": "claude-implementer-1087",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "fix/1087-legacy-range",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T18:14:04Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1087#issuecomment-7442947281"
         }
       },
       {
@@ -4527,7 +4579,7 @@
         }
       }
     ],
-    "onClosedIssues": 7
+    "onClosedIssues": 8
   },
   "cloudLane": {
     "items": [
@@ -5799,9 +5851,14 @@
     },
     "releases": [
       {
+        "tag": "v2.71.9",
+        "publishedAt": "2026-12-05T18:16:20Z",
+        "isLatest": true
+      },
+      {
         "tag": "v2.71.8",
         "publishedAt": "2026-12-05T17:50:55Z",
-        "isLatest": true
+        "isLatest": false
       },
       {
         "tag": "v2.71.7",
@@ -6607,7 +6664,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 17
+        "merges": 16
       },
       {
         "date": "2026-10-23",
@@ -6627,26 +6684,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 7
+        "merges": 8
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T18:13:48.611Z",
-      "merged": 7,
+      "since": "2026-11-21T18:26:56.129Z",
+      "merged": 8,
       "openToMergeHours": {
         "median": 1.3,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 7,
+        "of": 8,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 6,
-          "withVerdict": 6,
+          "merged": 7,
+          "withVerdict": 7,
           "without": []
         },
         "nonCode": {
@@ -17982,11 +18039,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "63c2e5ea38e45db7479d33fd1e9688e3bf6a337b",
+        "sha": "3722a6b914b934a06b71c0ad741a552cd6f2afee",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47552342270/job/145774657492",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47553660009/job/145778776025",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18424,6 +18481,49 @@
           "known": 68,
           "new": 0
         },
+        "disagrees": false
+      },
+      {
+        "pr": 1099,
+        "sha": "e6ccde2277091515b0b8af3ae2fbb5197b200d52",
+        "check": "pr-hygiene",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-05T18:24:56Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47553550187/job/145778432181",
+        "line": "HYGIENE: PASS reviewable=83 test=97 excluded=0 files=5 issue=#1050 linked=fixes",
+        "verdict": "PASS",
+        "fields": {
+          "reviewable": 83,
+          "test": 97,
+          "excluded": 0,
+          "files": 5,
+          "issue": "#1050",
+          "linked": "fixes"
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1099,
+        "sha": "e6ccde2277091515b0b8af3ae2fbb5197b200d52",
+        "check": "browser-qa",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-05T18:25:08Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47553549892/job/145778431935",
+        "line": "BROWSER-QA: skipped (no critical paths)",
+        "verdict": "SKIPPED",
+        "fields": {},
+        "disagrees": false
+      },
+      {
+        "pr": 1099,
+        "sha": "e6ccde2277091515b0b8af3ae2fbb5197b200d52",
+        "check": "ci",
+        "conclusion": null,
+        "completedAt": null,
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47553548479/job/145778427677",
+        "line": null,
+        "verdict": null,
+        "fields": {},
         "disagrees": false
       }
     ]
