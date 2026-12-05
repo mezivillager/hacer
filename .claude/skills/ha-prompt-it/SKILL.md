@@ -362,9 +362,10 @@ milestone, rule and proceed, ledger every ruling, never stall.
   check, (iii)'s numbers included, and Gate 3 presents that line with the evidence and no review
   verdict; the whole-branch review covers the milestone.
   In every tier the PR-level `hacer-verifier` (`docs/harness/verifier-brief.md`) runs on every PR
-  Phase 4 opens, and its PASS is what merge-on-green waits for — `scripts/merge-on-green.mjs` checks
-  CI only, so the PASS on the latest fix-wave head and a round closed green stay the coordinator's
-  preconditions. It is not one of a tier's review seats.
+  Phase 4 opens, and its PASS is what merge-on-green waits for — `scripts/merge-on-green.mjs` refuses
+  a merge (exit 5) unless the newest verdict from an allowlisted author is a PASS, but it does not check
+  the head that PASS names, so the PASS on the latest fix-wave head and a round closed green stay the
+  coordinator's preconditions. It is not one of a tier's review seats.
   Inside Phase 3 its brief is the milestone reviewer's brief for a harness ticket when a milestone
   review runs; a Standard harness ticket with no fired trigger meets the verifier only at the PR.
   When `docs/harness/verifier-brief.md` is the reviewer's brief, the coordinator appends the

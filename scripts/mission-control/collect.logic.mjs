@@ -36,8 +36,11 @@ function parseTables(markdown = '') {
 const VERDICT = /^\s*##\s+\**Verifier verdict\s*(?:\(([^)]*)\))?\s*:[\s*]*(PASS|BLOCK)\b/i
 const VERIFIED_ON = /^\W*Verified on[:*\s]+(.+)$/m
 
-/** Trusted verdict comments; the round is the heading's `(round N, …)`, else the verdict's position on the PR. */
-const verdictsOf = (comments, allowlist) => comments
+/**
+ * Trusted verdict comments, oldest first: an allowlisted author's comment that opens with the heading. Shared with
+ * merge-on-green. The round is the heading's `(round N, …)`, else the verdict's position on the PR.
+ */
+export const trustedVerdicts = (comments, allowlist) => comments
   .filter((comment) => allowlist.includes(comment.author?.login) && VERDICT.test(comment.body))
   .map((comment, index) => {
     const [, qualifier = '', verdict] = VERDICT.exec(comment.body)
@@ -46,14 +49,10 @@ const verdictsOf = (comments, allowlist) => comments
     return { verdict: verdict.toUpperCase(), round, model: model ?? null, at: comment.createdAt, url: comment.url }
   })
 
-export const trustedVerdicts = () => {
-  throw new Error('not implemented')
-}
-
 const prOf = (allowlist) => (pr) => ({
   number: pr.number, title: pr.title, url: pr.url, author: pr.author?.login ?? null, labels: pr.labels.map((label) => label.name),
   headRefName: pr.headRefName, isDraft: pr.isDraft, createdAt: pr.createdAt, mergedAt: pr.mergedAt,
-  closes: pr.closingIssuesReferences.map((issue) => issue.number), verdicts: verdictsOf(pr.comments, allowlist),
+  closes: pr.closingIssuesReferences.map((issue) => issue.number), verdicts: trustedVerdicts(pr.comments, allowlist),
 })
 
 const namesOpus = (verdict) => /opus/i.test(verdict.model ?? '')
@@ -188,7 +187,7 @@ function buildFlow(pages, { allowlist, now }) {
   const nodes = new Map(pages.flatMap((page) => page?.data?.search?.nodes ?? []).map((pr) => [pr.number, pr]))
   const prs = [...nodes.values()].filter((pr) => Date.parse(pr.mergedAt) >= from && Date.parse(pr.mergedAt) <= to)
     .sort((a, b) => a.number - b.number)
-    .map((pr) => ({ ...pr, verdicts: verdictsOf(pr.comments.nodes, allowlist).map((each) => each.verdict) }))
+    .map((pr) => ({ ...pr, verdicts: trustedVerdicts(pr.comments.nodes, allowlist).map((each) => each.verdict) }))
   // The value at floor(n × p) of the sorted hours, as brief-measure-flow.mjs's `pct`, in tenths of an hour.
   const hours = prs.map((pr) => (Date.parse(pr.mergedAt) - Date.parse(pr.createdAt)) / 36e5).sort((a, b) => a - b)
   const rank = (p) => (hours.length > 0 ? Math.round(hours[Math.min(hours.length - 1, Math.floor(hours.length * p))] * 10) / 10 : null)

@@ -114,7 +114,7 @@ owner's. After a qualifying merge, dispatch `docs/harness/routines/fidelity-dige
 ## 5. Merge on green + PASS
 ```bash
 gh pr checks <pr>                          # ci must be green; the ruleset enforces it
-node scripts/merge-on-green.mjs <pr>       # merges on green, recovers a stuck box; exit 4 = needs a person
+node scripts/merge-on-green.mjs <pr>       # merges on green + a trusted PASS, recovers a stuck box; exit 4 = needs a person, exit 5 = no trusted PASS (no-verdict / verdict-block)
 node scripts/backlog.mjs release <n> --by <coordinator-id>   # the holder releases the claim
 ```
 A merge to `main` cuts a release (`feat`/`fix`) and deploys Pages — permitted (ADR-0013), so no
