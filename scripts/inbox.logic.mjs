@@ -16,7 +16,7 @@ export const BATCH_LIMIT = 5
 export class InboxError extends Error {}
 
 const STATUS_LINE = /^(- \*\*Status:\*\* )(.*?)(\r?)$/
-const REVIEW_LINE = /^- \*\*Review:\*\*(.*)$/
+const REVIEW_LINE = /^- \*\*Review:\*\*(.*?)\r?$/
 const OPENING_FENCE = /^ {0,3}(`{3,}|~{3,})/
 const CLOSING_FENCE = /^ {0,3}(`{3,}|~{3,})\s*$/
 const keywordOf = (status) => /^[a-z]+/.exec(status)?.[0] ?? ''

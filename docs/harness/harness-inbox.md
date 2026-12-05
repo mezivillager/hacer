@@ -23,7 +23,7 @@ Declined entries stay, so the same proposal is not made twice. Ids are sequentia
 ### HRN-NNN · <one-line proposal>
 - **Date:** YYYY-MM-DD · **Kind:** mechanise | policy · **Retro run:** <date in Runs>
 - **Status:** proposed | approved | declined (<reason>) | deferred (<until>) | filed (#n)
-- **Review:** own
+- **Review:** own (optional line, see below)
 - **Evidence:** <ledger ids, PRs, record sections; each number measured (with its command) or inferred>
 - **Cost if wrong:** <what is wasted or broken if this is the wrong call>
 - **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
