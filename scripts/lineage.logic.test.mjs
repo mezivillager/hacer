@@ -998,7 +998,7 @@ describe('a Decisions: line may name an inbox or judge entry (#1049)', () => {
   })
 
   it('an inbox parseInbox refuses is an error at its line, not a crash', () => {
-    const broken = inboxText('HRN', []).concat('### HRN-016 · no status\n')
+    const broken = `${inboxText('HRN', [])}\n### HRN-016 · no status\n`
     expect(parseLineage([{ path: HARNESS, text: broken }]).errors).toMatchObject([{ kind: 'malformed', where: [`${HARNESS}:10`] }])
   })
 })
