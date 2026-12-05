@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T20:14:57.151Z",
+  "generatedAt": "2026-12-05T20:19:20.343Z",
   "head": {
-    "sha": "e7b0eb1c578a6cdfaf3334f47a66fd0a36e63cb3",
-    "date": "2026-12-05T23:14:08+03:00",
-    "subject": "chore(pr-hygiene): a review cycle's evidence is outside the 400 lines (#951)"
+    "sha": "93434f47fd4a70efda4e5acbaf3ad746f941a48a",
+    "date": "2026-12-05T23:18:40+03:00",
+    "subject": "chore(harness): ready and next print shape due for an empty foundation or spine slot (#949)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T20:14:57.151Z",
+      "fetchedAt": "2026-12-05T20:19:20.343Z",
       "status": "ok"
     }
   },
@@ -100,12 +100,12 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 22,
+        "open": 21,
         "ready": 4,
-        "inProgress": 1,
+        "inProgress": 0,
         "needsHuman": 3,
         "staleClaims": [],
-        "agentReady": 6,
+        "agentReady": 5,
         "filedElsewhere": [
           151,
           1047
@@ -116,8 +116,8 @@
         },
         "title": "Epic: harness — autonomous-run improvements & agent-readiness",
         "subIssues": {
-          "completed": 60,
-          "percentCompleted": 82,
+          "completed": 61,
+          "percentCompleted": 83,
           "total": 73
         }
       },
@@ -456,7 +456,6 @@
     "dormant": {
       "dormant": false,
       "agentPrs": [
-        1112,
         1071,
         514
       ]
@@ -2002,22 +2001,6 @@
         "reason": "blocked:#804,#803,#802"
       },
       {
-        "number": 949,
-        "title": "`ready` and `next` print `shape due:` for a foundation or spine slot with nothing pickable, and `ha-next` dispatches a shaper",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "in-progress",
-          "risk:1"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 993,
         "title": "Owner: add `differential` to the required status checks of the `main-rules` ruleset (JDG-006)",
         "labels": [
@@ -2180,7 +2163,6 @@
         607,
         677,
         870,
-        949,
         993,
         994,
         1037,
@@ -2299,32 +2281,6 @@
   },
   "prs": {
     "open": [
-      {
-        "number": 1112,
-        "title": "chore(harness): ready and next print shape due for an empty foundation or spine slot",
-        "url": "https://github.com/mezivillager/hacer/pull/1112",
-        "author": "mezivillager",
-        "labels": [
-          "project:harness",
-          "risk:1"
-        ],
-        "headRefName": "feat/949-shape-due",
-        "isDraft": false,
-        "createdAt": "2026-12-05T20:09:45Z",
-        "mergedAt": null,
-        "closes": [
-          949
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Sonnet 5.5",
-            "at": "2026-12-05T20:12:56Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1112#issuecomment-7444627396"
-          }
-        ]
-      },
       {
         "number": 1086,
         "title": "chore(deps): bump github/codeql-action/upload-sarif from 4.38.3 to 4.39.5",
@@ -2538,6 +2494,32 @@
             "model": "Sonnet 5.5 (claude-sonnet-5-5; tier per node scripts/backlog.mjs tier 1113 = sonnet, matches the rule: risk:1, no src/core/ or src/simulation/ change)",
             "at": "2026-12-05T20:12:25Z",
             "url": "https://github.com/mezivillager/hacer/pull/1113#issuecomment-7444620199"
+          }
+        ]
+      },
+      {
+        "number": 1112,
+        "title": "chore(harness): ready and next print shape due for an empty foundation or spine slot",
+        "url": "https://github.com/mezivillager/hacer/pull/1112",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:1"
+        ],
+        "headRefName": "feat/949-shape-due",
+        "isDraft": false,
+        "createdAt": "2026-12-05T20:09:45Z",
+        "mergedAt": "2026-12-05T20:18:41Z",
+        "closes": [
+          949
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5",
+            "at": "2026-12-05T20:12:56Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1112#issuecomment-7444627396"
           }
         ]
       },
@@ -4084,31 +4066,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/986#issuecomment-6343791760"
           }
         ]
-      },
-      {
-        "number": 966,
-        "title": "docs(harness): file the first ten judge inbox entries, JDG-001 to JDG-010",
-        "url": "https://github.com/mezivillager/hacer/pull/966",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/judge-queue-1",
-        "isDraft": false,
-        "createdAt": "2026-10-22T13:35:07Z",
-        "mergedAt": "2026-10-22T13:41:09Z",
-        "closes": [],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "coordinator (risk:0 docs-only exception, ha-next §4)",
-            "at": "2026-10-22T13:36:40Z",
-            "url": "https://github.com/mezivillager/hacer/pull/966#issuecomment-6342124387"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4592,7 +4549,7 @@
         "number": 949,
         "ref": "refs/heads/claim/949",
         "sha": "330f4365599dc00a8e3fe63a3d6d6dd5ee867031",
-        "state": "OPEN",
+        "state": "CLOSED",
         "title": "`ready` and `next` print `shape due:` for a foundation or spine slot with nothing pickable, and `ha-next` dispatches a shaper",
         "url": "https://github.com/mezivillager/hacer/issues/949",
         "labels": [
@@ -4601,7 +4558,7 @@
           "in-progress",
           "risk:1"
         ],
-        "onClosedIssue": false,
+        "onClosedIssue": true,
         "claim": {
           "claimedBy": "claude-implementer-949",
           "intent": "building",
@@ -4664,7 +4621,7 @@
         }
       }
     ],
-    "onClosedIssues": 18
+    "onClosedIssues": 19
   },
   "cloudLane": {
     "items": [
@@ -6759,7 +6716,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 5
+        "merges": 4
       },
       {
         "date": "2026-10-23",
@@ -6779,26 +6736,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 19
+        "merges": 20
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T20:14:57.151Z",
-      "merged": 19,
+      "since": "2026-11-21T20:19:20.343Z",
+      "merged": 20,
       "openToMergeHours": {
         "median": 0.1,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 19,
+        "of": 20,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 17,
-          "withVerdict": 17,
+          "merged": 18,
+          "withVerdict": 18,
           "without": []
         },
         "nonCode": {
@@ -17970,7 +17927,7 @@
       },
       {
         "date": "2026-12-05",
-        "at": "2026-12-05T20:02:48.288Z",
+        "at": "2026-12-05T20:14:57.151Z",
         "byProject": {
           "upkeep": [
             939,
@@ -17984,7 +17941,6 @@
           ],
           "harness": [
             257,
-            951,
             955,
             965,
             992,
@@ -18124,11 +18080,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "e7b0eb1c578a6cdfaf3334f47a66fd0a36e63cb3",
+        "sha": "93434f47fd4a70efda4e5acbaf3ad746f941a48a",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47564195474/job/145812127160",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47564647067/job/145813536928",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18560,52 +18516,6 @@
         "conclusion": "SUCCESS",
         "completedAt": "2026-12-03T23:48:04Z",
         "url": "https://github.com/mezivillager/hacer/actions/runs/47230284847/job/144695242431",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
-        "verdict": "PASS",
-        "fields": {
-          "known": 68,
-          "new": 0
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1112,
-        "sha": "2ad5b90585ebb411547501d12c71d66c6b767a29",
-        "check": "pr-hygiene",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T20:10:00Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47563751285/job/145810732683",
-        "line": "HYGIENE: PASS reviewable=37 test=85 excluded=0 files=3 issue=#949 linked=fixes",
-        "verdict": "PASS",
-        "fields": {
-          "reviewable": 37,
-          "test": 85,
-          "excluded": 0,
-          "files": 3,
-          "issue": "#949",
-          "linked": "fixes"
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1112,
-        "sha": "2ad5b90585ebb411547501d12c71d66c6b767a29",
-        "check": "browser-qa",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T20:09:58Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47563751360/job/145810733326",
-        "line": "BROWSER-QA: skipped (no critical paths)",
-        "verdict": "SKIPPED",
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1112,
-        "sha": "2ad5b90585ebb411547501d12c71d66c6b767a29",
-        "check": "ci",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T20:12:48Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47563749899/job/145810727896",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
