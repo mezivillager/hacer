@@ -31,8 +31,8 @@ describe('CMP Parser', () => {
 
       expect(cmp.columns.map((column) => column.name)).toEqual(['a', 'b', 'out'])
       expect(cmp.rows).toHaveLength(4)
-      expect(cmp.rows[0]?.values).toEqual([0, 0, 1])
-      expect(cmp.rows[3]?.values).toEqual([1, 1, 0])
+      expect(cmp.rows[0]?.cells).toEqual([' 0 ', ' 0 ', ' 1 '])
+      expect(cmp.rows[3]?.cells).toEqual([' 1 ', ' 1 ', ' 0 '])
     })
 
     it('parses Not.cmp', () => {
@@ -40,8 +40,8 @@ describe('CMP Parser', () => {
 
       expect(cmp.columns.map((column) => column.name)).toEqual(['in', 'out'])
       expect(cmp.rows).toHaveLength(2)
-      expect(cmp.rows[0]?.values).toEqual([0, 1])
-      expect(cmp.rows[1]?.values).toEqual([1, 0])
+      expect(cmp.rows[0]?.cells).toEqual([' 0 ', ' 1 '])
+      expect(cmp.rows[1]?.cells).toEqual([' 1 ', ' 0 '])
     })
 
     it('parses multi-bit binary values (Mux4Way16.cmp)', () => {
@@ -56,17 +56,17 @@ describe('CMP Parser', () => {
         'out',
       ])
       expect(cmp.rows).toHaveLength(2)
-      expect(cmp.rows[0]?.values).toEqual([0, 0, 0, 0, 0, 0])
-      expect(cmp.rows[1]?.values[4]).toBe(1)
+      expect(cmp.rows[0]?.cells).toEqual([...Array<string>(4).fill(' 0000000000000000 '), '  00  ', ' 0000000000000000 '])
+      expect(cmp.rows[1]?.cells[4]).toBe('  01  ')
     })
 
-    it('parses binary values like 0001001000110100 as integers', () => {
+    it('keeps a binary cell such as 0001001000110100 as its text', () => {
       const cmp = expectSuccess(
         parseCmp(`|    val     |
 | 0001001000110100 |`),
       )
 
-      expect(cmp.rows[0]?.values[0]).toBe(0b0001001000110100)
+      expect(cmp.rows[0]?.cells[0]).toBe(' 0001001000110100 ')
     })
 
     it('handles empty lines gracefully', () => {

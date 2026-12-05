@@ -6,6 +6,8 @@ import { registerProject1Builtins } from './project01'
 import { parseCmp } from '@/core/testing/cmpParser'
 import { project1CmpFixtures } from '@/core/testing/project1CmpFixtures'
 
+const bits = (cell: string): number => Number.parseInt(cell.trim(), 2)
+
 const CHIP_NAMES = [
   'Nand', 'Not', 'And', 'Or', 'Xor', 'Mux', 'DMux',
   'Not16', 'And16', 'Or16', 'Mux16',
@@ -69,10 +71,10 @@ describe('every builtin matches its .cmp fixture row-for-row', () => {
       for (let r = 0; r < parsed.file.rows.length; r++) {
         const row = parsed.file.rows[r]
         const inputs = Object.fromEntries(
-          schema.inputs.map((p) => [p, row.values[colIndex(p)]])
+          schema.inputs.map((p) => [p, bits(row.cells[colIndex(p)])])
         )
         const expected = Object.fromEntries(
-          schema.outputs.map((p) => [p, row.values[colIndex(p)]])
+          schema.outputs.map((p) => [p, bits(row.cells[colIndex(p)])])
         )
         expect(chip.implementation.evaluate(inputs), `row ${r}`).toEqual(expected)
       }
