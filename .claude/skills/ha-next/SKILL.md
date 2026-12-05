@@ -123,7 +123,10 @@ extra ask. Prune the worktree when the PR is merged.
 ## 6. Retro — one line, every time
 Append to `docs/harness/ledger.md` if anything in the loop was wrong or slow (a stale doc, a hook
 that fought you, a flaky check). Second occurrence of the same thing → mechanise it (an issue under
-the `harness` epic). Then report: PR, evidence, follow-ups filed, ledger line, and the token counts
+the `harness` epic). At close, the records PR adds one `docs/harness/ledger.md` row, with its
+Decision cell, for each bullet of the record's §3 that names something in the loop that went wrong
+or was slow, and a bullet whose failure already has a row cites that row's id instead of adding
+another. Then report: PR, evidence, follow-ups filed, ledger line, and the token counts
 the pick's agents reported (builder, verifier, fixers).
 
 Add those counts to the run's running total in its session-record draft
