@@ -12,11 +12,10 @@ import { builtinDisagreements, hdlChipDefinition } from '../hdl/compiler'
 import { parseHDL } from '../hdl/parser'
 import type { HDLChip } from '../hdl/types'
 import { parseCmp } from './cmpParser'
-import { commandsRun, HEADER_ROW, resolveOutputColumns, runTest } from './engine'
-import { formatColumnValue } from './formatColumnValue'
+import { cmpDataRows, commandsRun, resolveOutputColumns, runTest } from './engine'
 import { gradingRefusal } from './gradingRefusal'
 import { parseTST } from './tstParser'
-import type { TSTOutputColumn, TSTScript } from './types'
+import type { TSTScript } from './types'
 
 /** A chip test's verdict. */
 export interface TestReport {
@@ -25,7 +24,7 @@ export interface TestReport {
   chip: string | null
   /** `.cmp` rows matched before the run stopped, of how many; null when it never started. */
   rows: { passed: number; expected: number } | null
-  /** The first mismatch. `row` counts the `.cmp`'s data rows from 1, so its header line is 0; values read as the `.cmp` writes them. */
+  /** The first mismatch, as text. `row` counts the `.cmp`'s lines after its first from 1 (its data rows, under one output-list), so its first line is 0. */
   failure: { row: number; column: string; expected: string; actual: string } | null
   error: string | null
 }
@@ -57,23 +56,6 @@ const PRIMITIVES = new Set(['Nand', 'DFF', 'ARegister', 'DRegister', 'Screen', '
 function builtinStandIn({ name, builtin }: HDLChip): string | null {
   if (builtin === undefined || (builtin === name && PRIMITIVES.has(name))) return null
   return `BUILTIN ${builtin} in ${name}: hacer test needs ${name} built from parts; only a primitive (${[...PRIMITIVES].join(', ')}) may be BUILTIN, as itself`
-}
-
-/** The output-list column in force at the script's `row`-th `output`, counted from 0. */
-function listedColumn(script: TSTScript, row: number, name: string): TSTOutputColumn | undefined {
-  let columns: TSTOutputColumn[] = []
-  let outputs = 0
-  for (const cmd of script.commands) {
-    if (cmd.type === 'output-list') columns = cmd.columns
-    else if (cmd.type === 'output' && outputs++ === row) break
-  }
-  return columns.find((column) => column.name === name)
-}
-
-/** A value as the `.tst`'s output-list writes it, which is how its `.cmp` holds it. */
-function asListed(column: TSTOutputColumn | undefined, value: string): string {
-  const number = Number(value)
-  return column && Number.isInteger(number) ? formatColumnValue(number, column) : value
 }
 
 /** `load Xor.hdl` names the chip `Xor`. */
@@ -153,13 +135,11 @@ export function testChip(hdlFile: TestSource, tstFile: TestSource, cmpFile: Test
   if (isReport(loaded)) return loaded
 
   const result = runTest(loaded.script, { registry: loaded.registry, chip: loaded.own, cmpData: cmp.file })
-  const rows = { passed: result.passedSteps, expected: cmp.file.rows.length }
+  const rows = { passed: result.passedSteps, expected: cmpDataRows(loaded.script, cmp.file) }
   if (result.passed) return { status: 'pass', chip, rows, failure: null, error: null }
   if (result.firstFailure) {
-    const { row, column, expected, actual } = result.firstFailure
-    const listed = row === HEADER_ROW ? undefined : listedColumn(loaded.script, row, column)
-    const failure = { row: row + 1, column, expected: asListed(listed, expected), actual: asListed(listed, actual) }
-    return { status: 'fail', chip, rows, failure, error: null }
+    const { row, ...cells } = result.firstFailure
+    return { status: 'fail', chip, rows, failure: { row: row + 1, ...cells }, error: null }
   }
   return { status: 'error', chip, rows, failure: null, error: result.error ?? 'the test did not pass' }
 }

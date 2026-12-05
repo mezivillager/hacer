@@ -93,7 +93,6 @@ export {
 export type {
   CmpColumn,
   CmpFile,
-  CmpMismatch,
   CmpParseError,
   CmpParseResult,
   CmpRow,
@@ -111,6 +110,6 @@ export type {
   TSTScript,
 } from './testing'
 // One `.out` cell's text, as the reference IDE writes it: the CLI's `.out` and the Test Lab share it.
-export { commandsRun, compareCmpRow, formatColumnValue, headerCell, parseCmp, parseTST, runTest } from './testing'
+export { commandsRun, formatColumnValue, headerCell, parseCmp, parseTST, runTest } from './testing'
 // A chip tested from its own `.hdl`, never a builtin namesake: every surface that tests sources.
 export { chipTestError, loadChipTest, testChip } from './testing'

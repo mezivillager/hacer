@@ -5,7 +5,7 @@ import { ChipCompileError, evaluateChip } from '../chips/evaluateChip'
 import { parseHDL } from '../hdl/parser'
 import type { TSTOutputColumn, TSTScript } from './types'
 import type { CmpFile } from './cmpParser'
-import { compareCmpRow } from './cmpParser'
+import { valueCell } from './formatColumnValue'
 import { headerCell } from './headerCell'
 
 export interface RunTestOptions {
@@ -21,7 +21,7 @@ export interface OutputRow {
 }
 
 export interface TestFailure {
-  /** The `.cmp`'s data row, counted from 0; its header line is `HEADER_ROW`. */
+  /** The `.cmp`'s line after its first, counted from 0 (its data row, under one output-list); its first line is `HEADER_ROW`. */
   row: number
   column: string
   expected: string
@@ -92,24 +92,86 @@ export function resolveOutputColumns(script: TSTScript, chip: ChipDefinition): T
   return { commands: script.commands.map((cmd) => (cmd.type === 'output-list' ? { ...cmd, columns: resolveColumns(cmd.columns, widths) } : cmd)) }
 }
 
-/** The row of a failure in a `.cmp`'s header line, which comes before its data row 0. */
-export const HEADER_ROW = -1
+/** The row of a failure in a `.cmp`'s first line, which comes before its data row 0. */
+const HEADER_ROW = -1
 
-/** The reference compares a `.cmp`'s header line as it prints it: the column count, then each cell against its entry's name cut to its column. */
-function gradeHeader(cmp: CmpFile, columns: readonly TSTOutputColumn[]): string | TestFailure | null {
-  if (cmp.columns.length !== columns.length) return `.cmp has ${cmp.columns.length} columns, but the output list has ${columns.length}`
-  const cuts = columns.map((column) => headerCell(column).trim())
-  const index = cuts.findIndex((cut, i) => cut !== cmp.columns[i].name)
-  return index < 0 ? null : { row: HEADER_ROW, column: columns[index].name, expected: cmp.columns[index].name, actual: cuts[index] }
+/** A `.cmp`'s data rows under a script: its lines less one header line per output-list, the first always one. */
+export function cmpDataRows(script: TSTScript, cmp: CmpFile): number {
+  const lists = commandsRun(script).filter((cmd) => cmd.type === 'output-list').length
+  return Math.max(0, cmp.rows.length + 1 - Math.max(1, lists))
 }
 
-/** Column i of the `.cmp` is output-list entry i; before the `.cmp`'s first row, its header line is graded. */
-function gradeRow(cmp: CmpFile, row: number, values: Record<string, number>, columns: readonly TSTOutputColumn[]): string | TestFailure | null {
-  const header = row === 0 ? gradeHeader(cmp, columns) : null
-  if (header !== null) return header
-  const named = cmp.columns.map((c, i) => ({ ...c, name: i < columns.length ? columns[i].name : c.name }))
-  const mismatch = compareCmpRow(named.map((c) => values[c.name] ?? 0), cmp.rows[row], named, row)
-  return mismatch && { row, column: mismatch.column, expected: String(mismatch.expected), actual: String(mismatch.actual) }
+type Grade = string | TestFailure | null
+
+const matches = (cell: string, printed: string): boolean => cell === printed || /^\*+$/.test(cell.trim())
+
+/**
+ * A `.cmp` line graded as the reference grades it: as text, cell by cell, padding kept, a `*` cell
+ * matching anything. A cell whose text differs is reported before one whose padding alone does.
+ */
+function gradeLine(cells: readonly string[], printed: readonly string[], columns: readonly TSTOutputColumn[], row: number, where: string): Grade {
+  if (cells.length !== printed.length) return `${where} has ${cells.length} columns, but the output list has ${printed.length}`
+  const differing = cells.flatMap((cell, i) => (matches(cell, printed[i]) ? [] : [i]))
+  const index = differing.find((i) => cells[i].trim() !== printed[i].trim()) ?? differing[0]
+  if (index === undefined) return null
+  const shown = (text: string): string => (cells[index].trim() === printed[index].trim() ? text : text.trim())
+  return { row, column: columns[index].name, expected: shown(cells[index]), actual: shown(printed[index]) }
+}
+
+/**
+ * A `.cmp` read as the reference prints its `.out`: a header line at each output-list, graded at
+ * the next row or at the end, and a line per output; its first line is always a header.
+ */
+function cmpWalk(script: TSTScript, resolve: (columns: readonly TSTOutputColumn[]) => readonly TSTOutputColumn[]) {
+  let cmp: CmpFile | undefined
+  let next = 0
+  let passed = 0
+  let due: TSTOutputColumn[][] = []
+  const cellsAt = (line: number): readonly string[] => (line === 0 ? cmp?.header : cmp?.rows[line - 1].cells) ?? []
+  const lines = (): number => (cmp ? cmp.rows.length + 1 : 0)
+  const grade = (columns: readonly TSTOutputColumn[], printed: (column: TSTOutputColumn) => string): Grade => {
+    const resolved = resolve(columns)
+    const where = next === 0 ? '.cmp' : `.cmp line ${cmp?.rows[next - 1].line}`
+    const graded = gradeLine(cellsAt(next), resolved.map(printed), resolved, next === 0 ? HEADER_ROW : next - 1, where)
+    next++
+    return graded
+  }
+  const headers = (): Grade => {
+    for (const columns of due.splice(0)) {
+      const graded = grade(columns, headerCell)
+      if (graded !== null) return graded
+    }
+    return null
+  }
+  return {
+    use(file: CmpFile): void {
+      cmp = file
+      next = 0
+      passed = 0
+    },
+    list(columns: TSTOutputColumn[]): void {
+      due.push(columns)
+    },
+    row(values: Record<string, number>, columns: TSTOutputColumn[], printedRows: number): Grade {
+      if (!cmp) {
+        due = []
+        return null
+      }
+      if (next === 0 && due.length === 0) due = [columns]
+      if (next + due.length >= lines()) return `Output row count ${printedRows} exceeds .cmp row count ${cmpDataRows(script, cmp)}`
+      const graded = headers() ?? grade(columns, (column) => valueCell(values[column.name] ?? 0, column))
+      if (graded === null) passed++
+      return graded
+    },
+    end(printedRows: number): Grade {
+      if (!cmp) return null
+      const printed = Math.max(1, next + due.length)
+      if (printed < lines()) return `Output row count ${printedRows} is fewer than .cmp row count ${cmpDataRows(script, cmp)}`
+      if (printed > lines()) return `.cmp has ${lines()} lines, but the run prints ${printed}`
+      return headers()
+    },
+    passed: (): number => passed,
+  }
 }
 
 export function runTest(script: TSTScript, options: RunTestOptions): TestResult {
@@ -119,14 +181,12 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
   let activeChip: ChipDefinition | null = options.chip ?? null
   let outputList: TSTOutputColumn[] = []
   const cmpExplicit = options.cmpData !== undefined
-  let cmpData: CmpFile | undefined = options.cmpData
-  let cmpRowIndex = 0
   const outputRows: OutputRow[] = []
 
   const fail = (error: string): TestResult => ({
     passed: false,
     totalSteps: outputRows.length,
-    passedSteps: cmpRowIndex,
+    passedSteps: walk.passed(),
     outputRows,
     firstFailure: null,
     error,
@@ -142,8 +202,10 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
     return widths
   }
   const hasPin = (chip: ChipDefinition, name: string): boolean => widthsOf(chip).has(name)
-  const printed = (): TSTOutputColumn[] => (activeChip ? resolveColumns(outputList, widthsOf(activeChip)) : outputList)
-  const failed = (failure: TestFailure): TestResult => ({ passed: false, totalSteps: outputRows.length, passedSteps: cmpRowIndex, outputRows, firstFailure: failure, error: null })
+  const walk = cmpWalk(script, (columns) => (activeChip ? resolveColumns(columns, widthsOf(activeChip)) : columns))
+  if (options.cmpData) walk.use(options.cmpData)
+  const graded = (grade: string | TestFailure): TestResult =>
+    typeof grade === 'string' ? fail(grade) : { passed: false, totalSteps: outputRows.length, passedSteps: walk.passed(), outputRows, firstFailure: grade, error: null }
   // The reference web IDE skips an unknown name without a word, so a typo in a script
   // passes unnoticed; here it fails the run instead.
   const unknownPin = (chip: ChipDefinition, command: 'set' | 'output-list', pin: string, line: number | undefined): TestResult =>
@@ -165,8 +227,7 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
         if (!cmpExplicit) {
           const resolved = options.loadCmpFile?.(cmd.filename) ?? null
           if (!resolved) return fail(`compare-to "${cmd.filename}" could not be resolved`)
-          cmpData = resolved
-          cmpRowIndex = 0
+          walk.use(resolved)
         }
         break
       }
@@ -177,6 +238,7 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
         const unknown = chip ? cmd.columns.find((c) => c.name !== TIME_COLUMN && !hasPin(chip, c.name)) : undefined
         if (chip && unknown) return unknownPin(chip, 'output-list', unknown.name, cmd.line)
         outputList = cmd.columns
+        walk.list(outputList)
         break
       }
       case 'set':
@@ -197,15 +259,8 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
           values[name] = lastOutputs[name] ?? inputs[name] ?? 0
         }
         outputRows.push({ values })
-        if (cmpData) {
-          if (cmpRowIndex >= cmpData.rows.length) {
-            return fail(`Output row count ${outputRows.length} exceeds .cmp row count ${cmpData.rows.length}`)
-          }
-          const graded = gradeRow(cmpData, cmpRowIndex, values, cmpRowIndex === 0 ? printed() : outputList)
-          if (typeof graded === 'string') return fail(graded)
-          if (graded) return failed(graded)
-          cmpRowIndex++
-        }
+        const grade = walk.row(values, outputList, outputRows.length)
+        if (grade !== null) return graded(grade)
         break
       }
       case 'output-file':
@@ -213,19 +268,13 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
     }
   }
 
-  if (cmpData && cmpRowIndex !== cmpData.rows.length) {
-    // Parallel to the surplus-row guard above; both report emitted vs expected counts.
-    return fail(`Output row count ${outputRows.length} is fewer than .cmp row count ${cmpData.rows.length}`)
-  }
-  // With no row printed, the header line is all the reference compares.
-  const header = cmpData && outputRows.length === 0 && outputList.length > 0 ? gradeHeader(cmpData, printed()) : null
-  if (typeof header === 'string') return fail(header)
-  if (header) return failed(header)
+  const end = walk.end(outputRows.length)
+  if (end !== null) return graded(end)
 
   return {
     passed: true,
     totalSteps: outputRows.length,
-    passedSteps: cmpRowIndex,
+    passedSteps: walk.passed(),
     outputRows,
     firstFailure: null,
     error: null,

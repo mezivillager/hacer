@@ -29,3 +29,10 @@ export function formatColumnValue(value: number, { format, width }: Pick<TSTOutp
       return String(value).slice(0, width)
   }
 }
+
+/** One `.out` value cell with its padding: D values right-aligned, the others left. */
+export function valueCell(value: number, column: TSTOutputColumn): string {
+  const { format, padLeft, width, padRight } = column
+  const text = formatColumnValue(value, column)
+  return ' '.repeat(padLeft) + (format === 'D' ? text.padStart(width) : text.padEnd(width)) + ' '.repeat(padRight)
+}

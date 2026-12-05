@@ -11,11 +11,10 @@ export type {
   CmpColumn,
   CmpRow,
   CmpFile,
-  CmpMismatch,
   CmpParseError,
   CmpParseResult,
 } from './cmpParser'
-export { parseCmp, compareCmpRow } from './cmpParser'
+export { parseCmp } from './cmpParser'
 
 export { commandsRun, runTest } from './engine'
 export { formatColumnValue } from './formatColumnValue'

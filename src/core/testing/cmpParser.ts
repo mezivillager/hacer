@@ -6,11 +6,13 @@ export interface CmpColumn {
   index: number
 }
 
-/** Represents a single data row of expected numeric values. */
+/** A line after the header: a data row, or the header line of a later output-list. */
 export interface CmpRow {
-  /** The numeric values for each column, parsed appropriately. */
+  /** Each cell read as a number, NaN when it is not one; grading compares `cells`, never these. */
   values: number[]
+  /** Each cell as written between its pipes, padding included. */
   cells: string[]
+  /** The 1-based line in the file. */
   line: number
 }
 
@@ -18,21 +20,10 @@ export interface CmpRow {
 export interface CmpFile {
   /** The ordered list of columns found in the .cmp file header. */
   columns: CmpColumn[]
+  /** The header line's cells as written between its pipes, padding included. */
   header: string[]
-  /** The list of expected data rows. */
+  /** Every line after the header, in order. */
   rows: CmpRow[]
-}
-
-/** Details about a mismatch between an expected .cmp row and actual simulator output. */
-export interface CmpMismatch {
-  /** The 0-based row index where the mismatch occurred. */
-  row: number
-  /** The name of the column that mismatched. */
-  column: string
-  /** The expected numeric value from the .cmp file. */
-  expected: number
-  /** The actual numeric value returned by the simulator. */
-  actual: number
 }
 
 export interface CmpParseError {
@@ -62,41 +53,18 @@ function toPipeCells(
     return null
   }
 
-  return line
-    .slice(1, -1)
-    .split('|')
-    .map((cell) => cell.trim())
+  return line.slice(1, -1).split('|')
 }
 
-function parseCellValue(
-  cell: string,
-  lineNumber: number,
-  columnIndex: number,
-  columnName: string,
-  errors: CmpParseError[],
-): number | null {
-  if (cell === '') {
-    return 0
-  }
-
-  if (cell.length > 1 && /^[01]+$/.test(cell)) {
-    return Number.parseInt(cell, 2)
-  }
-
-  if (!/^-?\d+$/.test(cell)) {
-    errors.push({
-      line: lineNumber,
-      column: columnIndex + 1,
-      message: `CMP line ${lineNumber} has non-numeric value '${cell}' in column '${columnName}'`,
-    })
-    return null
-  }
-
-  return Number.parseInt(cell, 10)
+function cellValue(cell: string): number {
+  const text = cell.trim()
+  if (text === '') return 0
+  if (text.length > 1 && /^[01]+$/.test(text)) return Number.parseInt(text, 2)
+  return /^-?\d+$/.test(text) ? Number.parseInt(text, 10) : Number.NaN
 }
 
 /**
- * Parses a `.cmp` expected-output table into structured columns and numeric rows.
+ * Parses a `.cmp` into its lines of cells, kept as text: which line is a header, and how each is graded, is the engine's.
  *
  * @param source - Full `.cmp` file contents
  * @returns Discriminated union: `{ success: true, file }` or `{ success: false, errors }`
@@ -127,84 +95,17 @@ export function parseCmp(source: string): CmpParseResult {
     return { success: false, errors }
   }
 
-  const columns: CmpColumn[] = headerCells.map((name, index) => ({
-    name,
-    index,
-  }))
+  const columns: CmpColumn[] = headerCells.map((cell, index) => ({ name: cell.trim(), index }))
 
   const rows: CmpRow[] = []
-  for (let i = 1; i < nonEmptyLines.length; i++) {
-    const { text, lineNumber } = nonEmptyLines[i]
+  for (const { text, lineNumber } of nonEmptyLines.slice(1)) {
     const cells = toPipeCells(text, lineNumber, errors)
-    if (cells === null) {
-      continue
-    }
-
-    if (cells.length !== columns.length) {
-      errors.push({
-        line: lineNumber,
-        column: 1,
-        message: `CMP line ${lineNumber} column count mismatch: expected ${columns.length}, got ${cells.length}`,
-      })
-      continue
-    }
-
-    const values: number[] = []
-    let rowValid = true
-    for (let columnIndex = 0; columnIndex < cells.length; columnIndex++) {
-      const columnName = columns[columnIndex]?.name ?? `col_${columnIndex}`
-      const value = parseCellValue(
-        cells[columnIndex],
-        lineNumber,
-        columnIndex,
-        columnName,
-        errors,
-      )
-      if (value === null) {
-        rowValid = false
-      } else {
-        values.push(value)
-      }
-    }
-
-    if (rowValid) {
-      rows.push({ values, cells: [], line: 0 })
-    }
+    if (cells !== null) rows.push({ values: cells.map(cellValue), cells, line: lineNumber })
   }
 
   if (errors.length > 0) {
     return { success: false, errors }
   }
 
-  return { success: true, file: { columns, header: [], rows } }
-}
-
-/**
- * Compares a single actual output row against the expected CMP row.
- * Returns the first mismatch or null when the row matches.
- */
-export function compareCmpRow(
-  actual: number[],
-  expected: CmpRow,
-  columns: CmpColumn[],
-  row = 0,
-): CmpMismatch | null {
-  const width = Math.max(actual.length, expected.values.length, columns.length)
-
-  for (let index = 0; index < width; index++) {
-    const expectedValue =
-      index < expected.values.length ? expected.values[index] ?? Number.NaN : Number.NaN
-    const actualValue = index < actual.length ? actual[index] ?? Number.NaN : Number.NaN
-
-    if (expectedValue !== actualValue) {
-      return {
-        row,
-        column: columns[index]?.name ?? `col_${index}`,
-        expected: expectedValue,
-        actual: actualValue,
-      }
-    }
-  }
-
-  return null
+  return { success: true, file: { columns, header: headerCells, rows } }
 }
