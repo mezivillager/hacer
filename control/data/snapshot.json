@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T18:09:02.878Z",
+  "generatedAt": "2026-12-05T18:13:48.611Z",
   "head": {
-    "sha": "6b49f0bdb3751c252df120a13a6af74a50df628c",
-    "date": "2026-12-05T21:07:58+03:00",
-    "subject": "chore(differential): grade each vector through testChip and fail on a grading mismatch"
+    "sha": "63c2e5ea38e45db7479d33fd1e9688e3bf6a337b",
+    "date": "2026-12-05T21:12:45+03:00",
+    "subject": "fix(spec): the floating-source note reads its place through placed (#1064)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T18:09:02.878Z",
+      "fetchedAt": "2026-12-05T18:13:48.611Z",
       "status": "ok"
     }
   },
@@ -80,12 +80,12 @@
         "lane": "feature",
         "slug": "foundation",
         "epicNumber": 318,
-        "open": 22,
+        "open": 21,
         "ready": 1,
-        "inProgress": 2,
+        "inProgress": 1,
         "needsHuman": 0,
         "staleClaims": [],
-        "agentReady": 3,
+        "agentReady": 2,
         "filedElsewhere": [],
         "next": {
           "number": 1087,
@@ -93,8 +93,8 @@
         },
         "title": "Foundation audit: is the codebase structured for the autonomous loop? Measured audit, prioritized refactorings, fitness functions",
         "subIssues": {
-          "completed": 31,
-          "percentCompleted": 75,
+          "completed": 32,
+          "percentCompleted": 78,
           "total": 41
         }
       },
@@ -517,7 +517,6 @@
     "dormant": {
       "dormant": false,
       "agentPrs": [
-        1094,
         1071,
         514
       ]
@@ -2308,22 +2307,6 @@
         "reason": "unshaped"
       },
       {
-        "number": 1064,
-        "title": "fromLegacyCircuit: the floating-source note reads a place a third way (piece.lost ??) (PR #1061 follow-up)",
-        "labels": [
-          "agent-ready",
-          "in-progress",
-          "risk:1",
-          "project:foundation"
-        ],
-        "blocking": [],
-        "project": "foundation",
-        "rank": 1,
-        "lane": "feature",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 1089,
         "title": "Test engine: a .cmp header is graded when the .tst has no output-list (#1055 follow-up)",
         "labels": [
@@ -2375,8 +2358,7 @@
         722,
         728,
         742,
-        1047,
-        1064
+        1047
       ],
       "spine": [
         1058,
@@ -2510,32 +2492,6 @@
   },
   "prs": {
     "open": [
-      {
-        "number": 1094,
-        "title": "fix(spec): the floating-source note reads its place through placed (#1064)",
-        "url": "https://github.com/mezivillager/hacer/pull/1094",
-        "author": "mezivillager",
-        "labels": [
-          "risk:1",
-          "project:foundation"
-        ],
-        "headRefName": "fix/1064-floating-source-place",
-        "isDraft": false,
-        "createdAt": "2026-12-05T16:38:28Z",
-        "mergedAt": null,
-        "closes": [
-          1064
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Opus 5.5",
-            "at": "2026-12-05T16:42:52Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1094#issuecomment-7441533351"
-          }
-        ]
-      },
       {
         "number": 1086,
         "title": "chore(deps): bump github/codeql-action/upload-sarif from 4.38.3 to 4.39.5",
@@ -2801,6 +2757,32 @@
             "model": "Sonnet 5.5 (the tier the rule gives: risk:1, no src/core/ or src/simulation/; backlog.mjs tier 1095 says sonnet)",
             "at": "2026-12-05T16:50:19Z",
             "url": "https://github.com/mezivillager/hacer/pull/1095#issuecomment-7441637005"
+          }
+        ]
+      },
+      {
+        "number": 1094,
+        "title": "fix(spec): the floating-source note reads its place through placed (#1064)",
+        "url": "https://github.com/mezivillager/hacer/pull/1094",
+        "author": "mezivillager",
+        "labels": [
+          "risk:1",
+          "project:foundation"
+        ],
+        "headRefName": "fix/1064-floating-source-place",
+        "isDraft": false,
+        "createdAt": "2026-12-05T16:38:28Z",
+        "mergedAt": "2026-12-05T18:12:47Z",
+        "closes": [
+          1064
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Opus 5.5",
+            "at": "2026-12-05T16:42:52Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1094#issuecomment-7441533351"
           }
         ]
       },
@@ -4302,31 +4284,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/947#issuecomment-6337522669"
           }
         ]
-      },
-      {
-        "number": 944,
-        "title": "docs(harness): process review 2 of cycle 2026-10-22",
-        "url": "https://github.com/mezivillager/hacer/pull/944",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/process-review-2026-10-22-r2",
-        "isDraft": false,
-        "createdAt": "2026-10-22T09:27:41Z",
-        "mergedAt": "2026-10-22T09:31:17Z",
-        "closes": [],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "coordinator (risk:0 docs-only exception, ha-next §4)",
-            "at": "2026-10-22T09:29:25Z",
-            "url": "https://github.com/mezivillager/hacer/pull/944#issuecomment-6337461100"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4448,7 +4405,7 @@
         "number": 1064,
         "ref": "refs/heads/claim/1064",
         "sha": "d30e861f8b7f298d51a09122db4aed8b8f8544d7",
-        "state": "OPEN",
+        "state": "CLOSED",
         "title": "fromLegacyCircuit: the floating-source note reads a place a third way (piece.lost ??) (PR #1061 follow-up)",
         "url": "https://github.com/mezivillager/hacer/issues/1064",
         "labels": [
@@ -4457,7 +4414,7 @@
           "risk:1",
           "project:foundation"
         ],
-        "onClosedIssue": false,
+        "onClosedIssue": true,
         "claim": {
           "claimedBy": "claude-implementer-1064",
           "intent": "building",
@@ -4570,7 +4527,7 @@
         }
       }
     ],
-    "onClosedIssues": 6
+    "onClosedIssues": 7
   },
   "cloudLane": {
     "items": [
@@ -6650,7 +6607,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 18
+        "merges": 17
       },
       {
         "date": "2026-10-23",
@@ -6670,26 +6627,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 6
+        "merges": 7
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T18:09:02.878Z",
-      "merged": 6,
+      "since": "2026-11-21T18:13:48.611Z",
+      "merged": 7,
       "openToMergeHours": {
         "median": 1.3,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 6,
+        "of": 7,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 5,
-          "withVerdict": 5,
+          "merged": 6,
+          "withVerdict": 6,
           "without": []
         },
         "nonCode": {
@@ -18025,11 +17982,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "6b49f0bdb3751c252df120a13a6af74a50df628c",
+        "sha": "63c2e5ea38e45db7479d33fd1e9688e3bf6a337b",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47551868383/job/145773171507",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47552342270/job/145774657492",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18461,52 +18418,6 @@
         "conclusion": "SUCCESS",
         "completedAt": "2026-12-03T23:48:04Z",
         "url": "https://github.com/mezivillager/hacer/actions/runs/47230284847/job/144695242431",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
-        "verdict": "PASS",
-        "fields": {
-          "known": 68,
-          "new": 0
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1094,
-        "sha": "9d84bf81b46a20c6e0cf180460fcd82a5019f08a",
-        "check": "pr-hygiene",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T17:43:01Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47549434515/job/145765478490",
-        "line": "HYGIENE: PASS reviewable=8 test=12 excluded=0 files=1 issue=#1064 linked=fixes",
-        "verdict": "PASS",
-        "fields": {
-          "reviewable": 8,
-          "test": 12,
-          "excluded": 0,
-          "files": 1,
-          "issue": "#1064",
-          "linked": "fixes"
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1094,
-        "sha": "9d84bf81b46a20c6e0cf180460fcd82a5019f08a",
-        "check": "browser-qa",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T17:43:09Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47549438944/job/145765492997",
-        "line": "BROWSER-QA: skipped (no critical paths)",
-        "verdict": "SKIPPED",
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1094,
-        "sha": "9d84bf81b46a20c6e0cf180460fcd82a5019f08a",
-        "check": "ci",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T17:46:27Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47549438814/job/145765492352",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
