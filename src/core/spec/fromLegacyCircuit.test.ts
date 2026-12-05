@@ -480,6 +480,18 @@ describe('fromLegacyCircuit', () => {
     expect(fromOutput.sidecar.notes).toEqual([{ kind: 'floating-source', partId: 'p1', pin: 'in', detail: expect.stringContaining('"w1"') }])
   })
 
+  it('the floating-source note names the place through the shared predicate', () => {
+    const saved = circuit('LostNowhere', {
+      outputNodes: [node('oo', 'o')],
+      busComponents: [bus('split', 'splitter', 2)],
+      wires: [wire('w1', fromIn('ghost'), busEnd('split', 'in'), 1), wire('w2', busEnd('split', 'out0'), toOut('oo'), 1)],
+    })
+    const { sidecar } = fromLegacyCircuit(saved, { placeOf: (end) => (end.entityId === 'ghost' ? '' : end.entityId) })
+    expect(sidecar.notes.filter((n) => n.kind === 'floating-source')).toEqual([
+      { kind: 'floating-source', pin: 'o', detail: 'Wire "w2" reads nothing at bus "split", so OUT o is left undriven' },
+    ])
+  })
+
   it('a floating part input reads the false net, which the constant false drives', () => {
     const { doc } = load(golden('junction-floating'))
     expect(doc.nets.filter((n) => n.id === 'false')).toEqual([{ id: 'false', driver: { kind: 'constant', value: false }, sinks: [{ kind: 'part-pin', partId: 'p1', pin: 'in' }] }])
