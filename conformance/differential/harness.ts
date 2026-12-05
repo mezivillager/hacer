@@ -2,6 +2,7 @@
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { runCli } from '@/cli/runCli'
+import { testChip, type TestReport } from '@/core/testing/testChip'
 
 export interface Disagreement {
   script: string
@@ -19,12 +20,37 @@ export interface Vector {
   cmp: string
 }
 
+/** HACER's grading of a vector: what `hacer test` and the MCP `hacer_hdl` tool report. */
+export type Grader = typeof testChip
+
+export type HacerGrade =
+  | { status: 'pass' }
+  | { status: 'fail'; failure: NonNullable<TestReport['failure']> }
+  | { status: 'error'; error: string }
+
+/** The reference passes a vector when its `.out` is the `.cmp`. */
+export type ReferenceGrade = 'pass' | 'fail'
+
+/** A divergence a decision records, keyed by the script and the HDL under test, with the result HACER gives on it. */
+export interface GradingException {
+  script: string
+  hdl: string
+  hacer: HacerGrade['status']
+  decisions: readonly string[]
+}
+
+export const GRADING_EXCEPTIONS: readonly GradingException[] = []
+
+export const exceptionFor = (_vector: Pick<Vector, 'script' | 'hdl'>): GradingException | undefined => undefined
+
 /** A script's verdict: two scripts over one chip, as `ALU.tst` and `ALU-basic.tst`, get one each. */
 export type Verdict =
   | { script: string; status: 'agree' }
   | { script: string; status: 'disagree'; disagreements: Disagreement[] }
   | { script: string; status: 'rejected' }
   | { script: string; status: 'error'; engine: 'hacer' | 'reference'; error: string }
+  | { script: string; chip: string; status: 'misgraded'; hacer: HacerGrade; reference: ReferenceGrade }
+  | { script: string; chip: string; status: 'excepted'; hacer: HacerGrade; reference: ReferenceGrade; decisions: readonly string[] }
 
 /** An engine's `.out`, or why it wrote none. */
 export type Out = { out: string } | { error: string }
@@ -62,6 +88,9 @@ export function describeVerdict(verdict: Verdict): string {
       return `ERROR ${verdict.script}: ${verdict.engine} wrote no .out: ${verdict.error}`
     case 'disagree':
       return ['DISAGREE', ...verdict.disagreements.map(formatDisagreement)].join('\n')
+    case 'misgraded':
+    case 'excepted':
+      return 'not implemented'
   }
 }
 
@@ -77,7 +106,7 @@ function hacerOut({ script, chip, hdl, tst }: Vector): Out {
 }
 
 /** Both engines on one vector. A pass needs both: the same `.out` line for line, and the reference accepting it as the `.cmp`. */
-export async function differential(reference: ReferenceSimulator, vector: Vector): Promise<Verdict> {
+export async function differential(reference: ReferenceSimulator, vector: Vector, _grade: Grader = testChip): Promise<Verdict> {
   const { script } = vector
   const expected = await reference.run(vector.hdl, vector.tst)
   if ('error' in expected) return { script, status: 'error', engine: 'reference', error: expected.error }

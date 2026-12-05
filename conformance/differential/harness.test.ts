@@ -4,12 +4,16 @@ import path from 'node:path'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { runCli } from '@/cli/runCli'
 import { project1DependencyOrder, project1HdlSources, project2HdlSources } from '@/core'
+import { testChip, type TestReport } from '@/core/testing/testChip'
 import {
   compareOutputs,
   describeVerdict,
   differential,
+  exceptionFor,
   formatDisagreement,
+  GRADING_EXCEPTIONS,
   loadReference,
+  type Grader,
   type ReferenceSimulator,
   type Vector,
   type Verdict,
@@ -128,7 +132,8 @@ describe("HACER's side of a verdict is what `hacer run-tst` prints", () => {
 
   it('runs a script under its own name, beside the chip it loads', async () => {
     vi.mocked(runCli).mockReturnValueOnce({ exitCode: 0, stdout: '| a |\n| 0 |\n', stderr: '' })
-    expect(await differential(reference, { script: 'ALU-basic', chip: 'ALU', hdl: 'hdl', tst: 'tst', cmp: '| a |\n| 0 |\n' })).toEqual({ script: 'ALU-basic', status: 'agree' })
+    const passes: Grader = () => ({ status: 'pass', chip: 'ALU', rows: null, failure: null, error: null })
+    expect(await differential(reference, { script: 'ALU-basic', chip: 'ALU', hdl: 'hdl', tst: 'tst', cmp: '| a |\n| 0 |\n' }, passes)).toEqual({ script: 'ALU-basic', status: 'agree' })
     const [argv, read] = vi.mocked(runCli).mock.lastCall ?? []
     expect(argv).toEqual(['run-tst', 'ALU.hdl', 'ALU-basic.tst'])
     expect([read?.('ALU.hdl'), read?.('ALU-basic.tst')]).toEqual(['hdl', 'tst'])
@@ -137,6 +142,112 @@ describe("HACER's side of a verdict is what `hacer run-tst` prints", () => {
   it("reports runCli's stderr when it wrote no .out", async () => {
     vi.mocked(runCli).mockReturnValueOnce({ exitCode: 1, stdout: '| a |\n', stderr: 'ERROR Not: boom\n' })
     expect(await differential(reference, not)).toEqual({ script: 'Not', status: 'error', engine: 'hacer', error: 'ERROR Not: boom' })
+  })
+})
+
+describe("HACER's grading beside the reference's", () => {
+  const PASSING = '| a |\n| 0 |\n'
+  const reference: ReferenceSimulator = { run: async () => ({ out: PASSING }) }
+  const not = { ...vector('Not', project1HdlSources.Not), cmp: PASSING }
+  const graded = (report: Partial<TestReport>): Grader => () => ({ status: 'pass', chip: 'Not', rows: null, failure: null, error: null, ...report })
+  const failure = { row: 1, column: 'a', expected: '0', actual: '1' }
+  const hacerPrints = (stdout: string): void => {
+    vi.mocked(runCli).mockReturnValueOnce({ exitCode: 0, stdout, stderr: '' })
+  }
+
+  it('fails where the reference passes: the verdict carries the failing row', async () => {
+    hacerPrints(PASSING)
+    const verdict = await differential(reference, not, graded({ status: 'fail', failure }))
+    expect(verdict).toEqual({ script: 'Not', chip: 'Not', status: 'misgraded', hacer: { status: 'fail', failure }, reference: 'pass' })
+    expect(describeVerdict(verdict)).toBe('MISGRADED Not.tst on Not.hdl: the reference passes; HACER fails at row 1 on a: expected 0, actual 1')
+  })
+
+  it('errors where the reference passes: the verdict carries the error', async () => {
+    hacerPrints(PASSING)
+    const verdict = await differential(reference, not, graded({ status: 'error', error: 'boom' }))
+    expect(verdict).toEqual({ script: 'Not', chip: 'Not', status: 'misgraded', hacer: { status: 'error', error: 'boom' }, reference: 'pass' })
+    expect(describeVerdict(verdict)).toBe('MISGRADED Not.tst on Not.hdl: the reference passes; HACER errors: boom')
+  })
+
+  it('passes where the reference fails: the verdict says HACER passed', async () => {
+    hacerPrints(PASSING)
+    const verdict = await differential(reference, { ...not, cmp: '| a |\n| 1 |\n' }, graded({ status: 'pass' }))
+    expect(verdict).toEqual({ script: 'Not', chip: 'Not', status: 'misgraded', hacer: { status: 'pass' }, reference: 'fail' })
+    expect(describeVerdict(verdict)).toBe('MISGRADED Not.tst on Not.hdl: the reference fails; HACER passes')
+  })
+
+  it('hands the grader the vector as its three files', async () => {
+    hacerPrints(PASSING)
+    const grade = vi.fn(graded({ status: 'pass' }))
+    expect(await differential(reference, not, grade)).toEqual({ script: 'Not', status: 'agree' })
+    expect(grade).toHaveBeenCalledWith({ path: 'Not.hdl', source: not.hdl }, { path: 'Not.tst', source: not.tst }, { path: 'Not.cmp', source: not.cmp })
+  })
+
+  it('keeps an exception to its script, its HDL and the result it records', async () => {
+    const [exception] = GRADING_EXCEPTIONS
+    const excepted = { ...not, script: exception.script, chip: 'HalfAdder', hdl: exception.hdl }
+    hacerPrints(PASSING)
+    expect(await differential(reference, excepted, graded({ status: 'error', error: 'refused' }))).toMatchObject({ status: 'excepted', decisions: exception.decisions })
+    hacerPrints(PASSING)
+    expect(await differential(reference, excepted, graded({ status: 'fail', failure }))).toMatchObject({ status: 'misgraded' })
+    hacerPrints(PASSING)
+    expect(await differential(reference, { ...excepted, script: 'FullAdder' }, graded({ status: 'error', error: 'refused' }))).toMatchObject({ status: 'misgraded' })
+    hacerPrints(PASSING)
+    expect(await differential(reference, { ...excepted, hdl: project2HdlSources.HalfAdder }, graded({ status: 'error', error: 'refused' }))).toMatchObject({ status: 'misgraded' })
+  })
+})
+
+describe('the exceptions list', () => {
+  const BARE_BUILTIN_HALF_ADDER = 'CHIP HalfAdder { IN a, b; OUT sum, carry; BUILTIN; }'
+  let reference: ReferenceSimulator
+  beforeAll(async () => {
+    reference = await loadReference(referenceDir)
+  })
+
+  it('holds one entry: a bare BUILTIN HalfAdder on HalfAdder.tst, which hacer test refuses as a stand-in', () => {
+    expect(GRADING_EXCEPTIONS).toEqual([{ script: 'HalfAdder', hdl: BARE_BUILTIN_HALF_ADDER, hacer: 'error', decisions: ['R771', 'ADR-0020 §1.11 rule 4'] }])
+  })
+
+  it('holds no course-shaped or upstream-stub vector, so a grading miss on them still fails the command', () => {
+    const p1 = project1DependencyOrder.flatMap((chip) => [vector(chip, project1HdlSources[chip]), vector(chip, official(chip, 'hdl'))])
+    const p2 = ['HalfAdder', 'FullAdder', 'Add16', 'Inc16', 'ALU', 'ALU-basic'].flatMap((script) => {
+      const chip = script === 'ALU-basic' ? 'ALU' : script
+      return [vector(chip, project2HdlSources[chip], '02', script), vector(chip, official(chip, 'hdl', '02'), '02', script)]
+    })
+    expect([...p1, ...p2].filter((v) => exceptionFor(v) !== undefined).map((v) => v.script)).toEqual([])
+  })
+
+  it('excepts its vector: the reference and run-tst run the builtin, hacer test refuses it', async () => {
+    const verdict = await differential(reference, vector('HalfAdder', BARE_BUILTIN_HALF_ADDER, '02'))
+    expect(verdict).toMatchObject({ script: 'HalfAdder', chip: 'HalfAdder', status: 'excepted', hacer: { status: 'error' }, reference: 'pass', decisions: ['R771', 'ADR-0020 §1.11 rule 4'] })
+    expect(describeVerdict(verdict)).toMatch(/^EXCEPTED HalfAdder\.tst on HalfAdder\.hdl \(R771, ADR-0020 §1\.11 rule 4\): the reference passes; HACER errors: /)
+  })
+})
+
+describe('broken shapes a stub cannot reach: both sides fail them', () => {
+  const broken = (source: string, from: string, to: string): string => {
+    expect(source).toContain(from)
+    return source.replace(from, to)
+  }
+  const report = (v: Vector): TestReport =>
+    testChip({ path: `${v.chip}.hdl`, source: v.hdl }, { path: `${v.script}.tst`, source: v.tst }, { path: `${v.script}.cmp`, source: v.cmp })
+  let reference: ReferenceSimulator
+  beforeAll(async () => {
+    reference = await loadReference(referenceDir)
+  })
+
+  it('a HalfAdder with a correct sum and a carry from And(a=a, b=a) fails at row 3 on carry', async () => {
+    const halfAdder = vector('HalfAdder', broken(project2HdlSources.HalfAdder, 'And(a=a, b=b, out=carry)', 'And(a=a, b=a, out=carry)'), '02')
+    expect(await differential(reference, halfAdder)).toEqual({ script: 'HalfAdder', status: 'rejected' })
+    expect(report(halfAdder)).toMatchObject({ status: 'fail', failure: { row: 3, column: 'carry' } })
+  })
+
+  it('an ALU whose zr is inverted fails ALU.tst at row 1 on zr, and passes ALU-basic.tst, which lists no zr', async () => {
+    const hdl = broken(project2HdlSources.ALU, 'Or(a=orlow, b=orhigh, out=nonzero);\n    Not(in=nonzero, out=zr);', 'Or(a=orlow, b=orhigh, out=zr);')
+    const alu = vector('ALU', hdl, '02')
+    expect(await differential(reference, alu)).toEqual({ script: 'ALU', status: 'rejected' })
+    expect(report(alu)).toMatchObject({ status: 'fail', failure: { row: 1, column: 'zr' } })
+    expect(await differential(reference, vector('ALU', hdl, '02', 'ALU-basic'))).toEqual({ script: 'ALU-basic', status: 'agree' })
   })
 })
 
