@@ -218,7 +218,7 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
     return fail(`Output row count ${outputRows.length} is fewer than .cmp row count ${cmpData.rows.length}`)
   }
   // With no row printed, the header line is all the reference compares.
-  const header = cmpData && outputRows.length === 0 ? gradeHeader(cmpData, printed()) : null
+  const header = cmpData && outputRows.length === 0 && outputList.length > 0 ? gradeHeader(cmpData, printed()) : null
   if (typeof header === 'string') return fail(header)
   if (header) return failed(header)
 
