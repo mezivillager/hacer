@@ -14,6 +14,9 @@ import { asChipScenario } from './asChipScenario'
 import type { CoreScenarioResult } from './core'
 import { testReportErrors } from './report'
 
+// One scenario's run takes about 0.2 s; a hung bin is stopped and reported rather than holding the caller.
+const CLI_TIMEOUT_MS = 20_000
+
 /** The verdict half of the core driver's result; `errors` holds the CLI's first mismatch or error. */
 export type CliScenarioResult = Pick<CoreScenarioResult, 'name' | 'ok' | 'errors'>
 
@@ -41,7 +44,7 @@ export function runCliScenario(scenario: Scenario | ChipScenario, bin: string): 
       writeFileSync(file, files[ext])
       return file
     })
-    const run = spawnSync(process.execPath, [bin, 'test', '--json', ...paths], { encoding: 'utf8' })
+    const run = spawnSync(process.execPath, [bin, 'test', '--json', ...paths], { encoding: 'utf8', timeout: CLI_TIMEOUT_MS })
     if (run.status !== 0 && run.status !== 1) {
       return { name, ok: false, errors: [`hacer exited ${String(run.status)}: ${run.stderr || String(run.error)}`] }
     }

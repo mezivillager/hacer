@@ -13,6 +13,8 @@ import { checkPeerRanges, formatReport, inPeerSet, parseArgs, satisfiesRange } f
 const ISSUE_410 = path.join(import.meta.dirname, 'fixtures', 'peer-range', 'issue-410')
 const EMPTY_ALLOW = path.join(import.meta.dirname, 'fixtures', 'peer-range', 'empty-allow.json')
 const SCRIPT = path.join(import.meta.dirname, 'peer-range.mjs')
+// Each CLI test measured ≤0.2 s alone (L049); the child's own timeout stops a hang the test's limit cannot.
+const SPAWN_TIMEOUT_MS = 10_000
 const DEFAULTS = { modules: '/default/node_modules', allow: '/default/allow.json' }
 
 const cleanupDirs = []
@@ -385,10 +387,11 @@ describe('readInstalledSet', () => {
   })
 })
 
-describe('CLI', () => {
+describe('CLI', { timeout: SPAWN_TIMEOUT_MS }, () => {
   it('exits 1 on the #410 fixture and names the pair', () => {
     const result = spawnSync(process.execPath, [SCRIPT, '--modules', ISSUE_410, '--allow', EMPTY_ALLOW], {
       encoding: 'utf8',
+      timeout: SPAWN_TIMEOUT_MS,
     })
     expect(result.status).toBe(1)
     expect(result.stdout).toContain('PEER-RANGE: FAIL')
@@ -399,6 +402,7 @@ describe('CLI', () => {
     const modules = path.join(import.meta.dirname, '..', 'node_modules')
     const result = spawnSync(process.execPath, [SCRIPT, '--modules', modules, '--allow', EMPTY_ALLOW], {
       encoding: 'utf8',
+      timeout: SPAWN_TIMEOUT_MS,
     })
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('PEER-RANGE: PASS')

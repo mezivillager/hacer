@@ -10,6 +10,8 @@ import { EXCLUDED, VENDORED_PROJECTS } from './sync-vectors.logic.mjs'
 // was in the CLI's wiring, not a pure decision, so this runs the CLI on a disposable checkout.
 
 const SCRIPT = path.join(import.meta.dirname, 'sync-vectors.mjs')
+// Each CLI test measured ≤0.2 s alone (L049); the child's own timeout stops a hang the test's limit cannot.
+const SPAWN_TIMEOUT_MS = 10_000
 const cleanupDirs = []
 
 afterEach(() => {
@@ -37,10 +39,10 @@ function disposableCheckout() {
 }
 
 function sync({ webIde, vectors }) {
-  return spawnSync(process.execPath, ['--experimental-strip-types', SCRIPT, webIde, vectors], { encoding: 'utf8' })
+  return spawnSync(process.execPath, ['--experimental-strip-types', SCRIPT, webIde, vectors], { encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS })
 }
 
-describe('sync-vectors.mjs', () => {
+describe('sync-vectors.mjs', { timeout: SPAWN_TIMEOUT_MS }, () => {
   it('leaves each vendored project directory holding exactly the files upstream ships, less its exclusions', () => {
     const checkout = disposableCheckout()
     const result = sync(checkout)

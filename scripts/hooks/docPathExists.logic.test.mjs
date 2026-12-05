@@ -422,18 +422,20 @@ describe('trackedPathExists', () => {
 })
 
 const CHECK_SCRIPT = join(REPO_ROOT, 'scripts/check-doc-paths.mjs')
+// Each test here measured ≤0.4 s alone (L049); the child's own timeout stops a hang the test's limit cannot.
+const SPAWN_TIMEOUT_MS = 10_000
 
 /** Run `lint:docs` in a throwaway git repo holding only `files`, `stage`d ones added to the index. */
 function runCheck(files, { args = [], stage = [] } = {}) {
   const repo = mkdtempSync(join(tmpdir(), 'doc-paths-'))
   try {
-    spawnSync('git', ['init', '-q'], { cwd: repo })
+    spawnSync('git', ['init', '-q'], { cwd: repo, timeout: SPAWN_TIMEOUT_MS })
     for (const [path, text] of Object.entries(files)) {
       mkdirSync(join(repo, dirname(path)), { recursive: true })
       writeFileSync(join(repo, path), text)
     }
-    if (stage.length > 0) spawnSync('git', ['add', '--', ...stage], { cwd: repo })
-    const run = spawnSync(process.execPath, [CHECK_SCRIPT, ...args], { cwd: repo, encoding: 'utf8' })
+    if (stage.length > 0) spawnSync('git', ['add', '--', ...stage], { cwd: repo, timeout: SPAWN_TIMEOUT_MS })
+    const run = spawnSync(process.execPath, [CHECK_SCRIPT, ...args], { cwd: repo, encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS })
     return { status: run.status, output: `${run.stdout}${run.stderr}` }
   } finally {
     rmSync(repo, { recursive: true, force: true })
@@ -443,7 +445,7 @@ function runCheck(files, { args = [], stage = [] } = {}) {
 /** A doc citing `count` missing paths, one per line. */
 const deadCitations = (count) => Array.from({ length: count }, (_, i) => `See \`src/gone-${i}.ts\`.`).join('\n') + '\n'
 
-describe('check-doc-paths.mjs on a fixture repo', () => {
+describe('check-doc-paths.mjs on a fixture repo', { timeout: SPAWN_TIMEOUT_MS }, () => {
   it('reports a doc under docs/ that cites a missing path', () => {
     const { status, output } = runCheck({ 'docs/guide.md': '# Guide\n\nSee `src/gone.ts`.\n' })
     expect(output).toContain('DEAD PATH docs/guide.md:3 src/gone.ts')

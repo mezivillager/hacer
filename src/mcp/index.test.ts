@@ -30,6 +30,7 @@ beforeAll(async () => {
   const build = spawnSync(process.execPath, [vite, ...args, '--outDir', work, '--emptyOutDir', '--logLevel', 'error'], {
     cwd: ROOT,
     encoding: 'utf8',
+    timeout: 90_000,
   })
   expect(build.status, build.stderr).toBe(0)
   client = new Client({ name: 'hacer-stdio-smoke', version: '0.1.0' })

@@ -6,6 +6,8 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { findCaseCollisions, formatReport, parseArgs } from './case-collisions.logic.mjs'
 
 const SCRIPT = path.join(import.meta.dirname, 'case-collisions.mjs')
+// Each CLI test measured ≤0.2 s alone (L049); the child's own timeout stops a hang the test's limit cannot.
+const SPAWN_TIMEOUT_MS = 10_000
 const CLEAN = { ok: true, file: [], directory: [], stem: [] }
 const NFC = '\u00e9'
 const NFD = 'e\u0301'
@@ -176,7 +178,7 @@ describe('parseArgs', () => {
   })
 })
 
-describe('CLI', () => {
+describe('CLI', { timeout: SPAWN_TIMEOUT_MS }, () => {
   const dirs = []
   afterEach(() => {
     while (dirs.length > 0) rmSync(dirs.pop(), { recursive: true, force: true })
@@ -186,7 +188,7 @@ describe('CLI', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'case-collisions-'))
     dirs.push(dir)
     const git = (...args) => {
-      const run = spawnSync('git', ['-C', dir, '-c', 'core.ignorecase=false', ...args], { encoding: 'utf8' })
+      const run = spawnSync('git', ['-C', dir, '-c', 'core.ignorecase=false', ...args], { encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS })
       if (run.status !== 0) throw new Error(`git ${args.join(' ')}: ${run.stderr}`)
       return run.stdout.trim()
     }
@@ -198,7 +200,7 @@ describe('CLI', () => {
 
   it('exits 1 on an index holding Foo.ts and foo.ts and names the pair', () => {
     const root = repoWithIndex(['src/Foo.ts', 'src/foo.ts', 'src/ok.ts'])
-    const result = spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' })
+    const result = spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS })
     expect(result.status).toBe(1)
     expect(result.stdout).toContain('  file: src/Foo.ts ↔ src/foo.ts')
   })

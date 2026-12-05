@@ -22,6 +22,8 @@ import {
 
 const ROOT = path.join(import.meta.dirname, '..')
 const FIXTURES = path.join(import.meta.dirname, 'fixtures', 'inbox')
+// Each CLI test measured ≤0.3 s alone (L049); the child's own timeout stops a hang the test's limit cannot.
+const SPAWN_TIMEOUT_MS = 10_000
 const inboxOf = (prefix) => INBOXES.find((inbox) => inbox.prefix === prefix)
 
 // scripts/fixtures/inbox/{fidelity,harness,product}-inbox.md are the three inboxes as origin/main held them at 579ff8f4
@@ -540,7 +542,7 @@ describe('the judge inbox', () => {
   })
 })
 
-describe('inbox.mjs', () => {
+describe('inbox.mjs', { timeout: SPAWN_TIMEOUT_MS }, () => {
   const cleanup = []
   afterEach(() => {
     while (cleanup.length > 0) rmSync(cleanup.pop(), { recursive: true, force: true })
@@ -556,7 +558,7 @@ describe('inbox.mjs', () => {
     for (const inbox of INBOXES) writeFileSync(path.join(root, inbox.file), inbox.prefix === 'PRD' ? productText : recordedText(inbox.prefix))
     return root
   }
-  const cli = (root, ...args) => spawnSync(process.execPath, [path.join(root, 'scripts', 'inbox.mjs'), ...args], { encoding: 'utf8' })
+  const cli = (root, ...args) => spawnSync(process.execPath, [path.join(root, 'scripts', 'inbox.mjs'), ...args], { encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS })
 
   it('exits 1 on an inbox outside its grammar, naming each entry on stderr, and set leaves the file as it was', () => {
     const root = disposableCheckout(noteGrammarText)

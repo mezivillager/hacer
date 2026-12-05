@@ -30,7 +30,7 @@ beforeAll(() => {
   const build = spawnSync(
     process.execPath,
     [vite, ...args, '--outDir', path.dirname(bin), '--emptyOutDir', '--logLevel', 'error'],
-    { cwd: root, encoding: 'utf8' },
+    { cwd: root, encoding: 'utf8', timeout: 110_000 },
   )
   expect(build.status, build.stderr).toBe(0)
 }, 120_000)

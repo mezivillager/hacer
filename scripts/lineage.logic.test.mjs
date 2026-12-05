@@ -26,6 +26,9 @@ import { checkWorkflow, concurrencyGroups } from './required-checks.logic.mjs'
 // `Decisions:` and `Introduced by:` lines #469 adds, present for chains (i) and (iii).
 const FIXTURES = path.join(import.meta.dirname, 'fixtures', 'lineage')
 const REPO = path.join(import.meta.dirname, '..')
+// Each CLI test measured ≤0.7 s alone (L049); the child's own timeout stops a hang the test's limit cannot.
+const SPAWN_TIMEOUT_MS = 10_000
+const SPAWN = { cwd: REPO, encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS }
 
 /** Every file of one fixture repo as `{ path, text }`, repo-relative — what the CLI hands the parser. */
 function loadFixture(name) {
@@ -252,7 +255,7 @@ describe('the lineage graph', () => {
   })
 
   it('node scripts/lineage.mjs parse --json prints the graph (nodes, edges, artefacts) for the live repo', () => {
-    const run = spawnSync(process.execPath, ['scripts/lineage.mjs', 'parse', '--json'], { cwd: REPO, encoding: 'utf8' })
+    const run = spawnSync(process.execPath, ['scripts/lineage.mjs', 'parse', '--json'], SPAWN)
     const graph = JSON.parse(run.stdout)
     expect(Object.keys(graph)).toEqual(['nodes', 'edges', 'artefacts', 'errors'])
     // Counts are derived from the tree, never pinned: a new ADR or premise must not turn this red
@@ -271,7 +274,7 @@ describe('the lineage graph', () => {
     expect(graph.nodes.filter((node) => node.kind === 'premise')).toHaveLength(premiseRows.length)
     expect(graph.nodes.filter((node) => node.kind === 'ruling')).toHaveLength(rulingHeadings.length)
     expect(graph.edges.every((edge) => ['builds-on', 'amends', 'supersedes', 'assumes', 'introduced-by'].includes(edge.kind))).toBe(true)
-  })
+  }, SPAWN_TIMEOUT_MS)
 })
 
 const loadGithub = () => JSON.parse(fixtureText('chains', 'github.json'))
@@ -484,10 +487,10 @@ describe('lineage queries and check (#467)', () => {
     // The live tree, through the CLI. REPORT §5 counted ADR-0007 nine times in seven files; the
     // expectation here is found from the tree independently — every file under src/, whatever its
     // extension — never pinned, so fixing a citation cannot turn this red (R606).
-    const run = spawnSync(process.execPath, ['scripts/lineage.mjs', 'check'], { cwd: REPO, encoding: 'utf8' })
+    const run = spawnSync(process.execPath, ['scripts/lineage.mjs', 'check'], SPAWN)
     expect(run.status).toBe(0)
     const printed = run.stdout.split('\n').filter((line) => line.startsWith('superseded-cited ')).map((line) => line.split(' ')[1].replace(/:$/, ''))
-    const live = JSON.parse(spawnSync(process.execPath, ['scripts/lineage.mjs', 'parse', '--json'], { cwd: REPO, encoding: 'utf8' }).stdout)
+    const live = JSON.parse(spawnSync(process.execPath, ['scripts/lineage.mjs', 'parse', '--json'], SPAWN).stdout)
     const replaced = live.edges.filter((edge) => edge.kind === 'supersedes').map((edge) => live.nodes.find((node) => node.id === edge.to))
     const names = replaced.flatMap((node) => [node.id, path.basename(node.source.replace(/:\d+$/, ''), '.md')])
     const found = readdirSync(path.join(REPO, 'src'), { recursive: true, withFileTypes: true })
@@ -497,7 +500,7 @@ describe('lineage queries and check (#467)', () => {
         .flatMap((line, i) => (names.some((name) => new RegExp(`\\b${name}\\b`).test(line)) ? [`${file}:${i + 1}`] : [])))
     expect([...new Set(printed)].sort()).toEqual(found.sort())
     expect(printed).toHaveLength(found.length)
-  })
+  }, SPAWN_TIMEOUT_MS)
 
   it('check: rulings dated after the cut-over without Builds on: are counted', () => {
     const cutOver = cutOverDate(fixtureText('cut-over', `${DECISIONS}/README.md`))
@@ -537,7 +540,7 @@ describe('lineage queries and check (#467)', () => {
     expect(toMermaid(quoted).split('\n')).toContain('  R1["R1 — say #quot;no#quot;"]')
 
     // graph --json, as the CLI prints it for a whole fixture repo, has the schema's shape…
-    const run = spawnSync(process.execPath, ['scripts/lineage.mjs', 'graph', '--json', '--root', path.join(FIXTURES, 'chains')], { cwd: REPO, encoding: 'utf8' })
+    const run = spawnSync(process.execPath, ['scripts/lineage.mjs', 'graph', '--json', '--root', path.join(FIXTURES, 'chains')], SPAWN)
     const printed = JSON.parse(run.stdout)
     expect(Object.keys(printed)).toEqual(['nodes', 'edges', 'artefacts'])
     expect(validateGraph(printed)).toEqual([])
@@ -555,13 +558,13 @@ describe('lineage queries and check (#467)', () => {
       'edge R-1 depends-on R2: depends-on is not an edge kind',
       'edge R-1 depends-on R2: R2 is not a node',
     ])
-  })
+  }, SPAWN_TIMEOUT_MS)
 
   it('LINEAGE: line unchanged in shape; pnpm run lint red/green follows it', () => {
     const { scripts } = JSON.parse(readFileSync(path.join(REPO, 'package.json'), 'utf8'))
     expect(scripts['lint:lineage']).toBe('node scripts/lineage.mjs check --summary')
     expect(scripts.lint.split(' && ')).toContain('pnpm run lint:lineage')
-    const lint = (...args) => spawnSync(process.execPath, ['scripts/lineage.mjs', 'check', '--summary', ...args], { cwd: REPO, encoding: 'utf8' })
+    const lint = (...args) => spawnSync(process.execPath, ['scripts/lineage.mjs', 'check', '--summary', ...args], SPAWN)
     // An unresolved id fails it, and the line on stdout is the same one line.
     const dangling = lint('--root', path.join(FIXTURES, 'dangling-id'))
     expect([dangling.status, dangling.stdout]).toEqual([1, 'LINEAGE: 2 decisions · 0 unlinked · 1 unresolved · 0 superseded-cited\n'])
@@ -569,16 +572,16 @@ describe('lineage queries and check (#467)', () => {
     const live = lint()
     expect(live.status).toBe(0)
     expect(live.stdout).toMatch(/^LINEAGE: \d+ decisions · \d+ unlinked · \d+ unresolved · \d+ superseded-cited\n$/)
-    const parsed = JSON.parse(spawnSync(process.execPath, ['scripts/lineage.mjs', 'parse', '--json'], { cwd: REPO, encoding: 'utf8' }).stdout)
+    const parsed = JSON.parse(spawnSync(process.execPath, ['scripts/lineage.mjs', 'parse', '--json'], SPAWN).stdout)
     const [, decisions, unlinked] = /^LINEAGE: (\d+) decisions · (\d+) unlinked/.exec(live.stdout)
     expect(Number(decisions)).toBe(parsed.nodes.length)
     expect(Number(unlinked)).toBe(parsed.nodes.filter((node) => node.buildsOn === 'unknown').length)
-  })
+  }, SPAWN_TIMEOUT_MS)
 })
 
 describe('lint:lineage fails (#471)', () => {
   const BASELINE = 'scripts/lineage-unlinked.baseline.json'
-  const lint = (root, ...args) => spawnSync(process.execPath, ['scripts/lineage.mjs', 'check', '--summary', '--root', root, ...args], { cwd: REPO, encoding: 'utf8' })
+  const lint = (root, ...args) => spawnSync(process.execPath, ['scripts/lineage.mjs', 'check', '--summary', '--root', root, ...args], SPAWN)
   const summaryAt = (unlinked) => ({ decisions: 3, unlinked, unresolved: 0, supersededCited: 0, reverseLinks: 0, cutOver: null, withoutBuildsOn: 0 })
   const above = (unlinked, allowed) =>
     `${unlinked} unlinked, above the ${allowed} in ${BASELINE} — a decision's Builds on: names ids or none, never unknown; the baseline only falls`
@@ -590,12 +593,12 @@ describe('lint:lineage fails (#471)', () => {
     // The fixture's baseline holds its one unlinked ruling (R804), so the cut-over is the only failure.
     const run = lint(path.join(FIXTURES, 'cut-over'))
     expect([run.status, run.stdout, run.stderr]).toEqual([1, 'LINEAGE: 5 decisions · 1 unlinked · 0 unresolved · 0 superseded-cited\n', `check: ${late}\n`])
-    const listed = spawnSync(process.execPath, ['scripts/lineage.mjs', 'check', '--root', path.join(FIXTURES, 'cut-over')], { cwd: REPO, encoding: 'utf8' })
+    const listed = spawnSync(process.execPath, ['scripts/lineage.mjs', 'check', '--root', path.join(FIXTURES, 'cut-over')], SPAWN)
     expect(listed.status).toBe(1)
     expect(listed.stdout).toContain('no-builds-on docs/decisions/rulings/2026-09-27-after.md:6: R805')
     expect(checkFailures(check(parseLineage(loadFixture('cut-over')), { cutOver: '2026-09-26' }).summary, 1)).toEqual([late])
     expect(checkFailures({ ...summaryAt(0), cutOver: '2026-09-26', withoutBuildsOn: 1 }, 0)).toEqual([late.replace('2 rulings', '1 ruling')])
-  })
+  }, SPAWN_TIMEOUT_MS)
 
   it('lint:lineage fails on an unresolved id', () => {
     const unresolved = '1 unresolved — every id must resolve; `check` without --summary lists each with its file:line'
@@ -604,7 +607,7 @@ describe('lint:lineage fails (#471)', () => {
     expect(checkFailures(check(parseLineage(loadFixture('dangling-id'))).summary, 0)).toEqual([unresolved])
     // Every parse error is unresolved, a duplicate id as much as a dangling one.
     expect(checkFailures(check(parseLineage(loadFixture('duplicate-id'))).summary, 3)).toEqual([unresolved])
-  })
+  }, SPAWN_TIMEOUT_MS)
 
   it('the unknown count is a committed baseline; a PR that raises it fails', () => {
     const repo = mkdtempSync(path.join(tmpdir(), 'lineage-ratchet-'))
@@ -648,7 +651,7 @@ describe('lint:lineage fails (#471)', () => {
     expect(checkFailures(summaryAt(0), null)).toEqual([`${BASELINE} is not { "unlinked": <count> }`])
     expect(shrunkBaseline(0, 1)).toBe('{\n  "unlinked": 0\n}\n')
     expect([shrunkBaseline(1, 1), shrunkBaseline(2, 1), shrunkBaseline(0, null)]).toEqual([null, null, null])
-  })
+  }, SPAWN_TIMEOUT_MS)
 
   it('a missing baseline file is named, and the count it allows is treated as 0 (#699)', () => {
     const missing = `1 unlinked, above 0 — ${BASELINE} is missing, so the count it allows is treated as 0; ` +
@@ -664,7 +667,7 @@ describe('lint:lineage fails (#471)', () => {
     } finally {
       rmSync(repo, { recursive: true, force: true })
     }
-  })
+  }, SPAWN_TIMEOUT_MS)
 
   it('lint:lineage fails on a ruling in a rulings file not named <YYYY-MM-DD>-<run>.md (#699)', () => {
     const ruling = (id, buildsOn) => `## ${id} — t\n${buildsOn ? `Builds on: ${buildsOn}\n` : ''}Cost if wrong: x\n`
@@ -696,10 +699,10 @@ describe('lint:lineage fails (#471)', () => {
     } finally {
       rmSync(repo, { recursive: true, force: true })
     }
-  })
+  }, SPAWN_TIMEOUT_MS)
 })
 
-const verifyCli = (...args) => spawnSync(process.execPath, ['scripts/lineage.mjs', 'verify', '--root', path.join(FIXTURES, 'verify'), ...args], { cwd: REPO, encoding: 'utf8' })
+const verifyCli = (...args) => spawnSync(process.execPath, ['scripts/lineage.mjs', 'verify', '--root', path.join(FIXTURES, 'verify'), ...args], SPAWN)
 
 /** A premise row of the live register, docs/decisions/premises.md. */
 const livePremise = (id) => parsePremises('docs/decisions/premises.md', readFileSync(path.join(REPO, 'docs/decisions/premises.md'), 'utf8'))
@@ -828,7 +831,7 @@ describe('lineage verify (#468)', () => {
     expect(scoped.status).toBe(0)
     expect(scoped.stdout).toContain('P-001 EXPIRED')
     expect(scoped.stdout).not.toContain('P-002')
-  })
+  }, SPAWN_TIMEOUT_MS)
 
   it('verify --strict exits 1 when anything is expired; plain verify exits 0 and prints the report', () => {
     const plain = verifyCli()
