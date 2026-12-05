@@ -354,6 +354,20 @@ describe('the agent definitions keep their load-bearing rules', () => {
       '.claude/agents/hacer-verifier.md body',
     ])
   })
+
+  it('checks the verifier\'s showing-nit rule against its brief and the agent file', () => {
+    expect(TWIN_SENTENCES.map((t) => [t.owner, t.anchor, ...t.twins.map((w) => `${w.file} ${w.part}`)])).toContainEqual([
+      'docs/harness/verifier-brief.md',
+      '**Showing nits:** ',
+      '.claude/agents/hacer-verifier.md body',
+    ])
+  })
+
+  it('the brief\'s showing-nit sentence says such a nit is written in full and outside the cap of three', () => {
+    const sentence = sentenceAfter(readBrief('docs/harness/verifier-brief.md'), '**Showing nits:** ')
+    expect(sentence).toContain('never folded into "plus N similar"')
+    expect(sentence).toContain('does not count toward the cap of three')
+  })
 })
 
 describe('the measured-facts rule (#394)', () => {
