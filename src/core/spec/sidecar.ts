@@ -22,7 +22,7 @@ const refuse = (code: SpecDiagnostic['code'], message: string) => ({
 })
 
 /** layout's `fixed()` rounds a coordinate to thousandths; past a safe integer of them it overflows. */
-const onLattice = (at: number): boolean => Number.isSafeInteger(Math.round(at * 1000))
+export const onLattice = (at: number): boolean => Number.isSafeInteger(Math.round(at * 1000))
 
 /** A JSON number too large for a double, such as `1e400`, reads as ±Infinity. */
 function faults(hint: Record<string, unknown>): string[] {
