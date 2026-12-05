@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:21:39.139Z",
+  "generatedAt": "2026-12-05T19:36:13.393Z",
   "head": {
-    "sha": "794ff197df0a99d0df578da5992a18013484bfa3",
-    "date": "2026-12-05T22:20:33+03:00",
-    "subject": "refactor(testing): one .out value cell in @/core, and drop CmpRow.values (#1101)"
+    "sha": "e08253d87440f80397e4b86d3b81062aa62f35bf",
+    "date": "2026-12-05T22:34:56+03:00",
+    "subject": "docs(harness): the records PR gives each section 3 failure a ledger row (HRN-031)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T19:21:39.139Z",
+      "fetchedAt": "2026-12-05T19:36:13.393Z",
       "status": "ok"
     }
   },
@@ -101,11 +101,11 @@
         "slug": "harness",
         "epicNumber": 138,
         "open": 26,
-        "ready": 9,
+        "ready": 8,
         "inProgress": 1,
         "needsHuman": 3,
         "staleClaims": [],
-        "agentReady": 11,
+        "agentReady": 10,
         "filedElsewhere": [
           151,
           1047
@@ -471,16 +471,12 @@
         "number": 1052,
         "title": "The panel, implementer and verifier briefs carry four standing rules: R865, R868, L068 and L074 (HRN-025)",
         "project": "harness"
-      },
-      {
-        "number": 1073,
-        "title": "At close, the records PR gives each §3 failure a ledger row, so a first occurrence has an id again (HRN-031)",
-        "project": "harness"
       }
     ],
     "dormant": {
       "dormant": false,
       "agentPrs": [
+        1107,
         1071,
         514
       ]
@@ -694,21 +690,6 @@
       {
         "number": 1052,
         "title": "The panel, implementer and verifier briefs carry four standing rules: R865, R868, L068 and L074 (HRN-025)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "risk:0"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": true,
-        "reason": null
-      },
-      {
-        "number": 1073,
-        "title": "At close, the records PR gives each §3 failure a ledger row, so a first occurrence has an id again (HRN-031)",
         "labels": [
           "project:harness",
           "agent-ready",
@@ -2234,6 +2215,20 @@
         "lane": "feature",
         "pickable": false,
         "reason": "unshaped"
+      },
+      {
+        "number": 1109,
+        "title": "test-timeouts: mutually recursive helpers, it.each template tables, aliases and passed helpers are missed (PR #1107 follow-up)",
+        "labels": [
+          "project:harness",
+          "risk:1"
+        ],
+        "blocking": [],
+        "project": "harness",
+        "rank": 2,
+        "lane": "process",
+        "pickable": false,
+        "reason": "unshaped"
       }
     ],
     "byProject": {
@@ -2256,7 +2251,6 @@
         965,
         992,
         1052,
-        1073,
         154,
         156,
         270,
@@ -2273,7 +2267,8 @@
         993,
         994,
         1037,
-        1051
+        1051,
+        1109
       ],
       "foundation": [
         151,
@@ -2388,6 +2383,32 @@
   },
   "prs": {
     "open": [
+      {
+        "number": 1107,
+        "title": "chore(harness): lint:test-timeouts — a synchronous child in a test names its timeout and its test a limit (#1051)",
+        "url": "https://github.com/mezivillager/hacer/pull/1107",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:1"
+        ],
+        "headRefName": "chore/1051-test-timeouts",
+        "isDraft": false,
+        "createdAt": "2026-12-05T19:30:06Z",
+        "mergedAt": null,
+        "closes": [
+          1051
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5",
+            "at": "2026-12-05T19:34:25Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1107#issuecomment-7444097300"
+          }
+        ]
+      },
       {
         "number": 1086,
         "title": "chore(deps): bump github/codeql-action/upload-sarif from 4.38.3 to 4.39.5",
@@ -2578,6 +2599,32 @@
       }
     ],
     "merged": [
+      {
+        "number": 1108,
+        "title": "docs(harness): the records PR gives each §3 failure a ledger row (HRN-031)",
+        "url": "https://github.com/mezivillager/hacer/pull/1108",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:0"
+        ],
+        "headRefName": "docs/1073-records-ledger-rows",
+        "isDraft": false,
+        "createdAt": "2026-12-05T19:31:41Z",
+        "mergedAt": "2026-12-05T19:34:57Z",
+        "closes": [
+          1073
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5",
+            "at": "2026-12-05T19:33:32Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1108#issuecomment-7444084751"
+          }
+        ]
+      },
       {
         "number": 1106,
         "title": "refactor(testing): one .out value cell in @/core, and drop CmpRow.values (#1101)",
@@ -4147,40 +4194,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/960#issuecomment-6339382518"
           }
         ]
-      },
-      {
-        "number": 959,
-        "title": "fix(core): fromLegacyCircuit reads each key once per trace (#773)",
-        "url": "https://github.com/mezivillager/hacer/pull/959",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "risk:1",
-          "project:foundation"
-        ],
-        "headRefName": "fix/773-importer-paths",
-        "isDraft": false,
-        "createdAt": "2026-10-22T10:57:16Z",
-        "mergedAt": "2026-10-22T14:33:07Z",
-        "closes": [
-          773
-        ],
-        "verdicts": [
-          {
-            "verdict": "BLOCK",
-            "round": 1,
-            "model": "Opus 5.5 (claude-opus-5-5)",
-            "at": "2026-10-22T11:19:17Z",
-            "url": "https://github.com/mezivillager/hacer/pull/959#issuecomment-6339464842"
-          },
-          {
-            "verdict": "PASS",
-            "round": 2,
-            "model": "Opus 5.5 (claude-opus-5-5)",
-            "at": "2026-10-22T14:31:52Z",
-            "url": "https://github.com/mezivillager/hacer/pull/959#issuecomment-6343306427"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4484,6 +4497,31 @@
         }
       },
       {
+        "number": 1073,
+        "ref": "refs/heads/claim/1073",
+        "sha": "794ff197df0a99d0df578da5992a18013484bfa3",
+        "state": "CLOSED",
+        "title": "At close, the records PR gives each §3 failure a ledger row, so a first occurrence has an id again (HRN-031)",
+        "url": "https://github.com/mezivillager/hacer/issues/1073",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:0"
+        ],
+        "onClosedIssue": true,
+        "claim": {
+          "claimedBy": "claude-implementer-1073",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "docs/1073-records-ledger-rows",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T19:21:37Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1073#issuecomment-7443921446"
+        }
+      },
+      {
         "number": 1074,
         "ref": "refs/heads/claim/1074",
         "sha": "d30e861f8b7f298d51a09122db4aed8b8f8544d7",
@@ -4611,7 +4649,7 @@
         }
       }
     ],
-    "onClosedIssues": 13
+    "onClosedIssues": 14
   },
   "cloudLane": {
     "items": [
@@ -6706,7 +6744,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 10
+        "merges": 9
       },
       {
         "date": "2026-10-23",
@@ -6726,26 +6764,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 14
+        "merges": 15
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T19:21:39.139Z",
-      "merged": 14,
+      "since": "2026-11-21T19:36:13.393Z",
+      "merged": 15,
       "openToMergeHours": {
-        "median": 1.1,
+        "median": 0.2,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 14,
+        "of": 15,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 12,
-          "withVerdict": 12,
+          "merged": 13,
+          "withVerdict": 13,
           "without": []
         },
         "nonCode": {
@@ -18075,11 +18113,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "794ff197df0a99d0df578da5992a18013484bfa3",
+        "sha": "e08253d87440f80397e4b86d3b81062aa62f35bf",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47559038092/job/145795775845",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560419649/job/145800161592",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18511,6 +18549,52 @@
         "conclusion": "SUCCESS",
         "completedAt": "2026-12-03T23:48:04Z",
         "url": "https://github.com/mezivillager/hacer/actions/runs/47230284847/job/144695242431",
+        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
+        "verdict": "PASS",
+        "fields": {
+          "known": 68,
+          "new": 0
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1107,
+        "sha": "ec63b376ed6a56b970f0672226be938a66bf561b",
+        "check": "pr-hygiene",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-05T19:30:24Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47559948231/job/145798693804",
+        "line": "HYGIENE: WARN reviewable=198 test=247 excluded=0 files=4 issue=#1051 linked=fixes",
+        "verdict": "WARN",
+        "fields": {
+          "reviewable": 198,
+          "test": 247,
+          "excluded": 0,
+          "files": 4,
+          "issue": "#1051",
+          "linked": "fixes"
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1107,
+        "sha": "ec63b376ed6a56b970f0672226be938a66bf561b",
+        "check": "browser-qa",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-05T19:30:25Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47559948367/job/145798693694",
+        "line": "BROWSER-QA: skipped (no critical paths)",
+        "verdict": "SKIPPED",
+        "fields": {},
+        "disagrees": false
+      },
+      {
+        "pr": 1107,
+        "sha": "ec63b376ed6a56b970f0672226be938a66bf561b",
+        "check": "ci",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-05T19:33:55Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47559947957/job/145798694668",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
