@@ -7,8 +7,12 @@
 // merges them and adds the two checks only the whole set can make: duplicate ids and dangling ids.
 // The operations of REPORT §7 follow: trace, radius, check (and the verdict it exits with), graph.
 
+import { INBOXES, InboxError, parseInbox } from './inbox.logic.mjs'
+
 /** A decision id as a relation writes it, optionally followed by a section: `ADR-0020 §1.5`. */
 const REF = /^(ADR-\d{4}|R\d+|P-\d+)(?:\s+(§\S+))?$/
+/** An inbox entry a `Decisions:` line may name, optionally followed by its issue: `HRN-016 (#834)`. */
+const INBOX_REF = /^((?:FID|HRN|PRD|JDG)-\d+)(?: \(#\d+\))?$/
 /** An issue or PR number — not a cross-repo `owner/repo#n`, not an HTML entity. */
 const GITHUB_REF = /(?<![\w&/])#(\d+)\b/g
 /** The template's Status value for a replaced ADR: the one relation a Status still carries. */
@@ -27,13 +31,14 @@ const RELATIONS = [['Builds on', 'buildsOn', 'builds-on'], ['Amends', 'amends', 
 const ADR_RELATIONS = [...RELATIONS, ['Supersedes', null, 'supersedes'], ['Amended by', null, 'amends', true]]
 const TARGETS = {
   Assumes: [/^P-/, 'a premise id (P-<n>)'], Supersedes: [/^ADR-/, 'an ADR id (ADR-NNNN)'], 'Amended by': [/^(ADR|R)/, 'an ADR or ruling id'],
+  Decisions: [/./, 'a decision id (ADR-NNNN, R<n> or P-<n>, optionally then §section) or an inbox id (HRN-016, optionally then (#n))'],
 }
 /** What a ledger row's `Decision` cell holds when no decision is known (#466). */
 const NO_DECISION = ['', '—', '-']
 
 const emptyGraph = () => ({ nodes: [], edges: [], artefacts: [], errors: [] })
 const at = (file, line) => `${file}:${line}`
-const malformed = (id, file, line, message) => ({ kind: 'malformed', id, where: [at(file, line)], message })
+const malformed = (id, file, line, message, extra = {}) => ({ kind: 'malformed', id, where: [at(file, line)], message, ...extra })
 const fileOf = (source) => source.replace(/:\d+$/, '')
 const byNumber = (a, b) => a.localeCompare(b, 'en', { numeric: true })
 /** A PR shows as `PR#n` once GitHub says it is one. */
@@ -44,6 +49,7 @@ export function sourceKind(file) {
   if (/^docs\/decisions\/rulings\/.+\.md$/.test(file)) return 'rulings'
   if (file === 'docs/decisions/premises.md') return 'premises'
   if (file === 'docs/harness/ledger.md') return 'ledger'
+  if (INBOXES.some((inbox) => inbox.file === file)) return 'inbox'
   return /^docs\/decisions\/(?!0000-)\d{4}-[^/]+\.md$/.test(file) ? 'adr' : null
 }
 
@@ -87,10 +93,10 @@ const refList = (value) => (/^(none|unknown)$/i.test(value) ? value.toLowerCase(
 function link(graph, from, kind, label, refs, file, line, far = false) {
   const [allowed, wanted] = TARGETS[label] ?? [/./, 'a decision id (ADR-NNNN, R<n> or P-<n>, optionally then §section)']
   for (const ref of Array.isArray(refs) ? refs : []) {
-    const [, to, anchor] = REF.exec(ref) ?? []
+    const [, to, anchor] = REF.exec(ref) ?? (label === 'Decisions' ? INBOX_REF.exec(ref) : null) ?? []
     const ends = far ? { from: to, to: from } : { from, to }
     if (to && allowed.test(to)) graph.edges.push({ ...ends, kind, ...(anchor && !far && { anchor }), source: at(file, line) })
-    else graph.errors.push(malformed(from, file, line, `${from}: "${ref}" in ${label} is not ${wanted}`))
+    else graph.errors.push(malformed(from, file, line, `${from}: "${ref}" in ${label} is not ${wanted}`, { field: label, value: ref }))
   }
 }
 
@@ -200,6 +206,21 @@ export function parseLedger(file, text) {
   return graph
 }
 
+/** An inbox's entries, read by parseInbox, as `inbox-entry` artefacts; an inbox it refuses is one error at the line it names. */
+export function parseInboxEntries(file, text) {
+  const graph = emptyGraph()
+  const inbox = INBOXES.find((candidate) => candidate.file === file)
+  try {
+    for (const { id, title, status, line } of parseInbox(text, inbox).entries) {
+      graph.artefacts.push({ id, kind: 'inbox-entry', title, status, source: at(file, line) })
+    }
+  } catch (error) {
+    if (!(error instanceof InboxError)) throw error
+    graph.errors.push(malformed(inbox.prefix, file, Number(/:(\d+):/.exec(error.message)?.[1] ?? 1), error.message))
+  }
+  return graph
+}
+
 /** PRs and issues as artefacts; a body's `Decisions:` line writes implements edges, `Introduced by:` introduced-by edges. */
 function parseGithub(items) {
   const graph = emptyGraph()
@@ -215,7 +236,9 @@ function parseGithub(items) {
   return graph
 }
 
-const PARSERS = { adr: parseAdr, rulings: parseRulings, premises: parsePremises, ledger: parseLedger }
+const PARSERS = { adr: parseAdr, rulings: parseRulings, premises: parsePremises, ledger: parseLedger, inbox: parseInboxEntries }
+/** The artefacts a source defines, so an edge naming one resolves and a second definition is a duplicate. */
+const DEFINED_ARTEFACTS = ['ledger-row', 'inbox-entry']
 
 /** An id defined more than once — a node or a ledger row — with every place that defines it. */
 function duplicates(defined) {
@@ -255,7 +278,7 @@ export function parseLineage(sources, github = []) {
     else if (seen.kind === 'github') seen.citedBy.push(...artefact.citedBy.filter((id) => !seen.citedBy.includes(id)))
     if (seen && artefact.type) Object.assign(seen, { type: artefact.type, title: artefact.title })
   }
-  const defined = [...graph.nodes, ...graph.artefacts.filter((artefact) => artefact.kind === 'ledger-row')]
+  const defined = [...graph.nodes, ...graph.artefacts.filter((artefact) => DEFINED_ARTEFACTS.includes(artefact.kind))]
   const errors = [...graph.errors, ...duplicates(defined), ...dangling(graph.edges, [...defined, ...bodies.artefacts])]
   return { nodes: graph.nodes, edges: graph.edges, artefacts: [...artefacts.values()], errors }
 }
@@ -444,14 +467,37 @@ export function checkFailures({ unlinked, unresolved, cutOver, withoutBuildsOn, 
 /** The baseline text `check --shrink` writes, or null unless `unlinked` is below what it allows: it never rises. */
 export const shrunkBaseline = (unlinked, allowed) => (allowed !== null && unlinked < allowed ? `${JSON.stringify({ unlinked }, null, 2)}\n` : null)
 
+/** The `Decisions:` and `Introduced by:` values in PR and issue bodies that `parse --github` held as malformed when #1049
+ *  landed, one row per item and value: it only shrinks. */
 export const MALFORMED_BASELINE_FILE = 'scripts/lineage-malformed.baseline.json'
 
-export function readMalformedBaseline() {
-  throw new Error('not implemented')
+/** A malformed baseline's rows: none when there is no file, null when its text is not `{ "malformed": [{ "item", "value" }] }`. */
+export function readMalformedBaseline(text) {
+  if (text === null) return []
+  try {
+    const rows = JSON.parse(text)?.malformed
+    const isRow = (row) => typeof row?.item === 'string' && typeof row?.value === 'string'
+    return Array.isArray(rows) && rows.every(isRow) ? rows.map(({ item, value }) => ({ item, value })) : null
+  } catch {
+    return null
+  }
 }
 
-export function holdMalformed() {
-  throw new Error('not implemented')
+/** `graph` with every malformed error a baseline row names held back, and every row no error matches reported. */
+export function holdMalformed(graph, rows) {
+  const file = MALFORMED_BASELINE_FILE
+  if (rows === null) {
+    const message = `${file} is not { "malformed": [{ "item": "#<n>", "value": "<value>" }] }`
+    return { ...graph, errors: [...graph.errors, { kind: 'unreadable-baseline', id: file, where: [file], message }] }
+  }
+  const key = (item, value) => JSON.stringify([item, value])
+  const listed = new Set(rows.map((row) => key(row.item, row.value)))
+  const isHeld = (error) => error.kind === 'malformed' && listed.has(key(error.id, error.value))
+  const reported = new Set(graph.errors.filter(isHeld).map((error) => key(error.id, error.value)))
+  const stale = rows.filter((row) => !reported.has(key(row.item, row.value))).map(({ item, value }) => ({
+    kind: 'stale-baseline', id: item, value, where: [file], message: `${item}: "${value}" is held in ${file}, yet nothing reports it — remove the row`,
+  }))
+  return { ...graph, errors: [...graph.errors.filter((error) => !isHeld(error)), ...stale] }
 }
 
 /** An ADR's header bullets: the fields above its first `##` section. */
@@ -516,7 +562,7 @@ export function toMermaid({ nodes, edges, artefacts }) {
 /** The schema `graph --json` follows (docs/decisions/README.md "Lineage"): each node and artefact kind's id form, and the edge kinds. */
 const FORMS = {
   node: { adr: /^ADR-\d{4}$/, ruling: /^R\d+$/, premise: /^P-\d+$/ },
-  artefact: { github: /^#\d+$/, 'ledger-row': /^L\d+$/ },
+  artefact: { github: /^#\d+$/, 'ledger-row': /^L\d+$/, 'inbox-entry': /^(FID|HRN|PRD|JDG)-\d+$/ },
 }
 const EDGE_KINDS = ['builds-on', 'amends', 'supersedes', 'assumes', 'introduced-by', 'implements']
 
@@ -524,10 +570,11 @@ const EDGE_KINDS = ['builds-on', 'amends', 'supersedes', 'assumes', 'introduced-
 export function validateGraph({ nodes = [], edges = [], artefacts = [] }) {
   const ids = new Set(nodes.map((node) => node.id))
   const known = new Set([...ids, ...artefacts.map((artefact) => artefact.id)])
+  const targets = new Set([...ids, ...artefacts.filter((artefact) => artefact.kind === 'inbox-entry').map((artefact) => artefact.id)])
   const article = (kind) => (/^[aeiou]/.test(kind) ? 'an' : 'a')
   const form = (what, item) => (FORMS[what][item.kind]?.test(item.id) ? [] : [`${what} ${item.id}: not ${article(item.kind)} ${item.kind} id`])
   return [...nodes.flatMap((node) => form('node', node)), ...artefacts.flatMap((artefact) => form('artefact', artefact)), ...edges.flatMap((edge) => [
-    !EDGE_KINDS.includes(edge.kind) && `${edge.kind} is not an edge kind`, !ids.has(edge.to) && `${edge.to} is not a node`,
+    !EDGE_KINDS.includes(edge.kind) && `${edge.kind} is not an edge kind`, !targets.has(edge.to) && `${edge.to} is not a node`,
     !known.has(edge.from) && `${edge.from} is neither a node nor an artefact`,
   ].filter(Boolean).map((why) => `edge ${edge.from} ${edge.kind} ${edge.to}: ${why}`))]
 }

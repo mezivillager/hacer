@@ -13,11 +13,12 @@
 // Reads docs/decisions/** and docs/harness/ledger.md; all parsing is in lineage.logic.mjs. `parse`
 // exits 1 when the graph has errors, listing each on stderr; `check` (src/ too) exits 1 on each failure
 // checkFailures names, printed on stderr. --github also reads every PR and issue body through `gh`,
-// for Decisions: / Introduced by:.
+// for Decisions: / Introduced by:, holding back the malformed values scripts/lineage-malformed.baseline.json lists.
 
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { INBOXES } from './inbox.logic.mjs'
 import * as lineage from './lineage.logic.mjs'
 
 const [command, ...flags] = process.argv.slice(2)
@@ -30,7 +31,8 @@ const id = flags.find((flag, k) => !flag.startsWith('--') && flags[k - 1] !== '-
 function readSources() {
   const decisions = path.join(root, 'docs', 'decisions')
   const listed = existsSync(decisions) ? readdirSync(decisions, { recursive: true, encoding: 'utf8' }) : []
-  return [...listed.map((entry) => `docs/decisions/${entry.split(path.sep).join('/')}`), 'docs/harness/ledger.md']
+  const harness = ['docs/harness/ledger.md', ...INBOXES.map((inbox) => inbox.file)]
+  return [...listed.map((entry) => `docs/decisions/${entry.split(path.sep).join('/')}`), ...harness]
     .filter((file) => lineage.sourceKind(file) && existsSync(path.join(root, file)))
     .sort()
     .map((file) => ({ path: file, text: readFileSync(path.join(root, file), 'utf8') }))
@@ -83,7 +85,14 @@ function readGithub() {
 }
 
 const github = has('--github') ? readGithub() : []
-const graph = lineage.parseLineage(readSources(), github)
+/** The graph; with --github, less the malformed values the baseline holds. */
+function parseAll() {
+  const parsed = lineage.parseLineage(readSources(), github)
+  if (!has('--github')) return parsed
+  const baseline = path.join(root, lineage.MALFORMED_BASELINE_FILE)
+  return lineage.holdMalformed(parsed, lineage.readMalformedBaseline(existsSync(baseline) ? readFileSync(baseline, 'utf8') : null))
+}
+const graph = parseAll()
 if (id !== undefined && !graph.nodes.some((node) => node.id === id)) {
   console.error(`${command}: no decision has the id ${id}`)
   process.exit(2)
@@ -112,7 +121,7 @@ if (command === 'parse') {
     for (const { fix } of report.findings.filter((finding) => finding.fix)) {
       console.log(`wrote ${fix.file}: ${fix.status ? `Status: Superseded by [${fix.status}](${fix.link})` : `${fix.field}: ${fix.id}`}`)
     }
-    report = lineage.check(lineage.parseLineage(readSources(), github), options)
+    report = lineage.check(parseAll(), options)
   }
   const baseline = path.join(root, lineage.UNLINKED_BASELINE_FILE)
   let allowed = lineage.readUnlinkedBaseline(existsSync(baseline) ? readFileSync(baseline, 'utf8') : null)
