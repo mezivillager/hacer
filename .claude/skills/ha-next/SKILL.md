@@ -25,9 +25,9 @@ lists yet, open or closed, so it never files twice for one entry: `inbox-review`
 HRN entries, each decided on its own (an HRN entry marked `**Review:** own` has its own); and
 `judge-review` for a `docs/harness/judge-inbox.md` entry. The owner may override either.
 
-A `judge due:` line from `ready` means the top pick is a decision: run `docs/harness/judge-brief.md`
-on it (claim, approval commit, reviews in the background) before the first other claim. The loop
-goes on while its reviews run.
+A `judge due:` line from `ready` means a decision is waiting; it counts every open `judge-review` issue,
+claimed ones included. Run `docs/harness/judge-brief.md` on an unclaimed one (claim, approval commit,
+reviews in the background) before the first other claim. The loop goes on while its reviews run.
 
 Show the top pick with its *why* (portfolio row, why it is pickable, what it is blocked by if
 anything) and the next two. If nothing is pickable, say what would unblock the closest one
@@ -69,7 +69,7 @@ If Mezi said "what can you do next?" rather than "do it": present the pick and *
 said "work it" / "pick it up" / "next N": continue.
 
 ## 2. Claim
-**Do not claim** while blocked on metering, auth, owner input, or any pause that means no builder
+**Do not claim** while blocked on metering, auth, a judge decision not yet made, or any pause that means no builder
 will start soon. Claim when you are about to build (or immediately dispatch a builder). A metering
 or cost pause happens *before* claim, or the claim is released until the pause lifts.
 

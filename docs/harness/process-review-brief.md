@@ -131,7 +131,8 @@ reviewed, at which commit, what it ran on (optional), and the budget used. Then 
    - what it replaces.
 7. **Priorities:** the current cycle against yours, with the effect you expect on the spine.
 8. **New projects:** for each, the name, purpose, why now, the first three tasks and the exit measure.
-9. **Owner decisions:** each with a recommended option and the default if unanswered.
+9. **Decisions for the judge:** each with a recommended option; the coordinator files each as a `JDG` entry
+   in `docs/harness/judge-inbox.md`.
 10. **The brief, checked:** which claims held, and which did not.
 
 ## 7. Launching a cycle
