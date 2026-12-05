@@ -418,6 +418,20 @@ describe('the queue-up rule names its `risk:2` exceptions (#893)', () => {
     expect(checkTwinAgreement(readme(), anchor, [{ label: 'ha-next', text: readSkill('ha-next') }])).toEqual([])
   })
 
+  it('the plan-slice sentence counts a plan the owner, the inbox panel or the judge approved (JDG-007)', () => {
+    expect(containsPhrases(sentenceAfter(readme(), anchor), [
+      'approved by the owner, or by the inbox panel or the judge',
+      'links that approval',
+      '`inbox-review` or `judge-review` issue',
+    ])).toBe(true)
+  })
+
+  it('the plan-slice sentence no longer limits the approval to the owner\'s own (JDG-007)', () => {
+    const sentence = sentenceAfter(readme(), anchor)
+    expect(sentence).not.toContain('owner-approved plan')
+    expect(sentence).not.toContain('the owner\'s approval of that plan')
+  })
+
   it.each([
     ['the README row', readmeRow],
     ['ha-next § "Queue up"', haNextSection],
