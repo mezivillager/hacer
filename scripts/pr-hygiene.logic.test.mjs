@@ -2103,3 +2103,27 @@ describe('the lineage baseline is the same ratchet (#699)', () => {
     expect(ratchetReads([file(LINEAGE_FILE)], LINEAGE_RATCHET)).toEqual({ config: false })
   })
 })
+
+describe('a malformed Decisions: or Introduced by: line warns (#1049)', () => {
+  const lineFindings = (body) => evaluate(pr({ body })).findings.filter((f) => f.rule === 'decisions-line')
+
+  it('warns on a line the lineage parser reports malformed, naming each value', () => {
+    const body = 'Fixes #150\n\nDecisions: R843–R851, none. A note\n- **Introduced by:** R611 (a note)\n'
+    expect(evaluate(pr({ body })).verdict).toBe('WARN')
+    const [finding, ...more] = lineFindings(body)
+    expect([finding.level, more]).toEqual(['warn', []])
+    for (const value of ['Decisions: "R843–R851", "none. A note"', 'Introduced by: "R611 (a note)"']) expect(finding.message).toContain(value)
+  })
+
+  it('passes none, ids with a section, and an inbox id with its issue', () => {
+    for (const line of ['Decisions: none', 'Decisions: ADR-0020 §1.5, R612', 'Decisions: HRN-016 (#834)']) {
+      const result = evaluate(pr({ body: `Fixes #150\n\n${line}\n` }))
+      expect([line, result.verdict, lineFindings(`Fixes #150\n\n${line}\n`)]).toEqual([line, 'PASS', []])
+    }
+  })
+
+  it('passes a body with no such line, or with one only inside a code fence', () => {
+    expect(lineFindings('Fixes #150')).toEqual([])
+    expect(lineFindings('Fixes #150\n\n```\nDecisions: R1–R2\n```\n')).toEqual([])
+  })
+})

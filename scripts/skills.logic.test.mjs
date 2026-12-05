@@ -321,6 +321,14 @@ describe('the agent definitions keep their load-bearing rules', () => {
     expect(checkTwinAgreement(readBrief(twin.owner), twin.anchor, twins)).toEqual([])
   })
 
+  it('checks the issue form\'s Decisions line against the implementer brief (#1049)', () => {
+    expect(TWIN_SENTENCES.map((t) => [t.owner, t.anchor, ...t.twins.map((w) => `${w.file} ${w.part}`)])).toContainEqual([
+      'docs/harness/implementer-brief.md',
+      '**Decisions line:** ',
+      'docs/harness/issue-form.md body',
+    ])
+  })
+
   it('checks the verifier\'s tier sentence against its brief', () => {
     expect(TWIN_SENTENCES.map((t) => [t.owner, ...t.twins.map((w) => `${w.file} ${w.part}`)])).toContainEqual([
       'docs/harness/verifier-brief.md',
