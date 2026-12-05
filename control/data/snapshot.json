@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:40:36.703Z",
+  "generatedAt": "2026-12-05T19:52:07.499Z",
   "head": {
-    "sha": "f5be67281af6a8711f3638d3850ca5803e784be7",
-    "date": "2026-12-05T22:39:34+03:00",
-    "subject": "test(harness): every synchronous child in a test names its timeout, and its test a limit (#1051)"
+    "sha": "330f4365599dc00a8e3fe63a3d6d6dd5ee867031",
+    "date": "2026-12-05T22:51:28+03:00",
+    "subject": "docs(harness): the briefs carry R865, R868, L068 and L074 (HRN-025, #1052)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T19:40:36.703Z",
+      "fetchedAt": "2026-12-05T19:52:07.499Z",
       "status": "ok"
     }
   },
@@ -100,12 +100,12 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 25,
-        "ready": 8,
+        "open": 24,
+        "ready": 7,
         "inProgress": 0,
         "needsHuman": 3,
         "staleClaims": [],
-        "agentReady": 9,
+        "agentReady": 8,
         "filedElsewhere": [
           151,
           1047
@@ -466,11 +466,6 @@
         "number": 992,
         "title": "The queue-up rule's plan-slice exception counts a plan the inbox panel or the judge approved, linked by its decision comment (JDG-007)",
         "project": "harness"
-      },
-      {
-        "number": 1052,
-        "title": "The panel, implementer and verifier briefs carry four standing rules: R865, R868, L068 and L074 (HRN-025)",
-        "project": "harness"
       }
     ],
     "dormant": {
@@ -678,21 +673,6 @@
           "project:harness",
           "agent-ready",
           "risk:2"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": true,
-        "reason": null
-      },
-      {
-        "number": 1052,
-        "title": "The panel, implementer and verifier briefs carry four standing rules: R865, R868, L068 and L074 (HRN-025)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "risk:0"
         ],
         "blocking": [],
         "project": "harness",
@@ -2233,7 +2213,6 @@
         958,
         965,
         992,
-        1052,
         154,
         156,
         270,
@@ -2555,6 +2534,32 @@
       }
     ],
     "merged": [
+      {
+        "number": 1110,
+        "title": "docs(harness): the briefs carry R865, R868, L068 and L074 (HRN-025)",
+        "url": "https://github.com/mezivillager/hacer/pull/1110",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:0"
+        ],
+        "headRefName": "docs/1052-brief-standing-rules",
+        "isDraft": false,
+        "createdAt": "2026-12-05T19:47:28Z",
+        "mergedAt": "2026-12-05T19:51:29Z",
+        "closes": [
+          1052
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Sonnet 5.5 (tier rule gives Sonnet: backlog.mjs tier 1110 = VERIFIER-TIER: sonnet)",
+            "at": "2026-12-05T19:50:58Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1110#issuecomment-7444321481"
+          }
+        ]
+      },
       {
         "number": 1108,
         "title": "docs(harness): the records PR gives each §3 failure a ledger row (HRN-031)",
@@ -4126,31 +4131,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/962#issuecomment-6340141947"
           }
         ]
-      },
-      {
-        "number": 961,
-        "title": "docs(harness): session record of the 2026-10-22 run, and R888",
-        "url": "https://github.com/mezivillager/hacer/pull/961",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/2026-10-22-run-records",
-        "isDraft": false,
-        "createdAt": "2026-10-22T11:24:28Z",
-        "mergedAt": "2026-10-22T11:28:15Z",
-        "closes": [],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "coordinator (risk:0 docs-only exception, ha-next §4)",
-            "at": "2026-10-22T11:25:33Z",
-            "url": "https://github.com/mezivillager/hacer/pull/961#issuecomment-6339575802"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4316,6 +4296,31 @@
           "author": "mezivillager",
           "at": "2026-12-05T19:11:56Z",
           "url": "https://github.com/mezivillager/hacer/issues/1051#issuecomment-7443784336"
+        }
+      },
+      {
+        "number": 1052,
+        "ref": "refs/heads/claim/1052",
+        "sha": "f5be67281af6a8711f3638d3850ca5803e784be7",
+        "state": "CLOSED",
+        "title": "The panel, implementer and verifier briefs carry four standing rules: R865, R868, L068 and L074 (HRN-025)",
+        "url": "https://github.com/mezivillager/hacer/issues/1052",
+        "labels": [
+          "project:harness",
+          "agent-ready",
+          "in-progress",
+          "risk:0"
+        ],
+        "onClosedIssue": true,
+        "claim": {
+          "claimedBy": "claude-implementer-1052",
+          "intent": "building",
+          "session": "hacer-queue-2026-12-05",
+          "branch": "docs/1052-brief-standing-rules",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-05T19:40:53Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1052#issuecomment-7444184952"
         }
       },
       {
@@ -4606,7 +4611,7 @@
         }
       }
     ],
-    "onClosedIssues": 15
+    "onClosedIssues": 16
   },
   "cloudLane": {
     "items": [
@@ -5399,7 +5404,7 @@
         "date": "2026-10-15",
         "whatWentWrong": "Hang probes killed by `timeout` left their vitest workers running: the killed parent's workers were re-parented to PID 1 and kept about 77% CPU each, for up to an hour. Five were found and killed at 05:01Z, with the load average at 32–45; seven minutes later it was 6.5. They were a large part of the heat R821 answered",
         "shouldHaveBeenCaughtBy": "the agent that ran the probe: `timeout` kills its direct child, not the workers it forked, and nothing checked for survivors before the agent reported",
-        "mechanised": "no — first occurrence; from 05:01Z every dispatch brief asked the agent to check `ps` for vitest workers with PPID 1 before finishing, and none was found after. The committed briefs do not say it yet",
+        "mechanised": "no — first occurrence; from 05:01Z every dispatch brief asked the agent to check `ps` for vitest workers with PPID 1 before finishing, and none was found after. Now in `implementer-brief.md` and `verifier-brief.md` (Orphaned workers), pinned in `BRIEF_INVARIANTS` (#1052)",
         "decision": "—"
       },
       {
@@ -5447,7 +5452,7 @@
         "date": "2026-10-21",
         "whatWentWrong": "#861's builder reproduced a test timeout by running 40 `yes` spinners on the owner's laptop, which drove the load to 111. The coordinator read the 21:52Z load of 30.34 / 54.84 / 33.78 as other sessions' heat and held a verifier back to a cap of two for it. No `yes` process remained when the builder reported",
         "shouldHaveBeenCaughtBy": "the dispatch brief: nothing said a builder must not load the owner's machine to reproduce a load-dependent failure",
-        "mechanised": "no — first occurrence; every dispatch brief since #861's build says never to generate artificial CPU load. The committed briefs do not say it yet",
+        "mechanised": "no — first occurrence; every dispatch brief since #861's build says never to generate artificial CPU load. Now in `implementer-brief.md` and `verifier-brief.md` (No artificial load), pinned in `BRIEF_INVARIANTS` (#1052)",
         "decision": "—"
       },
       {
@@ -5455,7 +5460,7 @@
         "date": "2026-10-21",
         "whatWentWrong": "PRD-001's Opus reviewer, in `inbox-panel-brief.md` §2's verify mode with a worktree of its own, ran three headless browser runs on the laptop that mounted the 3D canvas, which ADR-0016 bars here. A PRD entry's evidence is screenshots and component code, and a verify reviewer's instinct on a UI claim is to render it",
         "shouldHaveBeenCaughtBy": "the panel brief: §2 gives every entry Opus (verify) and does not separate the entries whose claims a browser would answer",
-        "mechanised": "partly — R868: a PRD entry's reviews run `--models opus:read-only,grok`. The committed panel brief still says `--models opus,grok`",
+        "mechanised": "yes — R868: a PRD entry's reviews run `--models opus:read-only,grok`, now in `inbox-panel-brief.md` §2, §3 and §5 and pinned in `BRIEF_INVARIANTS` (#1052)",
         "decision": "R844"
       },
       {
@@ -5477,9 +5482,9 @@
     ],
     "byMechanised": {
       "no": 14,
-      "yes": 55,
+      "yes": 56,
       "other": 1,
-      "partly": 7
+      "partly": 6
     }
   },
   "adrs": {
@@ -6701,7 +6706,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 8
+        "merges": 7
       },
       {
         "date": "2026-10-23",
@@ -6721,26 +6726,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 16
+        "merges": 17
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T19:40:36.703Z",
-      "merged": 16,
+      "since": "2026-11-21T19:52:07.499Z",
+      "merged": 17,
       "openToMergeHours": {
         "median": 0.2,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 16,
+        "of": 17,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 14,
-          "withVerdict": 14,
+          "merged": 15,
+          "withVerdict": 15,
           "without": []
         },
         "nonCode": {
@@ -18070,11 +18075,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "f5be67281af6a8711f3638d3850ca5803e784be7",
+        "sha": "330f4365599dc00a8e3fe63a3d6d6dd5ee867031",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47560863508/job/145801573047",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47561995750/job/145805149526",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18131,8 +18136,8 @@
         "sha": "20b6dd6b4c3f55913849bb444c34d64f920ede4f",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-11-26T23:15:18Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/45909815859/job/140215181324",
+        "completedAt": "2026-12-05T19:40:59Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560971036/job/145801911409",
         "line": "HYGIENE: PASS reviewable=6 test=0 excluded=1677 files=1 issue=skipped",
         "verdict": "PASS",
         "fields": {
@@ -18149,8 +18154,8 @@
         "sha": "20b6dd6b4c3f55913849bb444c34d64f920ede4f",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-03T23:14:54Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47225487914/job/144678560840",
+        "completedAt": "2026-12-05T19:41:08Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560970712/job/145801910230",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -18176,8 +18181,8 @@
         "sha": "ea232acf485304386ffd66e22581097ab41e9fc7",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:15:11Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870524071/job/120143514482",
+        "completedAt": "2026-12-05T19:40:54Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560970419/job/145801909321",
         "line": "HYGIENE: PASS reviewable=2 test=0 excluded=136 files=1 issue=skipped",
         "verdict": "PASS",
         "fields": {
@@ -18194,8 +18199,8 @@
         "sha": "ea232acf485304386ffd66e22581097ab41e9fc7",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:15:11Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870523937/job/120143512809",
+        "completedAt": "2026-12-05T19:41:07Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560970168/job/145801908515",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -18221,8 +18226,8 @@
         "sha": "cb452c5549b9ef7e49c3564bd1f0aa19a7467270",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:15:26Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870553584/job/120143607310",
+        "completedAt": "2026-12-05T19:40:54Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560973555/job/145801919264",
         "line": "HYGIENE: PASS reviewable=2 test=0 excluded=1071 files=1 issue=skipped",
         "verdict": "PASS",
         "fields": {
@@ -18239,8 +18244,8 @@
         "sha": "cb452c5549b9ef7e49c3564bd1f0aa19a7467270",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:15:24Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870553473/job/120143604968",
+        "completedAt": "2026-12-05T19:41:09Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560973215/job/145801918349",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -18266,8 +18271,8 @@
         "sha": "d27163bb32fda831980c9970efeee3e057769b86",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:15:45Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870592892/job/120143735429",
+        "completedAt": "2026-12-05T19:40:54Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560973939/job/145801920540",
         "line": "HYGIENE: PASS reviewable=2 test=0 excluded=26 files=1 issue=skipped",
         "verdict": "PASS",
         "fields": {
@@ -18284,8 +18289,8 @@
         "sha": "d27163bb32fda831980c9970efeee3e057769b86",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:15:44Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870594140/job/120143737236",
+        "completedAt": "2026-12-05T19:40:59Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560973570/job/145801919484",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -18311,8 +18316,8 @@
         "sha": "c9889f9f649beec2326df8779e7247b88ac9e087",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:16:04Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870626590/job/120143849067",
+        "completedAt": "2026-12-05T19:40:58Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560974844/job/145801923562",
         "line": "HYGIENE: PASS reviewable=2 test=0 excluded=62 files=1 issue=skipped",
         "verdict": "PASS",
         "fields": {
@@ -18329,8 +18334,8 @@
         "sha": "c9889f9f649beec2326df8779e7247b88ac9e087",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-10-22T23:16:01Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/39870626554/job/120143846561",
+        "completedAt": "2026-12-05T19:40:55Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47560974668/job/145801922938",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
