@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T17:42:16.262Z",
+  "generatedAt": "2026-12-05T17:48:00.851Z",
   "head": {
-    "sha": "9e7c7bfc37e0007bac43cb6dc907258015d29a22",
-    "date": "2026-12-05T20:41:10+03:00",
-    "subject": "fix(spec): refuse off-lattice hint coordinates and non-finite rotations (#1054)"
+    "sha": "d70b441ee1a2548ca5b8f909c84d5ea20b3acd5f",
+    "date": "2026-12-05T20:46:59+03:00",
+    "subject": "fix(testing): grade a header-only .cmp only once an output-list is set (#1055)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-05T17:42:16.262Z",
+      "fetchedAt": "2026-12-05T17:48:00.851Z",
       "status": "ok"
     }
   },
@@ -218,18 +218,21 @@
         "lane": "feature",
         "slug": "spine",
         "epicNumber": 139,
-        "open": 16,
-        "ready": 0,
-        "inProgress": 1,
+        "open": 15,
+        "ready": 1,
+        "inProgress": 0,
         "needsHuman": 0,
         "staleClaims": [],
-        "agentReady": 2,
+        "agentReady": 1,
         "filedElsewhere": [],
-        "next": null,
+        "next": {
+          "number": 1058,
+          "title": "Test engine: a correct chip fails or errors on a .cmp that is the web IDE's own .out, because .cmp cells are graded as guessed numbers, not as text"
+        },
         "title": "Epic: spine — nand2tetris alignment 0.5 → 0.7",
         "subIssues": {
-          "completed": 14,
-          "percentCompleted": 50,
+          "completed": 15,
+          "percentCompleted": 53,
           "total": 28
         }
       },
@@ -411,6 +414,11 @@
         "project": "foundation"
       },
       {
+        "number": 1058,
+        "title": "Test engine: a correct chip fails or errors on a .cmp that is the web IDE's own .out, because .cmp cells are graded as guessed numbers, not as text",
+        "project": "spine"
+      },
+      {
         "number": 939,
         "title": "Inbox review: HRN-027, HRN-028, HRN-029, HRN-030 · a batch of 4 harness entries",
         "project": "upkeep"
@@ -514,7 +522,6 @@
         1095,
         1094,
         1093,
-        1090,
         1071,
         514
       ]
@@ -533,6 +540,25 @@
         "blocking": [],
         "project": "foundation",
         "rank": 1,
+        "lane": "feature",
+        "pickable": true,
+        "reason": null
+      },
+      {
+        "number": 1058,
+        "title": "Test engine: a correct chip fails or errors on a .cmp that is the web IDE's own .out, because .cmp cells are graded as guessed numbers, not as text",
+        "labels": [
+          "bug",
+          "project:spine",
+          "agent-ready",
+          "risk:1",
+          "sev:high",
+          "bot-filed",
+          "fidelity"
+        ],
+        "blocking": [],
+        "project": "spine",
+        "rank": 7,
         "lane": "feature",
         "pickable": true,
         "reason": null
@@ -2288,25 +2314,6 @@
         "reason": "claimed"
       },
       {
-        "number": 1055,
-        "title": "Test engine: a bare internal-bus name is cut at its real width, and a .cmp with only a header is graded (PR #1048 follow-up)",
-        "labels": [
-          "project:spine",
-          "agent-ready",
-          "in-progress",
-          "risk:1",
-          "fidelity"
-        ],
-        "blocking": [
-          1058
-        ],
-        "project": "spine",
-        "rank": 7,
-        "lane": "feature",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 1056,
         "title": "Test Lab: a .cmp header failure shows the engine's row −1 instead of the header line (PR #1048 follow-up)",
         "labels": [
@@ -2319,25 +2326,6 @@
         "lane": "feature",
         "pickable": false,
         "reason": "unshaped"
-      },
-      {
-        "number": 1058,
-        "title": "Test engine: a correct chip fails or errors on a .cmp that is the web IDE's own .out, because .cmp cells are graded as guessed numbers, not as text",
-        "labels": [
-          "bug",
-          "project:spine",
-          "agent-ready",
-          "risk:1",
-          "sev:high",
-          "bot-filed",
-          "fidelity"
-        ],
-        "blocking": [],
-        "project": "spine",
-        "rank": 7,
-        "lane": "feature",
-        "pickable": false,
-        "reason": "blocked:#1055"
       },
       {
         "number": 1064,
@@ -2419,19 +2407,6 @@
         "reason": "unshaped"
       },
       {
-        "number": 1091,
-        "title": "Owner: allow pull_request_target for pr-hygiene in the Actions policy — every run fails at startup since 2026-12-03, no PR can merge",
-        "labels": [
-          "needs-human"
-        ],
-        "blocking": [],
-        "project": null,
-        "rank": null,
-        "lane": null,
-        "pickable": false,
-        "reason": "needs-human"
-      },
-      {
         "number": 1092,
         "title": "run-tst prints a bare internal-bus column at its real width, so its .out grades under hacer test (PR #1090 follow-up)",
         "labels": [
@@ -2470,6 +2445,23 @@
         742,
         1047,
         1064
+      ],
+      "spine": [
+        1058,
+        165,
+        167,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        176,
+        177,
+        235,
+        236,
+        1089,
+        1092
       ],
       "upkeep": [
         939,
@@ -2514,24 +2506,6 @@
         1072,
         1074,
         1075
-      ],
-      "spine": [
-        165,
-        167,
-        169,
-        170,
-        171,
-        172,
-        173,
-        174,
-        176,
-        177,
-        235,
-        236,
-        1055,
-        1058,
-        1089,
-        1092
       ],
       "core": [
         179,
@@ -2595,8 +2569,7 @@
         1043
       ],
       "unfiled": [
-        572,
-        1091
+        572
       ],
       "polish": [
         802,
@@ -2736,32 +2709,6 @@
             "model": "Sonnet 5.5 (claude-sonnet-5-5)",
             "at": "2026-12-05T16:37:36Z",
             "url": "https://github.com/mezivillager/hacer/pull/1093#issuecomment-7441461519"
-          }
-        ]
-      },
-      {
-        "number": 1090,
-        "title": "fix(testing): size a bare internal bus by its wire and grade a header-only .cmp",
-        "url": "https://github.com/mezivillager/hacer/pull/1090",
-        "author": "mezivillager",
-        "labels": [
-          "project:spine",
-          "risk:1"
-        ],
-        "headRefName": "fix/1055-engine-bare-bus",
-        "isDraft": false,
-        "createdAt": "2026-12-05T16:14:16Z",
-        "mergedAt": null,
-        "closes": [
-          1055
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Opus 5.5 (claude-opus-5-5), the tier the rule gives (VERIFIER-TIER: opus pr=1090, engine change)",
-            "at": "2026-12-05T16:22:05Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1090#issuecomment-7441247785"
           }
         ]
       },
@@ -2956,11 +2903,38 @@
     ],
     "merged": [
       {
+        "number": 1090,
+        "title": "fix(testing): size a bare internal bus by its wire and grade a header-only .cmp",
+        "url": "https://github.com/mezivillager/hacer/pull/1090",
+        "author": "mezivillager",
+        "labels": [
+          "project:spine",
+          "risk:1"
+        ],
+        "headRefName": "fix/1055-engine-bare-bus",
+        "isDraft": false,
+        "createdAt": "2026-12-05T16:14:16Z",
+        "mergedAt": "2026-12-05T17:47:00Z",
+        "closes": [
+          1055
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Opus 5.5 (claude-opus-5-5), the tier the rule gives (VERIFIER-TIER: opus pr=1090, engine change)",
+            "at": "2026-12-05T16:22:05Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1090#issuecomment-7441247785"
+          }
+        ]
+      },
+      {
         "number": 1088,
         "title": "fix(spec): refuse off-lattice hint coordinates and non-finite rotations",
         "url": "https://github.com/mezivillager/hacer/pull/1088",
         "author": "mezivillager",
         "labels": [
+          "released",
           "risk:1",
           "project:foundation"
         ],
@@ -2986,7 +2960,9 @@
         "title": "docs(skills): ha-prompt-it — a red extends the test that already covers the behaviour (#1080)",
         "url": "https://github.com/mezivillager/hacer/pull/1081",
         "author": "mezivillager",
-        "labels": [],
+        "labels": [
+          "released"
+        ],
         "headRefName": "docs/1080-redundant-tests",
         "isDraft": false,
         "createdAt": "2026-10-30T16:36:30Z",
@@ -3009,7 +2985,9 @@
         "title": "docs(skills): ha-prompt-it — fix rounds get fresh eyes on every fix wave (#1078)",
         "url": "https://github.com/mezivillager/hacer/pull/1079",
         "author": "mezivillager",
-        "labels": [],
+        "labels": [
+          "released"
+        ],
         "headRefName": "docs/1078-review-fix-cascade",
         "isDraft": false,
         "createdAt": "2026-10-30T13:07:48Z",
@@ -3033,6 +3011,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1077",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:harness",
           "risk:0"
         ],
@@ -3057,6 +3036,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1076",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:harness",
           "risk:0"
         ],
@@ -3081,6 +3061,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1070",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:harness",
           "risk:0"
         ],
@@ -3107,6 +3088,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1068",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:spine",
           "risk:1"
         ],
@@ -3133,6 +3115,7 @@
         "url": "https://github.com/mezivillager/hacer/pull/1065",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:harness",
           "risk:0"
         ],
@@ -4508,30 +4491,13 @@
         "mergedAt": "2026-10-22T06:49:17Z",
         "closes": [],
         "verdicts": []
-      },
-      {
-        "number": 926,
-        "title": "docs(harness): session record of the 2026-10-21 run, and ADR-0020 wording",
-        "url": "https://github.com/mezivillager/hacer/pull/926",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/2026-10-21-records-session",
-        "isDraft": false,
-        "createdAt": "2026-10-22T06:37:02Z",
-        "mergedAt": "2026-10-22T06:44:51Z",
-        "closes": [],
-        "verdicts": []
       }
     ],
     "coverage": {
       "merged": 60,
-      "withVerdict": 58,
-      "withoutVerdict": 2,
-      "pass": 58,
+      "withVerdict": 59,
+      "withoutVerdict": 1,
+      "pass": 59,
       "block": 0,
       "belowTier": []
     }
@@ -4597,6 +4563,7 @@
         "title": "Hints: a finite but huge coordinate still overflows to Infinity in fixed(), rotation is not checked finite, and parseSpec's docstring omits the invalid-sidecar case (PR #1053 follow-up)",
         "url": "https://github.com/mezivillager/hacer/issues/1054",
         "labels": [
+          "released",
           "agent-ready",
           "in-progress",
           "risk:1",
@@ -4618,7 +4585,7 @@
         "number": 1055,
         "ref": "refs/heads/claim/1055",
         "sha": "d30e861f8b7f298d51a09122db4aed8b8f8544d7",
-        "state": "OPEN",
+        "state": "CLOSED",
         "title": "Test engine: a bare internal-bus name is cut at its real width, and a .cmp with only a header is graded (PR #1048 follow-up)",
         "url": "https://github.com/mezivillager/hacer/issues/1055",
         "labels": [
@@ -4628,7 +4595,7 @@
           "risk:1",
           "fidelity"
         ],
-        "onClosedIssue": false,
+        "onClosedIssue": true,
         "claim": {
           "claimedBy": "claude-implementer-1055",
           "intent": "building",
@@ -4766,7 +4733,7 @@
         }
       }
     ],
-    "onClosedIssues": 1
+    "onClosedIssues": 2
   },
   "cloudLane": {
     "items": [
@@ -6038,9 +6005,14 @@
     },
     "releases": [
       {
+        "tag": "v2.71.7",
+        "publishedAt": "2026-12-05T17:44:11Z",
+        "isLatest": true
+      },
+      {
         "tag": "v2.71.6",
         "publishedAt": "2026-10-29T23:13:13Z",
-        "isLatest": true
+        "isLatest": false
       },
       {
         "tag": "v2.71.5",
@@ -6836,7 +6808,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-22",
-        "merges": 23
+        "merges": 22
       },
       {
         "date": "2026-10-23",
@@ -6856,26 +6828,26 @@
       },
       {
         "date": "2026-12-05",
-        "merges": 1
+        "merges": 2
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-11-21T17:42:16.262Z",
-      "merged": 1,
+      "since": "2026-11-21T17:48:00.851Z",
+      "merged": 2,
       "openToMergeHours": {
         "median": 1.6,
         "p90": 1.6
       },
       "blockedOnce": {
         "count": 0,
-        "of": 1,
+        "of": 2,
         "prs": []
       },
       "coverage": {
         "code": {
-          "merged": 1,
-          "withVerdict": 1,
+          "merged": 2,
+          "withVerdict": 2,
           "without": []
         },
         "nonCode": {
@@ -18216,11 +18188,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "9e7c7bfc37e0007bac43cb6dc907258015d29a22",
+        "sha": "d70b441ee1a2548ca5b8f909c84d5ea20b3acd5f",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47549277228/job/145764980977",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47549833483/job/145766740492",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -18661,41 +18633,21 @@
         "disagrees": false
       },
       {
-        "pr": 1090,
-        "sha": "9ad2e3aea65662660cd953a608d63a16a974222d",
+        "pr": 1093,
+        "sha": "cfab91834596e4bedaea134f6653ec49da4faa23",
         "check": "pr-hygiene",
-        "conclusion": null,
-        "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47549364161/job/145765252507",
-        "line": null,
-        "verdict": null,
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1090,
-        "sha": "9ad2e3aea65662660cd953a608d63a16a974222d",
-        "check": "browser-qa",
-        "conclusion": null,
-        "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47549363422/job/145765249984",
-        "line": null,
-        "verdict": null,
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1090,
-        "sha": "9ad2e3aea65662660cd953a608d63a16a974222d",
-        "check": "ci",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T16:17:11Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47540821077/job/145738467499",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
+        "completedAt": "2026-12-05T17:47:42Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47549882206/job/145766895171",
+        "line": "HYGIENE: PASS reviewable=12 test=20 excluded=0 files=2 issue=#1043 linked=fixes",
         "verdict": "PASS",
         "fields": {
-          "known": 68,
-          "new": 0
+          "reviewable": 12,
+          "test": 20,
+          "excluded": 0,
+          "files": 2,
+          "issue": "#1043",
+          "linked": "fixes"
         },
         "disagrees": false
       },
@@ -18704,8 +18656,8 @@
         "sha": "cfab91834596e4bedaea134f6653ec49da4faa23",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T16:34:06Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47542755249/job/145744485402",
+        "completedAt": "2026-12-05T17:47:43Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47549882119/job/145766894749",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -18728,11 +18680,30 @@
       },
       {
         "pr": 1094,
-        "sha": "8a6735f7e3568e498f8012a37b266cb20bb37340",
+        "sha": "9d84bf81b46a20c6e0cf180460fcd82a5019f08a",
+        "check": "pr-hygiene",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-05T17:43:01Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47549434515/job/145765478490",
+        "line": "HYGIENE: PASS reviewable=8 test=12 excluded=0 files=1 issue=#1064 linked=fixes",
+        "verdict": "PASS",
+        "fields": {
+          "reviewable": 8,
+          "test": 12,
+          "excluded": 0,
+          "files": 1,
+          "issue": "#1064",
+          "linked": "fixes"
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1094,
+        "sha": "9d84bf81b46a20c6e0cf180460fcd82a5019f08a",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T16:38:46Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47543205410/job/145745898336",
+        "completedAt": "2026-12-05T17:43:09Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47549438944/job/145765492997",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -18740,11 +18711,11 @@
       },
       {
         "pr": 1094,
-        "sha": "8a6735f7e3568e498f8012a37b266cb20bb37340",
+        "sha": "9d84bf81b46a20c6e0cf180460fcd82a5019f08a",
         "check": "ci",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-05T16:41:16Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47543202114/job/145745887469",
+        "completedAt": "2026-12-05T17:46:27Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/47549438814/job/145765492352",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
