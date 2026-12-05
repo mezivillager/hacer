@@ -198,6 +198,13 @@ describe('the harness briefs keep their load-bearing rules', () => {
   it.each(absent)('%s no longer says: %s', (file, _id, phrases) => {
     expect(containsPhrases(readBrief(file), phrases)).toBe(false)
   })
+
+  it('keeps the dropped one-commit clause out of the implementer brief, with its reason (HRN-019)', () => {
+    const brief = BRIEF_INVARIANTS.find((i) => i.file === 'docs/harness/implementer-brief.md')
+    const rule = brief.absent.find((r) => r.id === 'test-only-pr-is-one-commit')
+    expect(rule.phrases).toEqual(['lands as one'])
+    expect(rule.why).toMatch(/HRN-019.*rebase-only/)
+  })
 })
 
 describe('stripFrontmatter', () => {
