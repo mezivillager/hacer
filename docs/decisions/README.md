@@ -32,8 +32,9 @@ them into one graph — nodes, edges, artefacts, errors (epic #457; design:
 | `R<n>` | a coordinator ruling | a `## R<n> — <title>` block in [`rulings/`](rulings/README.md), one file per run |
 | `P-<n>` | a premise: a fact a decision rests on, with a command that checks it | a row of [`premises.md`](premises.md) |
 
-Issues, PRs, paths and ledger rows are **artefacts** — referenced, never nodes. `parse` lists every
-`#n` a decision's record cites, every ledger row that carries an `Id` (`L001`) and, with `--github`, every PR and issue.
+Issues, PRs, paths, ledger rows and inbox entries are **artefacts** — referenced, never nodes. `parse` lists every
+`#n` a decision's record cites, every ledger row that carries an `Id` (`L001`), every entry of the four inboxes
+(`FID-`, `HRN-`, `PRD-` and `JDG-` ids, kind `inbox-entry`, read by `parseInbox`) and, with `--github`, every PR and issue.
 
 | Edge | Written as | Means |
 |---|---|---|
@@ -42,7 +43,7 @@ Issues, PRs, paths and ledger rows are **artefacts** — referenced, never nodes
 | `supersedes` | `Supersedes:`; the replaced ADR's Status **opens** with `Superseded by [ADR-NNNN](…)` | replaces that ADR |
 | `assumes` | `Assumes:` | rests on that premise (`P-<n>` only) |
 | `introduced-by` | on the defect's side: the ledger's `Decision` column, an issue's `Introduced by:` (#469) | the defect traces to that decision |
-| `implements` | a PR's or issue's `Decisions:` line (#469) | carries that decision out |
+| `implements` | a PR's or issue's `Decisions:` line (#469), which may also name an inbox entry: `HRN-016 (#834)` (#1049) | carries that decision out |
 
 A ruling's field block sits under its heading:
 
@@ -64,6 +65,11 @@ followed by a section (`ADR-0020 §1.5`), or one word:
 A field may continue on indented lines. A duplicate id, a relation naming an id that does not exist,
 a value that is not an id, and a relation field spelt any other way (an ADR's `- **…:**` bullet in a
 ruling) are **errors**: `parse` lists each with its `file:line` and exits 1.
+
+A PR's or issue's `Decisions:` line follows the implementer brief's **Decisions line:** rule, and `pr-hygiene` warns on
+any other. The malformed values older bodies already hold are listed in `scripts/lineage-malformed.baseline.json`, one
+row per item and value, which `--github` reads: a listed value is no error, a row nothing reports any more is
+(`stale-baseline`), and a new malformed value still exits 1.
 
 **Both ends agree:** an ADR that another decision amends or supersedes says so too — `Amended by:`, or
 its Status. `check --fix` writes a missing end into the ADR; never into a ruling, which is append-only.

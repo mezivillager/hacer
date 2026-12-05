@@ -6,7 +6,7 @@
 // highest level any finding reaches. To add a rule (e.g. #151's tamper flag: protected
 // paths touched), append it to RULES — nothing else needs to change.
 
-import { UNLINKED_BASELINE_FILE } from './lineage.logic.mjs'
+import { UNLINKED_BASELINE_FILE, parseLineage } from './lineage.logic.mjs'
 import { PROTECTED_PATHS, protectedEntryFor } from './protected-paths.logic.mjs'
 
 export const WARN_LINES = 200
@@ -832,6 +832,16 @@ function protectedPath({ files }) {
   return [{ rule: 'protected-path', level: 'warn', message: `protected path touched — ${parts.join('; ')}` }]
 }
 
+/** A `Decisions:` or `Introduced by:` value in the PR's body that the lineage parser reports malformed. Flagged, not gated. */
+function decisionsLine({ body }) {
+  const errors = parseLineage([], [{ number: 0, body }]).errors.filter((error) => error.kind === 'malformed')
+  if (errors.length === 0) return []
+  const named = [...new Set(errors.map((error) => error.field))]
+    .map((field) => `${field}: ${errors.filter((error) => error.field === field).map((error) => JSON.stringify(error.value)).join(', ')}`)
+  const rule = 'holds ids or the bare word none; prose, ranges and notes go in the body (docs/harness/implementer-brief.md, **Decisions line:**)'
+  return [{ rule: 'decisions-line', level: 'warn', message: `${named.join('; ')} — the line ${rule}` }]
+}
+
 // ---------------------------------------------------------------- weakened tests
 
 const WITNESS = 'expect('
@@ -1041,7 +1051,7 @@ function refactorTests({ title, files }) {
   return [finding('pass', `every existing test file keeps its assertions${note}`)]
 }
 
-export const RULES = [sizeBudget, linkedIssue, ratchetGrowth, protectedPath, weakenedTests, refactorTests]
+export const RULES = [sizeBudget, linkedIssue, ratchetGrowth, protectedPath, decisionsLine, weakenedTests, refactorTests]
 
 /**
  * Run every rule over one PR.

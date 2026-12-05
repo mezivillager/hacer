@@ -56,7 +56,10 @@ enforced by the skills and visible in the audit trail, not access controls.
    (`docs/portfolio.md` "Hand in hand", #259).
 8. Optional (#469): **Introduced by:** the decision (`ADR-NNNN`, `R<n>` or `P-<n>`) a defect traces to;
    **Decisions:** the decision ids the issue exists to carry out, mirroring the PR body's `Decisions:`
-   line (`docs/harness/implementer-brief.md`).
+   line (`docs/harness/implementer-brief.md`). **Decisions line:** it holds comma-separated ids, each
+   `ADR-NNNN`, `R<n>` or `P-<n>` optionally followed by a section (`ADR-0020 §1.5`) or an inbox id (`FID-`,
+   `HRN-`, `PRD-` or `JDG-` and digits) optionally followed by its issue (`HRN-016 (#834)`), or it holds the
+   bare word `none`; prose, ranges and notes go in the body, and `pr-hygiene` warns on a line that is anything else.
 
 Well-scoped, self-contained, reproduction-bearing issues merge markedly more often. An issue whose
 estimate exceeds the PR budget is split into sub-issues before it is ready.
