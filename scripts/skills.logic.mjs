@@ -345,6 +345,17 @@ export const BRIEF_INVARIANTS = [
     ],
   },
   {
+    file: 'docs/harness/process-review-brief.md',
+    present: [{ id: 'decisions-go-to-the-judge', phrases: ['**Decisions for the judge:**', 'recommended option', '`JDG` entry'] }],
+    absent: [
+      {
+        id: 'owner-decisions-default-if-unanswered',
+        phrases: ['default if unanswered'],
+        why: 'R889: no decision waits for the owner, so none carries a default for his silence',
+      },
+    ],
+  },
+  {
     file: '.claude/skills/ha-next/SKILL.md',
     present: [
       { id: 'tier-at-dispatch', phrases: [VERIFIER_TIER_AT_DISPATCH_SENTENCE] },
