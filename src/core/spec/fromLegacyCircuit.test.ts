@@ -395,6 +395,26 @@ describe('fromLegacyCircuit', () => {
     ])
   })
 
+  it("a legacy position beyond the lattice's range imports without a hint and with a note", () => {
+    const saved = circuit('OffLattice', {
+      inputNodes: [{ ...node('ia', 'a'), position: { x: 0, y: 0, z: -1e16 } }, node('ib', 'b')],
+      outputNodes: [{ ...node('oo', 'out'), position: { x: 0, y: 9e12, z: 0 } }],
+      gates: [{ ...gate('g1', 'And'), position: { x: 1.7e308, y: 0, z: 0 } }],
+      wires: [wire('w1', fromIn('ia'), pinIn('g1', 0)), wire('w2', fromIn('ib'), pinIn('g1', 1)), wire('w3', pinOut('g1'), toOut('oo'))],
+    })
+    const { doc, sidecar } = load(saved)
+    expect(sidecar.hints).toStrictEqual({
+      '3d': { 'in:b': { x: 0, y: 0, z: 0, rotation: 0, origin: 'user' }, 'out:out': { x: 0, y: 9e12, z: 0, rotation: 0, origin: 'user' } },
+      '2d': {},
+    })
+    const why = "a position must lie within the layout lattice's range, so it imports without a hint"
+    expect(sidecar.notes).toEqual([
+      { kind: 'position-dropped', partId: 'p1', detail: `The gate "g1" (p1) is at x 1.7e+308, y 0, z 0: ${why}` },
+      { kind: 'position-dropped', pin: 'a', detail: `The input "a" (ia) is at x 0, y 0, z -10000000000000000: ${why}` },
+    ])
+    expect(parseSpec(printSpec(doc, { sidecar })).diagnostics).toEqual([])
+  })
+
   it('a legacy rotation with a missing or non-finite axis imports without a rotation and with a note', () => {
     const saved = circuit('Unturned', {
       inputNodes: [{ ...node('ia', 'a'), rotation: { x: 0, y: Number.NEGATIVE_INFINITY, z: 0 } }, node('ib', 'b')],
