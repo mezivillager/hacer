@@ -437,6 +437,12 @@ export const TWIN_SENTENCES = [
     twins: [{ file: '.claude/agents/hacer-verifier.md', part: 'body' }],
   },
   {
+    id: 'verifier-showing-nit-in-full',
+    owner: 'docs/harness/verifier-brief.md',
+    anchor: '**Showing nits:** ',
+    twins: [{ file: '.claude/agents/hacer-verifier.md', part: 'body' }],
+  },
+  {
     id: 'queue-up-risk-2-plan-slices',
     owner: 'docs/harness/README.md',
     anchor: '**Plan slices at `risk:2`:** ',
