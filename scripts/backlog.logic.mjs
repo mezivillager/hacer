@@ -721,6 +721,10 @@ export function readProcessReviewLine(read) {
   }
 }
 
+export function shapeDueLines() {
+  return []
+}
+
 // main's workflows: each active workflow's newest completed run on main, as `ready` and `next` print it on stderr.
 
 export const FAILED_CONCLUSIONS = ['failure', 'timed_out', 'startup_failure']
