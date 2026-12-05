@@ -30,7 +30,7 @@ function formPattern(form, tail = '') {
 }
 
 // A filed, declined or deferred status may follow its form with `, <note>`, as in `filed (#378), closed by PR #740`;
-// `set` writes the bare form.
+// `set` takes the same forms, note included.
 const TAKES_A_NOTE = new Set(['filed', 'declined', 'deferred'])
 const fitsGrammar = (status, grammar) =>
   grammar.some((form) => formPattern(form, TAKES_A_NOTE.has(keywordOf(form)) ? `(?:, ${TEXT})?` : '').test(status))
@@ -116,7 +116,7 @@ export function setStatus(text, inbox, id, value) {
   const { grammar, entries } = parsed
   const entry = entries.find((candidate) => candidate.id === id)
   if (!entry) throw new InboxError(`${inbox.file} has no entry ${id}`)
-  if (!grammar.some((form) => formPattern(form).test(value))) {
+  if (!fitsGrammar(value, grammar)) {
     throw new InboxError(`${JSON.stringify(value)} is outside ${inbox.file}'s status grammar: ${grammar.join(' | ')}`)
   }
   if (fitsGrammar(entry.status, grammar)) assertGrammar([parsed])
