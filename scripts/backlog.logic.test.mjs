@@ -56,6 +56,7 @@ import {
   requirePortfolioRows,
   resumePoint,
   retroLine,
+  shapeDueLines,
   summarizeProjects,
   triageTasks,
   verifierTier,
@@ -1848,6 +1849,90 @@ esac
           .toEqual({ status: 0, numbers: [4, 1], judge: ['judge due: 1 (#4)'] })
         const none = runBacklog(bin, ['ready', '--json'], { FAKE_ISSUES: JSON.stringify([open(1, 'spine')]) })
         expect({ status: none.status, judge: judgeOf(none.stderr) }).toEqual({ status: 0, judge: [] })
+      })
+    })
+  })
+})
+
+// #949: a foundation or spine slot with nothing pickable names the next issue to shape, so the plan's next slice is shaped.
+describe('shape due', () => {
+  const unshaped = (number, slug, overrides = {}) => issue(number, { labels: [`project:${slug}`], ...overrides })
+  const shapeDue = (issues, claims = []) => shapeDueLines(planReady(issues, portfolioRows, DEFAULT_ALLOWLIST, claims), issues)
+
+  it('names the lowest-numbered unshaped issue of a foundation slot with nothing pickable', () => {
+    const pulledEnabler = open(60, 'core', { blocking: [20] })
+    const issues = [unshaped(20, 'foundation', { blockedBy: [{ number: 60, state: 'OPEN' }] }), unshaped(14, 'foundation'),
+      unshaped(12, 'foundation'), pulledEnabler, open(51, 'spine')]
+    expect(reasonOf(planReady(issues, portfolioRows), 60)).toBeNull()
+    expect(shapeDue(issues)).toEqual(['shape due: #12 · foundation · Task 12'])
+  })
+
+  it('skips an unshaped issue with an open blocker, and counts a closed blocker as clear', () => {
+    const issues = [unshaped(5, 'foundation', { blockedBy: [{ number: 9, state: 'OPEN' }] }),
+      unshaped(7, 'foundation', { blockedBy: [{ number: 8, state: 'CLOSED' }] }), open(51, 'spine')]
+    expect(shapeDue(issues)).toEqual(['shape due: #7 · foundation · Task 7'])
+  })
+
+  it('names nothing for a project that has a pickable task', () => {
+    expect(shapeDue([open(30, 'foundation'), unshaped(4, 'foundation'), open(51, 'spine'), unshaped(3, 'spine')])).toEqual([])
+  })
+
+  it('names a spine slot with nothing pickable too, one line per project, foundation first', () => {
+    const issues = [unshaped(3, 'spine'), unshaped(2, 'spine'), unshaped(40, 'foundation'), unshaped(41, 'foundation'),
+      unshaped(1, 'harness'), open(31, 'lineage')]
+    expect(shapeDue(issues)).toEqual(['shape due: #40 · foundation · Task 40', 'shape due: #2 · spine · Task 2'])
+  })
+
+  it('names nothing when no unshaped issue of the project is unblocked', () => {
+    const issues = [
+      unshaped(2, 'foundation'),
+      unshaped(3, 'foundation', { labels: ['project:foundation', 'in-progress'] }),
+      unshaped(4, 'foundation', { labels: ['project:foundation', 'needs-human'] }),
+      unshaped(5, 'foundation', { author: 'outsider' }),
+      unshaped(6, 'foundation', { blockedBy: [{ number: 99, state: 'OPEN' }] }),
+      unshaped(7, 'foundation', { labels: ['epic', 'project:foundation'] }),
+      unshaped(8, 'lineage'),
+      open(51, 'spine'),
+    ]
+    expect(shapeDue(issues, [held(2)])).toEqual([])
+  })
+
+  it('ha-next §1 says a shape due line means dispatch a read-only shaper on that issue instead of stopping', () => {
+    const skill = readFileSync(path.join(import.meta.dirname, '..', '.claude', 'skills', 'ha-next', 'SKILL.md'), 'utf8')
+    const orient = skill.slice(skill.indexOf('## 1.'), skill.indexOf('## 2.')).replace(/\s+/g, ' ')
+    expect(orient).toMatch(/A `shape due:` line from `ready` means .{0,120}dispatch a read-only shaper on that issue instead of stopping/)
+    expect(orient).toMatch(/measures the seeds \(`node scripts\/blast-radius\.mjs`\) and drafts the issue form.{0,60}the coordinator applies the labels and the body/)
+  })
+
+  it('the header comment of backlog.mjs lists shape due under ready', () => {
+    const header = readFileSync(BACKLOG_SCRIPT, 'utf8').split('\nimport ')[0]
+    expect(header).toMatch(/node scripts\/backlog\.mjs ready[\s\S]*`shape due: #<n> · <slot> · <title>`[\s\S]*node scripts\/backlog\.mjs next/)
+  })
+
+  describe('in ready and next', { timeout: SPAWN_TIMEOUT_MS }, () => {
+    const EMPTY_HISTORY = { data: { repository: { issues: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [] } } } }
+    const FAKE_GH = `#!/bin/sh
+case "$*" in
+  "issue list "*) printf '%s\\n' "$FAKE_ISSUES" ;;
+  *matching-refs*|"pr list "*|"workflow list "*|"run list "*) echo '[]' ;;
+  "api graphql "*) echo '${JSON.stringify(EMPTY_HISTORY)}' ;;
+  *) echo "fake gh: unexpected $*" >&2; exit 1 ;;
+esac
+`
+    const tail = (stderr) => stderr.split('\n').filter((line) => /^(process review|shape due)\b/.test(line))
+
+    it('ready and next print the line on stderr after the process review line, and next still exits 3 with nothing pickable', () => {
+      withFakeGh(FAKE_GH, (bin) => {
+        const ready = runBacklog(bin, ['ready', '--json'], { FAKE_ISSUES: JSON.stringify([open(1, 'spine'), unshaped(2, 'foundation')]) })
+        expect({ status: ready.status, numbers: picks(JSON.parse(ready.stdout)), tail: tail(ready.stderr) })
+          .toEqual({ status: 0, numbers: [1], tail: [expect.stringMatching(/^process review/), 'shape due: #2 · foundation · Task 2'] })
+        expect(Object.keys(JSON.parse(ready.stdout)[1])).not.toContain('blockedBy')
+        const next = runBacklog(bin, ['next', '--json'], { FAKE_ISSUES: JSON.stringify([unshaped(3, 'spine'), unshaped(2, 'foundation')]) })
+        expect({ status: next.status, stdout: next.stdout, tail: tail(next.stderr) }).toEqual({
+          status: NOTHING_PICKABLE_EXIT, stdout: 'null\n',
+          tail: [expect.stringMatching(/^process review/), 'shape due: #2 · foundation · Task 2', 'shape due: #3 · spine · Task 3'],
+        })
+        expect(next.stderr.trimEnd().split('\n').at(-1)).toMatch(/^backlog: nothing is pickable/)
       })
     })
   })
