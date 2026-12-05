@@ -3,13 +3,16 @@
 // the coordinator's ~/.local/bin/gh-merge-on-green, moved into the repo so any session can finish a
 // PR. Every pass reads the PR and its head's runs, asks merge-on-green.logic.mjs for the next action
 // (the decisions and why live there), prints the premise, and does it. It never pushes to the
-// branch; when main moved, it asks GitHub to rebase it.
+// branch; when main moved, it asks GitHub to rebase it. Before its first update of the branch and
+// again before the merge it reads every comment on the PR, and stops unless the newest verdict from
+// an author on the allowlist (BACKLOG_ALLOWLIST, else backlog.logic.mjs DEFAULT_ALLOWLIST) is
+// `## Verifier verdict: PASS`; a dependabot PR is exempt.
 //
 //   node scripts/merge-on-green.mjs <pr> [owner/repo] [max-minutes]     (defaults: this repo, 30)
 //   --dry-run: read the PR once, print the premise and the action it would take, and exit 0.
 //
 // Exit: 0 merged · 2 a required check failed · 3 timed out · 4 needs a person (reason printed) ·
-// 1 usage, or an unexpected error in the poll loop (on stderr). Every run ends with one
+// 5 no trusted PASS verdict (`no-verdict`: none; `verdict-block`: the newest is a BLOCK) · 1 usage, or an unexpected error in the poll loop (on stderr). Every run ends with one
 // `MERGE-ON-GREEN: <outcome> pr=… head=… exit=<code>` line, an error included: the one to grep for
 // (merge-on-green.logic.mjs `outcome`). GH_BIN picks the gh binary (default: gh on PATH), and
 // MERGE_ON_GREEN_POLL_MS the wait between passes (default 20000).
@@ -19,6 +22,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { DEFAULT_ALLOWLIST } from './backlog.logic.mjs'
 import {
   CANNOT_REBASE,
   decide,
@@ -27,6 +31,7 @@ import {
   requiredContexts,
   stopOnRefusal,
   tokenScopes,
+  verdictGate,
   withRerunMarker,
 } from './merge-on-green.logic.mjs'
 
@@ -37,6 +42,8 @@ const minutes = Number(minutesArg)
 const isPr = /^\d+$/.test(pr ?? '')
 const GH = process.env.GH_BIN || 'gh'
 const POLL_MS = Number(process.env.MERGE_ON_GREEN_POLL_MS) || 20_000
+const logins = (process.env.BACKLOG_ALLOWLIST ?? '').split(',').map((login) => login.trim()).filter(Boolean)
+const allowlist = logins.length > 0 ? logins : DEFAULT_ALLOWLIST
 const PR_FIELDS = 'number,id,state,isDraft,mergeStateStatus,headRefOid,mergeCommit,baseRefName,autoMergeRequest,body,author'
 
 const say = (line) => console.log(`[${new Date().toISOString().slice(11, 19)}Z] ${line}`)
@@ -188,6 +195,21 @@ function act(action, snapshot) {
   }
 }
 
+const STOP_ON_VERDICT = { missing: 'no-verdict', block: 'verdict-block' }
+
+/** The kind to stop on when the action needs a trusted PASS and the newest is not one; null to go on. */
+function verdictStop(action, snapshot) {
+  const first = action.kind === 'update-branch' && history.updates.length === 0
+  if (action.kind !== 'merge' && !first) return null
+  const comments = ghPages(
+    `repos/${repo}/issues/${pr}/comments?per_page=100`,
+    '[.[] | {author: {login: .user.login}, body, createdAt: .created_at, url: .html_url}]',
+  )
+  const verdict = verdictGate(snapshot.pr.author?.login, comments, allowlist)
+  say(`verdict: ${verdict} (the newest \`## Verifier verdict:\` from ${allowlist.join(', ')})`)
+  return STOP_ON_VERDICT[verdict] ?? null
+}
+
 let head
 /** Polls until the run ends, and returns how: the kind it ended on and what the outcome line names. */
 async function watch() {
@@ -217,6 +239,11 @@ async function watch() {
         return { kind: 'dry-run', head, next: action.kind }
       }
       if (action.exit !== undefined) return { kind: action.kind, head, merge: snapshot.pr.mergeCommit?.oid }
+      const refused = verdictStop(action, snapshot)
+      if (refused) {
+        say(`${refused}: #${pr} has no trusted \`## Verifier verdict: PASS\` as its newest verdict; nothing more is done`)
+        return { kind: refused, head }
+      }
       act(action, snapshot)
       const stop = stopOnRefusal(snapshot.pr, history)
       if (stop) {

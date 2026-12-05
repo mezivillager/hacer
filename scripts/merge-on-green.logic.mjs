@@ -21,8 +21,13 @@
 // cost: the verdict was given on the commits before the rebase; the content is the same, the SHAs
 // are not, and the checks run again on the new head.
 //
+// A merge also needs the newest trusted verifier verdict to be a PASS (verdictGate), read by
+// Mission Control's own reader; a dependabot PR is exempt.
+//
 // A green is stale when the base branch moved after a check that tested the merge commit started:
 // with `strict` off GitHub still reports CLEAN, never BEHIND (docs/harness/README.md, #407).
+
+import { trustedVerdicts } from './mission-control/collect.logic.mjs'
 
 const PASSING = new Set(['success', 'neutral', 'skipped'])
 /** The states in which `gh pr merge` merges at once. */
@@ -40,12 +45,24 @@ export const DEPENDABOT = 'app/dependabot'
 /** The refused actions a missing `workflow` scope can explain, as a reason names them. */
 const REFUSED = Object.freeze({ 'update-branch': `the ${UPDATE_METHOD} update`, merge: 'the rebase merge' })
 
-export const EXIT = Object.freeze({ merged: 0, fail: 2, timeout: 3, 'give-up': 4, usage: 1, error: 1, 'dry-run': 0 })
+export const EXIT = Object.freeze({
+  merged: 0,
+  fail: 2,
+  timeout: 3,
+  'give-up': 4,
+  'no-verdict': 5,
+  'verdict-block': 5,
+  usage: 1,
+  error: 1,
+  'dry-run': 0,
+})
 const OUTCOME = Object.freeze({
   merged: 'merged',
   fail: 'check-failed',
   timeout: 'timeout',
   'give-up': 'needs-person',
+  'no-verdict': 'no-verdict',
+  'verdict-block': 'verdict-block',
   usage: 'usage',
   error: 'error',
   'dry-run': 'dry-run',
@@ -125,8 +142,15 @@ function staleGreen(snapshot, states) {
   return { name: tested[0].name, ranAt, against: against?.after, now: pushes[0].after }
 }
 
-export function verdictGate() {
-  throw new Error('not implemented')
+/**
+ * 'pass' when the newest trusted verdict on the PR is a PASS or the PR is dependabot's, 'block' when it is a BLOCK,
+ * 'missing' when there is none. `comments` are `{author: {login}, body, createdAt, url}`, oldest first.
+ */
+export function verdictGate(author, comments, allowlist) {
+  if (author === DEPENDABOT) return 'pass'
+  const newest = trustedVerdicts(asArray(comments), allowlist).at(-1)
+  if (!newest) return 'missing'
+  return newest.verdict === 'PASS' ? 'pass' : 'block'
 }
 
 /** The commits with more than one parent, from `[{sha, parents: [sha]}]`. */
