@@ -157,6 +157,17 @@ describe('setStatus', () => {
     }
   })
 
+  it('set writes a filed, declined or deferred status with its note', () => {
+    const judge = inboxOf('JDG')
+    const text = liveText(judge)
+    const statusOf = (after, id) => listEntries([parseInbox(after, judge)]).find((entry) => entry.id === id).status
+    for (const value of ['filed (#1006), with #1007; A by the judge on #1011', 'declined (judge, #9021: option B), closed by hand', 'deferred (until #142 exits), revisit then']) {
+      expect(statusOf(setStatus(text, judge, 'JDG-011', value), 'JDG-011'), value).toBe(value)
+    }
+    expect(() => setStatus(text, judge, 'JDG-011', 'approved, note')).toThrow(/grammar/)
+    expect(() => setStatus(text, judge, 'JDG-011', 'filed (#1006), ')).toThrow(/grammar/)
+  })
+
   it('refuses a value outside the file\'s own grammar, an unknown id and the template', () => {
     const fidelity = recordedText('FID')
     for (const value of ['accepted', 'declined', 'declined ()', 'filed (#)', 'filed (abc)', 'filed (#12', 'approved\n- **Status:** proposed', ' approved', '']) {
