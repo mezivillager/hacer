@@ -122,6 +122,11 @@ describe('classifyFile', () => {
     ['docs/research/2026-09-18-agent-readiness/evidence/measure.mjs', 'evidence'],
     ['docs/research/2026-09-18-agent-readiness/Evidence/transcript.md', 'evidence'],
     ['docs/research/2026-09-18-agent-readiness/EVIDENCE/run.sh', 'evidence'],
+    ['docs/harness/reviews/2026-10-22/evidence/1-measurements.md', 'evidence'],
+    ['docs/harness/reviews/2026-10-22/evidence/brief-measure-flow.mjs', 'evidence'],
+    ['docs/harness/reviews/2026-10-22/evidence/raw/timings.json', 'evidence'],
+    ['docs/harness/reviews/2026-10-22/Evidence/1-measurements.md', 'evidence'],
+    ['docs/harness/reviews/2026-10-22/EVIDENCE/run.sh', 'evidence'],
   ])('excludes %s as %s', (filename, reason) => {
     expect(classifyFile(filename)).toEqual({ kind: 'excluded', reason })
   })
@@ -130,6 +135,18 @@ describe('classifyFile', () => {
     expect(classifyFile('docs/research/2026-09-18-agent-readiness/REPORT.md').kind).toBe('reviewable')
     expect(classifyFile('docs/research/2026-09-18-agent-readiness/notes/evidence/x.md').kind).toBe('reviewable')
     expect(classifyFile('docs/evidence/x.md').kind).toBe('reviewable')
+  })
+
+  it('still counts a review, its brief and its synthesis beside its evidence', () => {
+    expect(classifyFile('docs/harness/reviews/2026-10-22/reviews/1.md').kind).toBe('reviewable')
+    expect(classifyFile('docs/harness/reviews/2026-10-22/BRIEF.md').kind).toBe('reviewable')
+    expect(classifyFile('docs/harness/reviews/2026-10-22/SYNTHESIS.md').kind).toBe('reviewable')
+    expect(classifyFile('docs/harness/reviews/2026-10-22/README.md').kind).toBe('reviewable')
+  })
+
+  it("still counts evidence outside a cycle's top-level evidence directory", () => {
+    expect(classifyFile('docs/harness/reviews/2026-10-22/notes/evidence/x.md').kind).toBe('reviewable')
+    expect(classifyFile('docs/harness/reviews/evidence/x.md').kind).toBe('reviewable')
   })
 
   it('excludes files matching a linguist-generated pattern from .gitattributes', () => {
@@ -410,6 +427,20 @@ describe('evaluate', () => {
     expect(result.verdict).toBe('PASS')
     expect(result.measures.reviewable.lines).toBe(120)
     expect(result.measures.excluded.files[0]).toMatchObject({ lines: 1500, reason: 'evidence' })
+  })
+
+  it("excludes a review cycle's evidence appendix but counts the review beside it", () => {
+    const result = evaluate(
+      pr({
+        files: [
+          file('docs/harness/reviews/2026-10-22/evidence/1-measurements.md', 900, 0),
+          file('docs/harness/reviews/2026-10-22/reviews/1.md', 150, 0),
+        ],
+      }),
+    )
+    expect(result.verdict).toBe('PASS')
+    expect(result.measures.reviewable.lines).toBe(150)
+    expect(result.measures.excluded.files[0]).toMatchObject({ lines: 900, reason: 'evidence' })
   })
 
   it('does not count test lines, but reports them', () => {
