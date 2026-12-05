@@ -3,6 +3,7 @@
 //
 //   node scripts/browser-qa.mjs decide <files.txt> <pull.json> <decision.json>
 //   node scripts/browser-qa.mjs report <playwright-results.json> <decision.json>
+//   node scripts/browser-qa.mjs lanes <pr>
 //
 // `decide` reads the PR's file names (one per line) and the PR (GET …/pulls/{n}), reads the labels
 // of the issues its body links (pr-hygiene's findLinkedIssues) with `gh api`, prints one greppable
@@ -13,12 +14,15 @@
 // failed=…` line and a $GITHUB_STEP_SUMMARY, and exits 1 on FAIL — a missing report or a run in
 // which no test ran included. Rules live in browser-qa.logic.mjs.
 //
+// `lanes` reads PR <pr>'s files with `gh api`, as the workflow's decide step does, and prints one
+// `QA-LANES: local=required|none grok=queue|none — <reasons>` line (docs/harness/qa-brief.md).
+//
 // The check's last line — a skip, or the verdict — is also published where Mission Control reads it: a
 // notice on this check run and the job summary (#477, check-lines.logic.mjs).
 
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { decide, formatDecision, formatSummary, formatVerdict, grepFor, summarizeResults, verdict } from './browser-qa.logic.mjs'
+import { decide, formatDecision, formatLanes, formatSummary, formatVerdict, grepFor, qaLanes, summarizeResults, verdict } from './browser-qa.logic.mjs'
 import { publishLine } from './check-lines.logic.mjs'
 import { findLinkedIssues } from './pr-hygiene.logic.mjs'
 
@@ -67,7 +71,19 @@ if (command === 'report' && args.length === 2) {
   process.exit(verdict(summary).verdict === 'FAIL' ? 1 : 0)
 }
 
+if (command === 'lanes' && args.length === 1 && /^\d+$/.test(args[0])) {
+  const files = lines(
+    execFileSync(
+      'gh',
+      ['api', `repos/${REPO}/pulls/${args[0]}/files`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)'],
+      { encoding: 'utf8' },
+    ),
+  )
+  console.log(formatLanes(qaLanes(files)))
+  process.exit(0)
+}
+
 console.error(
-  'usage: node scripts/browser-qa.mjs decide <files.txt> <pull.json> <decision.json> | report <results.json> <decision.json>',
+  'usage: node scripts/browser-qa.mjs decide <files.txt> <pull.json> <decision.json> | report <results.json> <decision.json> | lanes <pr>',
 )
 process.exit(2)
