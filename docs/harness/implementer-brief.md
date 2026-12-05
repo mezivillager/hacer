@@ -30,8 +30,8 @@ Claim comment fields and the handoff convention: `docs/harness/sessions/COORDINA
 1. Baseline: run the relevant suite once and note the count.
 2. **Red commit:** the tests *and* the smallest compiling stub that makes them fail (an exported function that returns a sentinel or throws `not implemented`). The pre-commit hook runs `tsc -b`, so a red that does not compile cannot be committed — and `--no-verify` is never used. Commit as `test(<scope>): …`.
    - **Property tests:** record the failure count the red commit saw (e.g. `105/400`), so a later generator gone vacuous shows up as a changed number, not a silent pass.
-   - **Test-only issues:** when the deliverable is the test itself, the red demonstration lives on the PR branch or behind a test-only fault, never as a production change that reaches `main`; the PR lands as one `test(<scope>): …` commit with the red recorded in its message, and `fix:` stays for bugs that shipped.
-3. **Green commit(s):** the implementation, `feat(<scope>): …` / `fix(<scope>): …`. Test files do not change after red; if an assertion looks wrong, stop and say so on the issue.
+   - **Test-only issues:** when the deliverable is the test itself, show the red in one of two ways, never as a production change that reaches `main`, because the rebase merge lands every commit. Either a deliberate fault in the test files (a wrong expectation, a broken fixture) that a later commit corrects and changes nothing else, or, for a test that already passes on `main`, a throwaway production change that is never committed, with the failure recorded in the commit message. Commit as `test`, `chore` or `docs`; `fix:` stays for bugs that shipped. The PR merges through `merge-on-green` like any red-first PR, with as many commits as it has.
+3. **Green commit(s):** the implementation, `feat(<scope>): …` / `fix(<scope>): …`. Test files do not change after red, except the correction of a test-only issue's deliberate fault; if an assertion looks wrong, stop and say so on the issue.
 4. Conventional commits; **no AI attribution trailers**.
 
 ## Definition of done (all exit 0, run in the worktree, pasted into the PR body)
