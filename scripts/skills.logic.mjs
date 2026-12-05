@@ -211,6 +211,11 @@ export const BRIEF_INVARIANTS = [
     absent: [
       { id: 'e2e-in-the-definition-of-done', phrases: ['test:e2e'], why: 'ADR-0012 took E2E out of the definition of done' },
       { id: 'stryker-mutation-testing', phrases: ['Stryker'], why: 'ADR-0011 removed Stryker' },
+      {
+        id: 'test-only-pr-is-one-commit',
+        phrases: ['lands as one'],
+        why: 'HRN-019: the rebase-only ruleset cannot deliver a one-commit PR, so a test-only PR merges with every commit it has',
+      },
     ],
   },
   {
