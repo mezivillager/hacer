@@ -112,6 +112,10 @@ const VERIFIER_TIER_AT_DISPATCH_SENTENCE =
 const FIDELITY_NO_COORDINATOR_WAIVER_SENTENCE =
   'No ruling by the coordinator waives this review; a waiver is the judge\'s (R889), as a `docs/harness/judge-inbox.md` entry, or the owner\'s.'
 
+/** HRN-031: the records PR ledgers each §3 failure, so a first occurrence has an id. */
+const LEDGER_ROWS_AT_CLOSE_SENTENCE =
+  'At close, the records PR adds one `docs/harness/ledger.md` row, with its Decision cell, for each bullet of the record\'s §3 that names something in the loop that went wrong or was slow, and a bullet whose failure already has a row cites that row\'s id instead of adding another.'
+
 /** Verifier rules stated verbatim in its brief and in its agent definition's body. */
 const VERIFIER_WORKTREE_SENTENCE =
   'Worktree from the PR head: `git fetch origin && git worktree add ../hacer-wt-verify-<pr> origin/<branch> && node scripts/wt-new.mjs scratch ../hacer-wt-verify-<pr>`, `rm -rf node_modules && pnpm install --frozen-lockfile`, Node 22.'
@@ -308,6 +312,7 @@ export const BRIEF_INVARIANTS = [
         id: 'no-coordinator-waiver-of-the-fidelity-review',
         phrases: [FIDELITY_NO_COORDINATOR_WAIVER_SENTENCE],
       },
+      { id: 'ledger-rows-at-close', phrases: [LEDGER_ROWS_AT_CLOSE_SENTENCE] },
     ],
     absent: [
       {
