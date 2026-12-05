@@ -33,6 +33,13 @@ lets an agent answer "what can you do next?", pick it up, and get it merged with
    `risk:0`/`risk:1` cap on retro mechanise drafts, or the foundation gate. The wording is the
    queue-up row of `docs/harness/README.md` § *The five sentences it answers*, which `ha-next` carries.*
 
+   *Amended 2026-12-05 (#992), from the judge's decision JDG-007 on #973, recorded as R901: exception 3
+   counts a plan approved by the owner, or by the inbox panel or the judge on his behalf (R844, R889),
+   and the slice's body links that approval: the owner's own words, or the panel's or the judge's
+   decision comment on the `inbox-review` or `judge-review` issue that approved the plan. Exception 2
+   also covers an issue the judge files or labels on its decision, at any risk (R889); the #893 wording
+   above predates R889 and names only the panel. The other conditions of exception 3 are unchanged.*
+
    *Amended 2026-12-05 (#955), from the inbox panel's approval of HRN-018 (#928), which answers the owner's
    question of 2026-10-21 (R855): **one picking loop per repository at a time**. A picking loop is a
    coordinator run that picks from `ready`, runs `inbox.mjs queue`, writes rulings and closes with a
