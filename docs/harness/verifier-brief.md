@@ -40,7 +40,8 @@ model its `VERIFIER-TIER:` line names.
   Older code is newly reached when an input that works at the base fails at the head. A defect is a wrong result, a
   throw, a hang, lost data, or a breach of a contract the PR states or cites (an acceptance criterion, an ADR, or a doc
   comment it writes); a slowdown with no stated budget and the quality of a test are nits. The showing names where the
-  contract excludes the input. Write such a nit in full, never folded into "plus N similar".
+  contract excludes the input.
+- **Showing nits:** A nit that shows an introduced defect's input lies outside the contract is written in full, never folded into "plus N similar", and does not count toward the cap of three.
 - **NIT** ≤ 3; the rest as "plus N similar". Nits never block; the coordinator files the ones worth keeping as follow-up issues (depth 1, ≤ 3).
 - **PASS** when there are no blockers.
 - **Invalidates:** when a BLOCK's finding means a past decision (`ADR-NNNN`, `R<n>` or `P-<n>`) was
