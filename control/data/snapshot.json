@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T20:38:30.262Z",
+  "generatedAt": "2026-12-10T09:25:14.545Z",
   "head": {
     "sha": "6eef2e35a76d01ae4232e1dc8a7832541d49a2da",
     "date": "2026-12-06T13:20:40+03:00",
@@ -9,67 +9,69 @@
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
       "fetchedAt": "2026-12-09T20:38:30.262Z",
-      "status": "ok"
+      "status": "error",
+      "error": "prsMerged: unexpected end of JSON input"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
-      "status": "ok"
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
+      "status": "partial",
+      "error": "prsMerged: unexpected end of JSON input"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-09T20:38:30.262Z",
+      "fetchedAt": "2026-12-10T09:25:14.545Z",
       "status": "ok"
     }
   },
@@ -6761,35 +6763,10 @@
         "isLatest": false
       }
     ],
-    "mergesPerDay": [
-      {
-        "date": "2026-10-23",
-        "merges": 13
-      },
-      {
-        "date": "2026-10-24",
-        "merges": 4
-      },
-      {
-        "date": "2026-10-29",
-        "merges": 13
-      },
-      {
-        "date": "2026-10-30",
-        "merges": 5
-      },
-      {
-        "date": "2026-12-05",
-        "merges": 24
-      },
-      {
-        "date": "2026-12-06",
-        "merges": 1
-      }
-    ],
+    "mergesPerDay": [],
     "flow": {
       "days": 14,
-      "since": "2026-11-25T20:38:30.262Z",
+      "since": "2026-11-26T09:25:14.545Z",
       "merged": 25,
       "openToMergeHours": {
         "median": 0.1,
@@ -18557,7 +18534,7 @@
       },
       {
         "date": "2026-12-09",
-        "at": "2026-12-09T05:34:38.754Z",
+        "at": "2026-12-09T20:38:30.262Z",
         "byProject": {
           "upkeep": [
             939,
