@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T21:07:41.871Z",
+  "generatedAt": "2026-12-18T01:25:32.391Z",
   "head": {
     "sha": "6eef2e35a76d01ae4232e1dc8a7832541d49a2da",
     "date": "2026-12-06T13:20:40+03:00",
@@ -9,67 +9,67 @@
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-17T21:07:41.871Z",
+      "fetchedAt": "2026-12-18T01:25:32.391Z",
       "status": "ok"
     }
   },
@@ -2214,6 +2214,22 @@
   "prs": {
     "open": [
       {
+        "number": 1121,
+        "title": "chore(deps): bump github/codeql-action/upload-sarif from 4.38.3 to 4.39.7",
+        "url": "https://github.com/mezivillager/hacer/pull/1121",
+        "author": "app/dependabot",
+        "labels": [
+          "dependencies",
+          "github_actions"
+        ],
+        "headRefName": "dependabot/github_actions/github/codeql-action/upload-sarif-4.39.7",
+        "isDraft": false,
+        "createdAt": "2026-12-17T23:13:12Z",
+        "mergedAt": null,
+        "closes": [],
+        "verdicts": []
+      },
+      {
         "number": 1120,
         "title": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0",
         "url": "https://github.com/mezivillager/hacer/pull/1120",
@@ -2225,22 +2241,6 @@
         "headRefName": "dependabot/github_actions/actions/setup-node-7.2.0",
         "isDraft": false,
         "createdAt": "2026-12-10T23:13:06Z",
-        "mergedAt": null,
-        "closes": [],
-        "verdicts": []
-      },
-      {
-        "number": 1086,
-        "title": "chore(deps): bump github/codeql-action/upload-sarif from 4.38.3 to 4.39.5",
-        "url": "https://github.com/mezivillager/hacer/pull/1086",
-        "author": "app/dependabot",
-        "labels": [
-          "dependencies",
-          "github_actions"
-        ],
-        "headRefName": "dependabot/github_actions/github/codeql-action/upload-sarif-4.39.5",
-        "isDraft": false,
-        "createdAt": "2026-12-03T23:45:37Z",
         "mergedAt": null,
         "closes": [],
         "verdicts": []
@@ -6805,7 +6805,7 @@
     ],
     "flow": {
       "days": 14,
-      "since": "2026-12-03T21:07:41.871Z",
+      "since": "2026-12-04T01:25:32.391Z",
       "merged": 25,
       "openToMergeHours": {
         "median": 0.1,
@@ -19733,7 +19733,7 @@
       },
       {
         "date": "2026-12-17",
-        "at": "2026-12-17T16:27:58.128Z",
+        "at": "2026-12-17T21:07:41.871Z",
         "byProject": {
           "upkeep": [
             939,
@@ -19946,8 +19946,8 @@
         "sha": "a6c20e1a23c7e10fcfae8861ff6419f006a43957",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-10T23:15:18Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/48670529438/job/149595063759",
+        "completedAt": "2026-12-17T23:17:37Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/50181531644/job/154755402652",
         "line": "HYGIENE: PASS reviewable=8 test=0 excluded=2122 files=1 issue=skipped",
         "verdict": "PASS",
         "fields": {
@@ -19964,8 +19964,8 @@
         "sha": "a6c20e1a23c7e10fcfae8861ff6419f006a43957",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-10T23:15:19Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/48670532669/job/149595072349",
+        "completedAt": "2026-12-17T23:17:42Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/50181531478/job/154755402580",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -20303,33 +20303,6 @@
         "disagrees": false
       },
       {
-        "pr": 1086,
-        "sha": "9081836ed5594f89141656f6dab395d8d8087f9e",
-        "check": "browser-qa",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-03T23:45:53Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47230288872/job/144695255478",
-        "line": "BROWSER-QA: skipped (no critical paths)",
-        "verdict": "SKIPPED",
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1086,
-        "sha": "9081836ed5594f89141656f6dab395d8d8087f9e",
-        "check": "ci",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-03T23:48:04Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/47230284847/job/144695242431",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
-        "verdict": "PASS",
-        "fields": {
-          "known": 68,
-          "new": 0
-        },
-        "disagrees": false
-      },
-      {
         "pr": 1120,
         "sha": "9b9ad2a12d00f1c38e407456ecb5dc258642b19b",
         "check": "pr-hygiene",
@@ -20366,6 +20339,51 @@
         "conclusion": "SUCCESS",
         "completedAt": "2026-12-10T23:15:54Z",
         "url": "https://github.com/mezivillager/hacer/actions/runs/48670211596/job/149593948577",
+        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
+        "verdict": "PASS",
+        "fields": {
+          "known": 68,
+          "new": 0
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1121,
+        "sha": "451ddfa92f9213579c6bfee698bb1ea9b151d4b6",
+        "check": "pr-hygiene",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-17T23:13:28Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/50180862078/job/154753059995",
+        "line": "HYGIENE: PASS reviewable=2 test=0 excluded=0 files=1 issue=skipped",
+        "verdict": "PASS",
+        "fields": {
+          "reviewable": 2,
+          "test": 0,
+          "excluded": 0,
+          "files": 1,
+          "issue": "skipped"
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1121,
+        "sha": "451ddfa92f9213579c6bfee698bb1ea9b151d4b6",
+        "check": "browser-qa",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-17T23:13:38Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/50180864201/job/154753068842",
+        "line": "BROWSER-QA: skipped (no critical paths)",
+        "verdict": "SKIPPED",
+        "fields": {},
+        "disagrees": false
+      },
+      {
+        "pr": 1121,
+        "sha": "451ddfa92f9213579c6bfee698bb1ea9b151d4b6",
+        "check": "ci",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-17T23:16:00Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/50180863912/job/154753067649",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
