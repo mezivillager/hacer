@@ -894,21 +894,31 @@ function stripComments(line, open) {
   return { code, open: comment && carries }
 }
 
-/** One side's (`+` or `-`) trimmed lines with an `expect(` outside comments; context lines carry a block comment across. */
-function assertionLines(patch, mark) {
-  const lines = []
-  let open = false
+const SIDES = ['-', '+']
+
+/**
+ * A patch's removed and added lines with an `expect(` outside comments, each trimmed and with that count.
+ * A context line counts on the side where more of it is live, so one a changed comment marker hides reads as removed.
+ */
+function assertionLines(patch) {
+  const found = { '-': [], '+': [] }
+  const open = { '-': false, '+': false }
   for (const line of patch.split('\n')) {
-    if (line.startsWith('@@')) open = false
-    if (!line.startsWith(mark) && !line.startsWith(' ')) continue
+    if (line.startsWith('@@')) open['-'] = open['+'] = false
     const text = line.slice(1)
-    const continued = !open && STAR_LINE.test(text)
-    const read = stripComments(text, open || continued)
-    open = read.open && !continued
-    if (line.startsWith(mark) && read.code.includes(WITNESS)) lines.push(text.trim())
+    const [removed, added] = SIDES.map((mark) => {
+      if (!line.startsWith(mark) && !line.startsWith(' ')) return 0
+      const continued = !open[mark] && STAR_LINE.test(text)
+      const read = stripComments(text, open[mark] || continued)
+      open[mark] = read.open && !continued
+      return occurrences([read.code], WITNESS)
+    })
+    if (removed !== added) found[removed > added ? '-' : '+'].push({ text: text.trim(), count: Math.abs(removed - added) })
   }
-  return lines
+  return { removed: found['-'], added: found['+'] }
 }
+
+const liveCount = (lines) => lines.reduce((total, line) => total + line.count, 0)
 
 /** `src/nodes/Foo.scene.test.tsx` → `src/nodes/Foo`: the directory and the name before the first dot. */
 const subjectKey = (p) => p.replace(/[^/]*$/, (base) => base.split('.')[0])
@@ -920,22 +930,22 @@ function wentWithSubject(test, files) {
 
 /**
  * The witnesses a PR's file list takes out of its tests, counted once for every rule that reads them.
- * `witnesses` holds each shown test file's `expect(` lines, trimmed, so a line re-added elsewhere reads as moved.
- * @returns {{witnesses:{filename:string,status:string,removed:string[],added:string[]}[], weakened:{filename:string,removed:number,added:number}[], removedTests:string[], unshown:string[], disabled:{filename:string,marker:string,removed:number,added:number}[]}}
+ * `witnesses` holds each shown test file's `expect(` lines, trimmed, so a line re-added elsewhere reads as moved;
+ * `live` holds the same lines with each one's count of `expect(` outside comments.
+ * @returns {{witnesses:{filename:string,status:string,removed:string[],added:string[],live:{removed:{text:string,count:number}[],added:{text:string,count:number}[]}}[], weakened:{filename:string,removed:number,added:number}[], removedTests:string[], unshown:string[], disabled:{filename:string,marker:string,removed:number,added:number}[]}}
  */
 export function testWitnessLoss(files) {
   const shown = files.flatMap((file) => (typeof file.patch === 'string' ? [{ file, ...patchSides(file.patch) }] : []))
   const witnesses = shown
     .filter(({ file }) => isWitnessFile(file.filename))
-    .map(({ file }) => ({
-      filename: file.filename,
-      status: file.status,
-      removed: assertionLines(file.patch, '-'),
-      added: assertionLines(file.patch, '+'),
-    }))
+    .map(({ file }) => {
+      const live = assertionLines(file.patch)
+      const [removed, added] = [live.removed, live.added].map((lines) => lines.map((line) => line.text))
+      return { filename: file.filename, status: file.status, removed, added, live }
+    })
   const weakened = witnesses
     .filter((w) => w.status !== 'removed')
-    .map((w) => ({ filename: w.filename, removed: occurrences(w.removed, WITNESS), added: occurrences(w.added, WITNESS) }))
+    .map((w) => ({ filename: w.filename, removed: liveCount(w.live.removed), added: liveCount(w.live.added) }))
     .filter((w) => w.removed > w.added)
   const tests = files.filter((f) => isWitnessFile(f.filename))
   // A rename out of test naming takes a file out of the suite as surely as a deletion.
@@ -982,10 +992,13 @@ function weakenedTests({ files }) {
 const REFACTOR_TITLE = /^\s*refactor(?:\([^)]*\))?!?:/i
 const PROCEED = 'Land the test change first, in its own PR, or retitle the PR if it is not a refactor'
 
-const tally = (lines) => lines.reduce((counts, line) => counts.set(line, (counts.get(line) ?? 0) + 1), new Map())
+/** The same text with fewer live `expect(` calls is a different line. */
+const lineKey = ({ text, count }) => `${count} ${text}`
+const tally = (lines) => lines.map(lineKey).reduce((counts, key) => counts.set(key, (counts.get(key) ?? 0) + 1), new Map())
 const take = (counts, line) => {
-  const left = counts.get(line) ?? 0
-  if (left > 0) counts.set(line, left - 1)
+  const key = lineKey(line)
+  const left = counts.get(key) ?? 0
+  if (left > 0) counts.set(key, left - 1)
   return left > 0
 }
 
@@ -994,11 +1007,11 @@ const take = (counts, line) => {
  * (`lost`); one re-added in its own file is neither, and each added line answers one removed line at most.
  */
 function assertionMoves(witnesses) {
-  const spare = new Map(witnesses.map((w) => [w, tally(w.added)]))
+  const spare = new Map(witnesses.map((w) => [w, tally(w.live.added)]))
   const answered = new Map(witnesses.map((w) => [w, []]))
   const kept = witnesses
     .filter((w) => w.status !== 'removed')
-    .map((w) => ({ w, lines: w.removed.filter((line) => !take(spare.get(w), line)) }))
+    .map((w) => ({ w, lines: w.live.removed.filter((line) => !take(spare.get(w), line)) }))
   const split = kept.map(({ w, lines }) => {
     const moved = []
     const lost = []
@@ -1008,13 +1021,13 @@ function assertionMoves(witnesses) {
         moved.push(line)
         answered.get(to).push(line)
       } else {
-        lost.push(line)
+        lost.push(line.text)
       }
     }
     return { w, moved, lost }
   })
   return split.map(({ w, moved, lost }) => {
-    const [removed, added, out, received] = [w.removed, w.added, moved, answered.get(w)].map((side) => occurrences(side, WITNESS))
+    const [removed, added, out, received] = [w.live.removed, w.live.added, moved, answered.get(w)].map(liveCount)
     return { filename: w.filename, removed, added, moved: out, received, net: removed - (added - received) - out, lost }
   })
 }
