@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T21:13:50.819Z",
+  "generatedAt": "2026-12-22T21:32:20.977Z",
   "head": {
-    "sha": "0e362194f36cb28e8f3561a45292c2e2ad47a991",
-    "date": "2026-12-23T00:12:42+03:00",
-    "subject": "fix(testing): print the web IDE's value in a column with no fresh eval behind it (#1137)"
+    "sha": "f12ac3df34725892036e1e811954642bf211d68c",
+    "date": "2026-12-23T00:31:31+03:00",
+    "subject": "docs(harness): a guard edit and a hidden assertion are each a verifier stop"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-22T21:13:50.819Z",
+      "fetchedAt": "2026-12-22T21:32:20.977Z",
       "status": "ok"
     }
   },
@@ -100,14 +100,14 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 23,
+        "open": 22,
         "ready": 3,
-        "inProgress": 2,
+        "inProgress": 1,
         "needsHuman": 3,
         "staleClaims": [
           257
         ],
-        "agentReady": 6,
+        "agentReady": 5,
         "filedElsewhere": [],
         "next": {
           "number": 1151,
@@ -115,8 +115,8 @@
         },
         "title": "Epic: harness — autonomous-run improvements & agent-readiness",
         "subIssues": {
-          "completed": 66,
-          "percentCompleted": 89,
+          "completed": 67,
+          "percentCompleted": 90,
           "total": 74
         }
       },
@@ -2202,22 +2202,6 @@
         "reason": "unshaped"
       },
       {
-        "number": 1138,
-        "title": "Verifier brief: a protected path, a weakened test, an undeclared guard edit and a hidden assertion are each a stop (JDG-016, JDG-017)",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "in-progress",
-          "risk:0"
-        ],
-        "blocking": [],
-        "project": "harness",
-        "rank": 2,
-        "lane": "process",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 1140,
         "title": "pre-commit: a commit that changes only docs skips the full typecheck",
         "labels": [
@@ -2362,7 +2346,6 @@
         994,
         1037,
         1109,
-        1138,
         1140
       ],
       "upkeep": [
@@ -2526,11 +2509,38 @@
     ],
     "merged": [
       {
+        "number": 1164,
+        "title": "docs(harness): a guard edit and a hidden assertion are each a verifier stop",
+        "url": "https://github.com/mezivillager/hacer/pull/1164",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:0"
+        ],
+        "headRefName": "docs/1138-verifier-stops",
+        "isDraft": false,
+        "createdAt": "2026-12-22T21:26:01Z",
+        "mergedAt": "2026-12-22T21:31:32Z",
+        "closes": [
+          1138
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Claude Sonnet 5.6 (claude-sonnet-5-6)",
+            "at": "2026-12-22T21:30:53Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1164#issuecomment-7968433260"
+          }
+        ]
+      },
+      {
         "number": 1159,
         "title": "fix(testing): a column with no fresh eval behind it prints the web IDE's value (#1137)",
         "url": "https://github.com/mezivillager/hacer/pull/1159",
         "author": "mezivillager",
         "labels": [
+          "released",
           "project:spine",
           "risk:1"
         ],
@@ -4114,31 +4124,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/1042#issuecomment-6507606599"
           }
         ]
-      },
-      {
-        "number": 1041,
-        "title": "docs(harness): retro 2026-10-29",
-        "url": "https://github.com/mezivillager/hacer/pull/1041",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:harness",
-          "risk:0"
-        ],
-        "headRefName": "docs/retro-2026-10-29",
-        "isDraft": false,
-        "createdAt": "2026-10-29T20:12:23Z",
-        "mergedAt": "2026-10-29T20:16:11Z",
-        "closes": [],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "coordinator Fable 5.1 (claude-fable-5-1)",
-            "at": "2026-10-29T20:14:40Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1041#issuecomment-6507290365"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4570,31 +4555,6 @@
           "author": "mezivillager",
           "at": "2026-12-05T19:01:58Z",
           "url": "https://github.com/mezivillager/hacer/issues/1101#issuecomment-7443644792"
-        }
-      },
-      {
-        "number": 1138,
-        "ref": "refs/heads/claim/1138",
-        "sha": "37375e61dbe9de7aa5b4170261ee8798ad43a0c2",
-        "state": "OPEN",
-        "title": "Verifier brief: a protected path, a weakened test, an undeclared guard edit and a hidden assertion are each a stop (JDG-016, JDG-017)",
-        "url": "https://github.com/mezivillager/hacer/issues/1138",
-        "labels": [
-          "project:harness",
-          "agent-ready",
-          "in-progress",
-          "risk:0"
-        ],
-        "onClosedIssue": false,
-        "claim": {
-          "claimedBy": "claude-local",
-          "intent": "building",
-          "session": "hacer-loop-2026-12-22",
-          "branch": "docs/1138-verifier-stops",
-          "handoff": "none",
-          "author": "mezivillager",
-          "at": "2026-12-22T21:06:17Z",
-          "url": "https://github.com/mezivillager/hacer/issues/1138#issuecomment-7967689962"
         }
       },
       {
@@ -6191,9 +6151,14 @@
     },
     "releases": [
       {
+        "tag": "v2.76.1",
+        "publishedAt": "2026-12-22T21:16:06Z",
+        "isLatest": true
+      },
+      {
         "tag": "v2.76.0",
         "publishedAt": "2026-12-22T21:09:32Z",
-        "isLatest": true
+        "isLatest": false
       },
       {
         "tag": "v2.75.0",
@@ -7044,7 +7009,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-29",
-        "merges": 11
+        "merges": 10
       },
       {
         "date": "2026-10-30",
@@ -7060,20 +7025,20 @@
       },
       {
         "date": "2026-12-22",
-        "merges": 19
+        "merges": 20
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-12-08T21:13:50.819Z",
-      "merged": 22,
+      "since": "2026-12-08T21:32:20.977Z",
+      "merged": 23,
       "openToMergeHours": {
         "median": 1.4,
         "p90": 1458.3
       },
       "blockedOnce": {
         "count": 8,
-        "of": 15,
+        "of": 16,
         "prs": [
           1122,
           1126,
@@ -7087,8 +7052,8 @@
       },
       "coverage": {
         "code": {
-          "merged": 8,
-          "withVerdict": 8,
+          "merged": 9,
+          "withVerdict": 9,
           "without": []
         },
         "nonCode": {
@@ -20888,11 +20853,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "0e362194f36cb28e8f3561a45292c2e2ad47a991",
+        "sha": "f12ac3df34725892036e1e811954642bf211d68c",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51171242388/job/158041352432",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51175134929/job/158054832156",
         "line": null,
         "verdict": null,
         "fields": {},
