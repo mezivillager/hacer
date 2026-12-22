@@ -263,4 +263,49 @@ describe("a part that is no builtin resolves from the caller's sources (#165)", 
     expectRefused(broken, underscore)
     expectRefused({ ...broken, MyNot: MY_NOT_OVER_MY_INV }, 'MyInv.hdl: Wrong chip name: MyInv holds CHIP Foo')
   })
+
+  describe('every refusal is reported in that order, whatever makes it', () => {
+    const UNDERSCORE = inverter('MyNot', 'Not(in=in, out=t_1); Not(in=t_1, out=t2); Not(in=t2, out=out);')
+    const SYNTAX = 'CHIP MyNot {\n  IN in\n  OUT out;'
+    const WRONG_NAME = inverter('Foo', 'Not(in=in, out=out);')
+    const TWO_INS = 'CHIP MyNot { IN in, in; OUT out; PARTS: Not(in=in, out=out); }'
+    const unconnected = (part: string): string => `Line 1: Part "${part}" input pin "in" is not connected: the nand2tetris simulator reads it as 0; bind in=false to do the same`
+    const noPin = (part: string): string => `Line 1: Part "${part}" has no pin "inn"`
+    const noInn = (part: string): string => `${noPin(part)}; ${unconnected(part)}`
+
+    it.each([
+      ['a pin the part does not have', UNDERSCORE, 'MyNot(inn=a, out=na); MyNot(in=b, out=nb);', noInn('MyNot')],
+      ['a part with no source', UNDERSCORE, 'MyNot(in=a, out=na); Zzz(in=b, out=nb);', 'Line 1: Unknown chip-part: "Zzz"'],
+      ['itself as a part', UNDERSCORE, 'MyNot(in=a, out=na); Xor(a=b, b=b, out=nb);', 'Line 1: Cannot use chip Xor to implement itself'],
+      ['an input it leaves unconnected', UNDERSCORE, 'MyNot(out=na); MyNot(in=b, out=nb);', unconnected('MyNot')],
+      ['a signal it drives twice', UNDERSCORE, 'MyNot(in=a, out=na); MyNot(in=b, out=na);', 'Line 1: Signal "na" is driven by more than one part'],
+      ['a signal it drives twice, beside a pin declared twice', TWO_INS, 'MyNot(in=a, out=na); MyNot(in=b, out=na);', 'Line 1: Signal "na" is driven by more than one part'],
+      ['a part with no source, beside a file that does not parse', SYNTAX, 'MyNot(in=a, out=na); Zzz(in=b, out=nb);', 'Line 1: Unknown chip-part: "Zzz"'],
+      ['another part miswired, beside a file that does not parse', SYNTAX, 'MyNot(in=a, out=na); Not(inn=b, out=nb);', noInn('Not')],
+      ['a read of its own OUT, beside a file that does not parse', SYNTAX, 'MyNot(in=a, out=na); Not(in=out, out=nb);', 'Line 1: Cannot use output pin as input'],
+      ['another part miswired, beside a file of another chip', WRONG_NAME, 'MyNot(in=a, out=na); Not(inn=b, out=nb);', noInn('Not')],
+    ])('the chip under test before a broken part file: %s', (_, myNot, inverters, error) => {
+      expectRefused({ MyNot: myNot }, error, xorOf(`${inverters} ${GATES}`))
+    })
+
+    it.each([
+      ['refused for a name', inverter('MyInv', 'Not(in=in, out=t_1); Not(in=t_1, out=out);')],
+      ['that does not parse', SYNTAX],
+    ])('a miswired part file before one read later %s', (_, myInv) => {
+      const myNot = inverter('MyNot', 'MyInv(in=in, out=q); Not(inn=q, out=out);')
+      expectRefused({ MyNot: myNot, MyInv: myInv }, `Xor › MyNot: ${noPin('Not')}; Xor › MyNot: ${unconnected('Not')}`)
+    })
+
+    it('two miswired part files in the order read, not the order evaluated', () => {
+      const unknown = (chain: string): string => `${chain}: Line 1: Unknown chip-part: "Zzz"`
+      const myOr = 'CHIP MyOr { IN a, b; OUT out; PARTS: Zzz(a=a, b=b, out=out); }'
+      const orFirst = xorOf('MyOr(a=x, b=y, out=out); MyNot(in=a, out=na); MyNot(in=b, out=nb); And(a=a, b=nb, out=x); And(a=na, b=b, out=y);')
+      expectRefused({ MyOr: myOr, MyNot: inverter('MyNot', 'Zzz(in=in, out=out);') }, unknown('Xor › MyOr'), orFirst)
+
+      const notFirst = xorOf('MyNot(in=a, out=na); MyNot(in=b, out=nb); And(a=a, b=nb, out=x); And(a=na, b=b, out=y); MyOr(a=x, b=y, out=out);')
+      const myInv = inverter('MyInv', 'Zzz(in=in, out=out);')
+      expectRefused({ MyNot: MY_NOT_OVER_MY_INV, MyOr: myOr, MyInv: myInv }, unknown('Xor › MyOr'), notFirst)
+      expectRefused({ MyNot: MY_NOT_OVER_MY_INV, MyInv: myInv }, unknown('Xor › MyNot › MyInv'))
+    })
+  })
 })
