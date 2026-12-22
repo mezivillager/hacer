@@ -1,10 +1,7 @@
 /**
- * Paths an implementer must not quietly edit. #151's tamper flag is the full list
- * and the sticky comment; this module is the part #193 needs so the vendored
- * oracle is a protected path today, plus the legacy app's characterization
- * goldens (#331), which record behaviour that is deleted after they are taken,
- * the reference verdicts of the acceptance-parity corpus (#811), and the
- * differential harness (#338).
+ * Paths an implementer must not quietly edit: the vendored oracle (#193), the legacy app's
+ * characterization goldens (#331), which record behaviour that is deleted after they are taken,
+ * the reference verdicts of the acceptance-parity corpus (#811), and the differential harness (#338).
  */
 /** Each protected glob with the reason it is protected, for the warning that names it. */
 export const PROTECTED_PATHS = [

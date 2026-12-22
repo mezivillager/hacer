@@ -3,8 +3,7 @@
 // the runner environment live in scripts/pr-hygiene.mjs.
 //
 // A rule is `(ctx) => finding[]` over { title, body, author, labels, files, measures, ratchets }; the verdict is the
-// highest level any finding reaches. To add a rule (e.g. #151's tamper flag: protected
-// paths touched), append it to RULES — nothing else needs to change.
+// highest level any finding reaches. To add a rule, append it to RULES — nothing else needs to change.
 
 import { UNLINKED_BASELINE_FILE, parseLineage } from './lineage.logic.mjs'
 import { PROTECTED_PATHS, protectedEntryFor } from './protected-paths.logic.mjs'
@@ -815,8 +814,7 @@ function baselineGrowth(body, kind, ratchet) {
 /**
  * The held-out oracle (#193). Flagged, not gated: a PR that edits it still passes this
  * check, and the finding names the files so the edit cannot be silent; a file renamed out
- * of a protected path is named by the path it left. #151 owns the sticky comment and the
- * rest of the protected-path list.
+ * of a protected path is named by the path it left.
  */
 function protectedPath({ files }) {
   const groups = PROTECTED_PATHS.map((entry) => ({ entry, names: [] }))
@@ -921,6 +919,7 @@ function wentWithSubject(test, files) {
 /**
  * The witnesses a PR's file list takes out of its tests, counted once for every rule that reads them.
  * `witnesses` holds each shown test file's `expect(` lines, trimmed, so a line re-added elsewhere reads as moved.
+ * Not seen: an unchanged assertion hidden by an added comment opener; an `expect(` in a string counts on both sides.
  * @returns {{witnesses:{filename:string,status:string,removed:string[],added:string[]}[], weakened:{filename:string,removed:number,added:number}[], removedTests:string[], unshown:string[], disabled:{filename:string,marker:string,removed:number,added:number}[]}}
  */
 export function testWitnessLoss(files) {
