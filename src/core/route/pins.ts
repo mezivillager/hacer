@@ -1,8 +1,8 @@
 import type { ChipRegistry } from '../chips/registry'
 import { computeChipLayout, TERMINAL_PIN_OFFSET } from '../layout/chipBody'
-import type { NodePlacement, Placements } from '../layout/types'
+import type { NodePlacement, Placements, Surface } from '../layout/types'
 import type { CircuitSpec, NodeId, Ref } from '../spec/types'
-import type { PinKey } from './types'
+import type { PinKey, Point } from './types'
 
 /** A placed pin and the tracks it owns. `along` is the slot axis: z on 3d, y on 2d. */
 export interface Pin {
@@ -20,6 +20,7 @@ export interface Pin {
 
 // Layout's 3 decimals would merge neighbouring lanes.
 export const fixed = (at: number): number => Math.round(at * 1e6) / 1e6 || 0
+export const pointOn = (surface: Surface, x: number, along: number): Point => (surface === '3d' ? { x, y: 0, z: along } : { x, y: along, z: 0 })
 /** Grows with `n` and stays below 1, so a band holds any number of rows and none moves when another is added. */
 const spread = (n: number): number => n / (n + 16)
 
