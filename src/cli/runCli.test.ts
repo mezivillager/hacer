@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { project1HdlSources } from '@/core'
+import { userPartsScenarios } from '@/scenarios/userParts'
 import { runCli } from './runCli'
 
 const VECTORS = fileURLToPath(new URL('../../conformance/vectors/01/', import.meta.url))
@@ -325,5 +326,75 @@ describe("runCli — a BUILTIN body declares the builtin's own pins (#919)", () 
       'Nand.tst': 'load Nand.hdl,\noutput-list x y out;\n\nset x 0,\nset y 0,\neval,\noutput;\n\nset x 1,\nset y 1,\neval,\noutput;\n',
     }
     expect(runCli(['run-tst', 'Nand.hdl', 'Nand.tst'], reader(files))).toEqual({ exitCode: 1, stdout: '', stderr: 'ERROR Nand: Nand declares IN x, y, but builtin Nand declares IN a, b\n' })
+  })
+})
+
+describe('runCli — a part that is no builtin is read from beside the .hdl (#1124)', () => {
+  const [{ hdl, tst, cmp, parts = {} }] = userPartsScenarios()
+  /** A disk holding only these files, read as Node reads one. */
+  const disk = (files: Record<string, string>, unreadable?: string) => {
+    const held = new Map(Object.entries(files))
+    return vi.fn((file: string): string => {
+      if (file === unreadable) throw Object.assign(new Error(`EACCES: permission denied, open '${file}'`), { code: 'EACCES' })
+      const source = held.get(file)
+      if (source === undefined) throw Object.assign(new Error(`ENOENT: no such file or directory, open '${file}'`), { code: 'ENOENT' })
+      return source
+    })
+  }
+  const LIB = { 'lib/Xor.hdl': hdl, 'lib/MyNot.hdl': parts.MyNot, 'lib/MyInv.hdl': parts.MyInv, 'tests/Xor.tst': tst, 'out/Xor.cmp': cmp }
+  const TEST = ['test', 'lib/Xor.hdl', 'tests/Xor.tst', 'out/Xor.cmp']
+  const JSON_TEST = ['test', '--json', ...TEST.slice(1)]
+  const RUN_TST = ['run-tst', 'lib/Xor.hdl', 'tests/Xor.tst']
+  const PASSED = { exitCode: 0, stdout: 'PASS Xor 4/4 rows\n', stderr: '' }
+
+  it("test reads <Part>.hdl from the .hdl's own directory", () => {
+    // A MyNot beside the .tst, the .cmp or in the working directory is another chip.
+    const elsewhere = { 'tests/MyNot.hdl': 'broken', 'out/MyNot.hdl': 'broken', 'MyNot.hdl': 'broken' }
+    expect(runCli(TEST, disk({ ...LIB, ...elsewhere }))).toEqual(PASSED)
+    const json = runCli(JSON_TEST, disk(LIB))
+    expect(JSON.parse(json.stdout)).toEqual({ status: 'pass', chip: 'Xor', rows: { passed: 4, expected: 4 }, failure: null, error: null })
+  })
+
+  it.each(['', './', '/work/lib/', '../lib/', 'link/../'])('keeps the directory as typed: %j', (dir) => {
+    const files = { [`${dir}Xor.hdl`]: hdl, [`${dir}MyNot.hdl`]: parts.MyNot, [`${dir}MyInv.hdl`]: parts.MyInv, 'tests/Xor.tst': tst, 'out/Xor.cmp': cmp }
+    expect(runCli(['test', `${dir}Xor.hdl`, 'tests/Xor.tst', 'out/Xor.cmp'], disk(files))).toEqual(PASSED)
+  })
+
+  it('run-tst reads it too', () => {
+    expect(runCli(RUN_TST, disk(LIB))).toEqual({ exitCode: 0, stdout: cmp, stderr: '' })
+  })
+
+  it('never reads a file named after a builtin', () => {
+    const read = disk({ 'lib/Xor.hdl': project1HdlSources.Xor, 'lib/Not.hdl': 'broken', 'tests/Xor.tst': tst, 'out/Xor.cmp': cmp })
+    expect(runCli(TEST, read)).toEqual(PASSED)
+    expect(runCli(RUN_TST, read).exitCode).toBe(0)
+    expect(read).not.toHaveBeenCalledWith('lib/Not.hdl')
+  })
+
+  it('a missing part file is Unknown chip-part', () => {
+    const read = disk({ 'lib/Xor.hdl': hdl, 'tests/Xor.tst': tst, 'out/Xor.cmp': cmp })
+    const unknown = 'ERROR Xor: Line 1: Unknown chip-part: "MyNot"; Line 1: Unknown chip-part: "MyNot"\n'
+    expect(runCli(TEST, read)).toEqual({ exitCode: 1, stdout: unknown, stderr: '' })
+    expect(read).toHaveBeenCalledWith('lib/MyNot.hdl')
+    expect(runCli(RUN_TST, read)).toMatchObject({ exitCode: 1, stderr: unknown })
+  })
+
+  it('reports a part file it cannot read, under test, test --json and run-tst', () => {
+    const read = disk(LIB, 'lib/MyInv.hdl')
+    const error = "EACCES: permission denied, open 'lib/MyInv.hdl'"
+    expect(runCli(TEST, read)).toEqual({ exitCode: 1, stdout: `ERROR ${error}\n`, stderr: '' })
+    const json = runCli(JSON_TEST, read)
+    expect(json.exitCode).toBe(1)
+    expect(JSON.parse(json.stdout)).toEqual({ status: 'error', chip: null, rows: null, failure: null, error })
+    expect(runCli(RUN_TST, read)).toEqual({ exitCode: 1, stdout: '', stderr: `ERROR ${error}\n` })
+  })
+
+  it('names a refused part file by the path it was read from', () => {
+    const read = disk({ ...LIB, 'lib/MyNot.hdl': 'CHIP MyNot {\n  IN in\n  OUT out;' })
+    expect(runCli(TEST, read)).toEqual({ exitCode: 1, stdout: "ERROR Xor: lib/MyNot.hdl:3:3: Expected ';' but got 'OUT'\n", stderr: '' })
+  })
+
+  it('says in the usage text where parts come from', () => {
+    expect(runCli(['--help'], disk({})).stdout).toContain("<part>.hdl in <chip.hdl>'s directory")
   })
 })

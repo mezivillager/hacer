@@ -18,6 +18,8 @@ export interface Vector {
   hdl: string
   tst: string
   cmp: string
+  /** The user chips `hdl` is built from, chip name to HDL. */
+  parts?: Readonly<Record<string, string>>
 }
 
 /** HACER's grading of a vector: what `hacer test` and the MCP `hacer_hdl` tool report. */
@@ -64,7 +66,7 @@ export type Verdict =
 export type Out = { out: string } | { error: string }
 
 export interface ReferenceSimulator {
-  run(hdl: string, tst: string): Promise<Out>
+  run(hdl: string, tst: string, parts?: Vector['parts']): Promise<Out>
 }
 
 const MISSING = '(no line)'
@@ -128,7 +130,7 @@ function hacerOut({ script, chip, hdl, tst }: Vector): Out {
   return exitCode === 0 ? { out: stdout } : { error: stderr.trim() }
 }
 
-function hacerGrade(grade: Grader, { script, chip, hdl, tst, cmp }: Vector): HacerGrade {
+export function hacerGrade(grade: Grader, { script, chip, hdl, tst, cmp }: Vector): HacerGrade {
   const report = grade({ path: `${chip}.hdl`, source: hdl }, { path: `${script}.tst`, source: tst }, { path: `${script}.cmp`, source: cmp })
   if (report.status === 'pass') return { status: 'pass' }
   if (report.status === 'fail' && report.failure !== null) return { status: 'fail', failure: report.failure }
