@@ -98,6 +98,7 @@ export type {
   CmpRow,
   ChipTest,
   OutputRow,
+  PartSource,
   RunTestOptions,
   TestFailure,
   TestReport,

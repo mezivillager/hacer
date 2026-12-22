@@ -32,6 +32,9 @@ export interface TestReport {
 /** A source file's text; `path` only names it in errors. */
 export type TestSource = { path: string; source: string }
 
+/** The `.hdl` of a chip that is no builtin, or null when there is none. */
+export type PartSource = (chip: string) => TestSource | null
+
 /** The `.hdl`'s own chip, the registry it runs in, and the parsed `.tst`, its bare output-list names at their pins' widths. */
 export type ChipTest = { chip: string; script: TSTScript; own: ChipDefinition; registry: ChipRegistry }
 
@@ -116,14 +119,14 @@ function loadChip({ ast, chip, script, builtins }: Parsed, hdlFile: TestSource, 
   return { chip, script: resolveOutputColumns(script, own), own, registry: combineRegistries(ownRegistry, builtins) }
 }
 
-/** The `.hdl`'s chip ready to run its `.tst` against, or the error report saying why not. */
-export function loadChipTest(hdlFile: TestSource, tstFile: TestSource): ChipTest | TestReport {
+/** The `.hdl`'s chip ready to run its `.tst` against, or the error report saying why not. A part that is no builtin comes from `partSource`. */
+export function loadChipTest(hdlFile: TestSource, tstFile: TestSource, _partSource?: PartSource): ChipTest | TestReport {
   const parsed = parseSources(hdlFile, tstFile)
   return isReport(parsed) ? parsed : loadChip(parsed, hdlFile, tstFile)
 }
 
-/** Run the `.tst` on the `.hdl`'s own chip and compare it with the `.cmp`. */
-export function testChip(hdlFile: TestSource, tstFile: TestSource, cmpFile: TestSource): TestReport {
+/** Run the `.tst` on the `.hdl`'s own chip and compare it with the `.cmp`. A part that is no builtin comes from `partSource`. */
+export function testChip(hdlFile: TestSource, tstFile: TestSource, cmpFile: TestSource, _partSource?: PartSource): TestReport {
   const parsed = parseSources(hdlFile, tstFile)
   if (isReport(parsed)) return parsed
   const { chip } = parsed

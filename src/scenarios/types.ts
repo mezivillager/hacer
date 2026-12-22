@@ -70,4 +70,6 @@ export interface ChipScenario {
   hdl: string
   tst: string
   cmp: string
+  /** The user chips it is built from, chip name to HDL. */
+  parts?: Readonly<Record<string, string>>
 }
