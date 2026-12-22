@@ -8,9 +8,9 @@ import { registerProject1Builtins } from '../chips/builtins/project01'
 import { registerProject2Builtins } from '../chips/builtins/project02'
 import { createChipRegistry, type ChipRegistry } from '../chips/registry'
 import { isBuiltinChip, validateChipDefinition, type ChipDefinition } from '../chips/types'
-import { builtinDisagreements, hdlChipDefinition } from '../hdl/compiler'
+import { builtinDisagreements, hdlChipDefinition, wrongChipName } from '../hdl/compiler'
 import { parseHDL } from '../hdl/parser'
-import type { HDLChip } from '../hdl/types'
+import type { HDLChip, HDLParseResult } from '../hdl/types'
 import { parseCmp } from './cmpParser'
 import { cmpDataRows, commandsRun, resolveOutputColumns, runTest } from './engine'
 import { gradingRefusal } from './gradingRefusal'
@@ -76,26 +76,63 @@ function ownChip(ast: HDLChip, source: string, builtins: ChipRegistry): ChipDefi
   return { ...def, implementation: builtin.implementation }
 }
 
-type Parsed = { ast: HDLChip; chip: string; script: TSTScript; builtins: ChipRegistry }
+const definitionRefusal = (def: ChipDefinition): string | null =>
+  validateChipDefinition(def).map((e) => e.message).join('; ') || null
+
+/** The file read for the part `name`. */
+type PartFile = { name: string; file: TestSource; hdl: HDLParseResult }
+
+/** The user chips a chip reaches: each file in the order read, and those that define a chip, under the names asked for. */
+type UserParts = { files: PartFile[]; registry: ChipRegistry }
+
+function readParts(ast: HDLChip, builtins: ChipRegistry, partSource: PartSource): UserParts {
+  const files: PartFile[] = []
+  const registry = createChipRegistry()
+  // The loop also visits the names added while it runs, each once.
+  const names = new Set(ast.parts.map((part) => part.name))
+  for (const name of names) {
+    const file = name === ast.name || builtins.has(name) ? null : partSource(name)
+    if (file === null) continue
+    const hdl = parseHDL(file.source)
+    files.push({ name, file, hdl })
+    if (!hdl.success) continue
+    hdl.chip.parts.forEach((part) => names.add(part.name))
+    const def = { ...hdlChipDefinition(hdl.chip, file.source), name }
+    if (definitionRefusal(def) === null) registry.register(def)
+  }
+  return { files, registry }
+}
+
+/** Why a part file is not graded: what refuses the chip under test, and any BUILTIN body. */
+function partRefusal({ name, file, hdl }: PartFile, registry: ChipRegistry): string | null {
+  if (!hdl.success) return firstParseError(file, hdl.errors)
+  const { chip } = hdl
+  const standIn = chip.builtin === undefined ? null : `BUILTIN ${chip.builtin} in ${name}: a part's own file must be built from parts`
+  const refusal = wrongChipName(chip.name, [name]) ?? standIn ?? gradingRefusal(chip, registry) ?? definitionRefusal(hdlChipDefinition(chip, file.source))
+  return refusal === null ? null : `${file.path}: ${refusal}`
+}
+
+type Parsed = { ast: HDLChip; chip: string; script: TSTScript; builtins: ChipRegistry; userParts: UserParts }
 
 const isReport = (value: object): value is TestReport => 'status' in value
 
 /** An `.hdl` the reference would not build is refused here, before compileHDL's own checks. */
-function parseSources(hdlFile: TestSource, tstFile: TestSource): Parsed | TestReport {
+function parseSources(hdlFile: TestSource, tstFile: TestSource, partSource: PartSource): Parsed | TestReport {
   const hdl = parseHDL(hdlFile.source)
   if (!hdl.success) return chipTestError(null, firstParseError(hdlFile, hdl.errors))
   const chip = hdl.chip.name
   const builtins = createChipRegistry()
   registerProject1Builtins(builtins)
   registerProject2Builtins(builtins)
-  const refusal = gradingRefusal(hdl.chip, builtins)
+  const userParts = readParts(hdl.chip, builtins, partSource)
+  const refusal = gradingRefusal(hdl.chip, combineRegistries(builtins, userParts.registry))
   if (refusal !== null) return chipTestError(chip, refusal)
   const tst = parseTST(tstFile.source)
   if (!tst.success) return chipTestError(chip, firstParseError(tstFile, tst.errors))
-  return { ast: hdl.chip, chip, script: tst.script, builtins }
+  return { ast: hdl.chip, chip, script: tst.script, builtins, userParts }
 }
 
-function loadChip({ ast, chip, script, builtins }: Parsed, hdlFile: TestSource, tstFile: TestSource): ChipTest | TestReport {
+function loadChip({ ast, chip, script, builtins, userParts }: Parsed, hdlFile: TestSource, tstFile: TestSource): ChipTest | TestReport {
   // `load` swaps in whatever the registry holds under the name it gives, so a `.tst` naming
   // another chip would test that chip's builtin, not this file.
   for (const cmd of commandsRun(script)) {
@@ -106,8 +143,8 @@ function loadChip({ ast, chip, script, builtins }: Parsed, hdlFile: TestSource, 
 
   const own = ownChip(ast, hdlFile.source, builtins)
   if (typeof own === 'string') return chipTestError(chip, own)
-  const refused = validateChipDefinition(own)
-  if (refused.length > 0) return chipTestError(chip, refused.map((e) => e.message).join('; '))
+  const refused = definitionRefusal(own)
+  if (refused !== null) return chipTestError(chip, refused)
   const builtin = ast.builtin === undefined ? undefined : builtins.get(ast.builtin)
   const disagrees = builtin === undefined ? [] : builtinDisagreements(ast, builtin)
   if (disagrees.length > 0) return chipTestError(chip, disagrees.join('; '))
@@ -115,19 +152,24 @@ function loadChip({ ast, chip, script, builtins }: Parsed, hdlFile: TestSource, 
   ownRegistry.register(own)
 
   // The file's chip first, so `load` never reaches the builtin of the same name; its parts
-  // still resolve to the builtins.
-  return { chip, script: resolveOutputColumns(script, own), own, registry: combineRegistries(ownRegistry, builtins) }
+  // still resolve to the builtins, then to the user's chips.
+  const registry = combineRegistries(ownRegistry, builtins, userParts.registry)
+  for (const part of userParts.files) {
+    const refusal = partRefusal(part, registry)
+    if (refusal !== null) return chipTestError(chip, refusal)
+  }
+  return { chip, script: resolveOutputColumns(script, own), own, registry }
 }
 
 /** The `.hdl`'s chip ready to run its `.tst` against, or the error report saying why not. A part that is no builtin comes from `partSource`. */
-export function loadChipTest(hdlFile: TestSource, tstFile: TestSource, _partSource?: PartSource): ChipTest | TestReport {
-  const parsed = parseSources(hdlFile, tstFile)
+export function loadChipTest(hdlFile: TestSource, tstFile: TestSource, partSource: PartSource = () => null): ChipTest | TestReport {
+  const parsed = parseSources(hdlFile, tstFile, partSource)
   return isReport(parsed) ? parsed : loadChip(parsed, hdlFile, tstFile)
 }
 
 /** Run the `.tst` on the `.hdl`'s own chip and compare it with the `.cmp`. A part that is no builtin comes from `partSource`. */
-export function testChip(hdlFile: TestSource, tstFile: TestSource, cmpFile: TestSource, _partSource?: PartSource): TestReport {
-  const parsed = parseSources(hdlFile, tstFile)
+export function testChip(hdlFile: TestSource, tstFile: TestSource, cmpFile: TestSource, partSource: PartSource = () => null): TestReport {
+  const parsed = parseSources(hdlFile, tstFile, partSource)
   if (isReport(parsed)) return parsed
   const { chip } = parsed
   const standIn = builtinStandIn(parsed.ast)
