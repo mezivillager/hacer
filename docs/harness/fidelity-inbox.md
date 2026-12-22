@@ -858,3 +858,19 @@ The width of a bare `output-list` name is a recorded choice with its sources, no
 `pnpm run lint:docs`
 ## Blocked by
 —
+
+### FID-042 · ADR-0020 §1.11 rule 5 names the reference each `.tst` state reading follows
+- **Date:** 2026-12-23 · **Target epic:** #139 spine
+- **Status:** proposed
+- **Why:** the references disagree on four readings and the repo does not record which one HACER follows. `load` starts a fresh chip (the web IDE's page and the Java simulator; its CLI grader does nothing, `../web-ide/simulator/src/test/chiptst.ts:55-56`). A `set` on an OUT or a wire is taken (the web IDE; Java refuses it as `Read Only variable`). A bare `time`, or one with `%B`, `%D` or `%X`, prints (the web IDE; Java refuses it). A script with no `load` runs (Java; the web IDE refuses it, `../web-ide/simulator/src/test/builder.ts:147-149`), and the official test script of `Nand` is one. Java was read, not run.
+- **Review note:** the fidelity verdict on PR #1159 (issuecomment-7967709511)
+
+**Draft issue body**
+## Goal
+Each of the four readings is a recorded choice with its source and its test.
+## Acceptance criteria
+- ADR-0020 §1.11 rule 5 has one bullet per reading, with `file:line` in the reference it follows and the test in `src/core/testing/freshEval.test.ts` that pins it.
+## Verification command
+`pnpm run lint:docs`
+## Blocked by
+#1137
