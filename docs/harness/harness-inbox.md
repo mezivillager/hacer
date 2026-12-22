@@ -57,6 +57,7 @@ One row per retro run. The next run's window starts at the last row's `to` time.
 | 2026-10-22 | 2026-10-21T15:00Z → 2026-10-22T08:37Z, from the last row's `to` to this run's start | `d2f58ea0` | 51 (48 + 3 records PRs; 0 dependabot) | median reviewable 69 · 0 BLOCK · 0 overturned (candidates: #826, #886, #910, #914, #917) · 0 reruns | mechanise HRN-021–022 · policy HRN-023–027 | six, listed below |
 | 2026-10-22, second | 2026-10-22T08:37Z → 2026-10-22T21:16Z, from the last row's `to` to this run's start | `c62a4e71` | 18 (7 code + 11 docs PRs; 0 dependabot) | median reviewable 217.5 (code 47, docs 295) · 1 BLOCK · 0 overturned (candidates: #959, #964) · 0 reruns | mechanise HRN-028 · policy HRN-029–030 | seven, listed below |
 | 2026-10-29 | 2026-10-22T21:16Z → 2026-10-29T18:19Z, from the last row's `to` to this run's start | `e76c7da6` | 21 (14 code + 7 docs PRs; 0 dependabot) | median reviewable 95 (code 87.5, docs 197) · 0 BLOCK · 0 overturned (candidates: #995, #1013) · 0 reruns (2026-10-22 split: 157 in its last slice, the window's) | mechanise HRN-032–033 · policy HRN-031 | seven, listed below |
+| 2026-12-22 | 2026-10-29T18:19Z → 2026-12-22T17:11Z, from the last row's `to` to this run's start: 54 days, with merges on four of them | `6eef2e35` | 43 (34 code + 9 docs PRs; 0 dependabot) | median reviewable 28 (code 24, docs 168) · 0 BLOCK on a merged PR, 2 on open #1071 · 0 overturned (candidates: #1042, #1048) · 0 reruns | mechanise HRN-034–037 · policy HRN-038–040 | eight, listed below |
 
 ### First run: 2026-10-15
 
@@ -425,6 +426,80 @@ the last on 2026-09-21T09:52Z, and none for this window's 21 merges, 14 of them 
 **Not measured:** owner minutes; the 16 `run-reviews` sessions' tokens and the coordinators' own;
 2026-10-22's first three slices, which fall before the window; local re-run counts beyond the one the
 records name; this retro's own tokens.
+
+### Sixth run: 2026-12-22
+
+**Window.** `node scripts/backlog.mjs ready` printed `retro due: 43 merges since 2026-10-29T18:19Z`,
+naming the 2026-10-29 and 2026-10-30 records. The window holds the rest of the loop to 90% (16 merges),
+two skill-text PRs on 2026-10-30, the run 2026-12-05-hacer-queue (24 merges, 17:41Z to 21:12Z) and #1119
+on 2026-12-06. Nothing merged from 2026-10-30T16:39Z to 2026-12-05T17:41Z, because the owner starts every
+run (R903). The 2026-12-05 run had no session record on `main` at `to`, so what is said of it here comes
+from that run's own log, rulings, state and queue files, cited as "run 2026-12-05", and from GitHub.
+
+**Numbers.** Each is `measured` with its command, `inferred`, or `unmeasured`.
+
+| Number | Value | How |
+|---|---|---|
+| merged PRs | 43: 34 code and 9 docs PRs (#1036, #1041, #1059, #1065, #1076, #1077, #1079, #1081, #1103); 0 dependabot, with 9 dependabot PRs open, the oldest five since 2026-10-22 | measured: `node scripts/run-prs.mjs --from 2026-10-29T18:19Z --to 2026-12-22T17:11Z`; `gh pr list --state open` |
+| median reviewable lines | **28**: code PRs 24, docs PRs 168 (the last window: 95, code 87.5, docs 197). Over 400: 0. The largest are #1079 (361) and #1102 (314) | measured: the first run's script (`docs/research/2026-09-continual-refinement/evidence/first-retro-run.md`), equal to the `HYGIENE:` line of all 43 `pr-hygiene` logs |
+| verdicts | 42 of 43 have a `## Verifier verdict: PASS`: 12 Opus, 21 Sonnet, 9 coordinator reviews. #1119 has none. **0 BLOCK on a merged PR**; 2 on #1071, still open | measured: verdict headings and `Verified on:` lines in each PR's comments, same script |
+| overturned | **0**: the label has never been applied. Candidates: #1048, whose nit 1 is a wrong red that the base passed, fixed by #1090; and #1042, whose nit 1 shows the PR body's hook premise false for a hook inside a `describe`, fixed by #1093. Both PASSes predate #1070's rule. #1088 is not one: its nit shows the input out of contract (no caller), and #1098 fixed it before one existed | measured: `gh pr list --state all --label overturned --limit 200` printed nothing; the verdict comments |
+| escaped defects | **2, inferred:** #1058 (`sev:high`): `.cmp` cells graded as guessed numbers, in `parseCellValue` since `dce56fa3` (2026-03-26), found by the fidelity digest; and #1037, the unquoted `$1` in `.husky/commit-msg`, found by a builder. The others were known at merge, as verifier findings filed as follow-ups | inferred: reading the window's 34 issues; `git log -S` |
+| tokens per merged PR | **349,647** for the 2026-10-29 run (5,244,711 over 35 agents, 15 PRs), as its §2 reports it; `unmeasured` under README § *What to measure*, since 7 `run-reviews` reviews report no count (HRN-027). **unmeasured** for run 2026-12-05, whose files hold no count, and for 2026-10-30, whose record has no such line | measured: 2026-10-29 §2; a search of the run's files |
+| owner minutes per merged PR | **unmeasured**. Proxy: 1 `needs-human` issue opened, #1091, closed after 1 h 26 min. #870, #993 and #677 are open from before the window | measured: the window's issues by label |
+| follow-up volume | 34 issues opened, 8 still open: #1037, #1047, #1056, #1062, #1089, #1092, #1104, #1109 | measured: `gh issue list --state all --search "created:2026-10-29..2026-12-22"`, filtered to the window's times |
+| flake reruns | **0** re-runs in 1,863 workflow runs. No day was cut off; the largest is 2026-12-05 with 572. One local re-run: the "under 500 ms" test in `src/core/spec/fromLegacyCircuit.test.ts` took 702 ms under load (#1108's body) | measured: the brief's `actions/runs?created=<day>` query, 55 days |
+| stalled reviews | **10 of 10** `proposed` entries are past 14 days: HRN-027 to HRN-030 (#939), FID-033 (#945) and FID-034 (#946) at 61 days, FID-035 (#1009) and FID-036 (#1010) at 60, FID-037 (#1062) at 53, and FID-038, with no review issue yet, at 17 (HRN-039) | measured: `node scripts/inbox.mjs list --status proposed`, each entry's date |
+| Mission Control `metrics.flow` | its 14 days start 2026-12-08 and hold 0 merges. Over this window instead: open-to-merge median 0.13 h, p90 1.2 h, seven of the eight slowest being the PRs that waited on #1091 | measured: `node scripts/mission-control/collect.mjs --json`; `created_at` and `merged_at` of the 43 PRs |
+| premises | 6 hold, 1 expired (P-001, #569), 1 manual | measured: `node scripts/lineage.mjs verify` |
+
+**Recurrences.**
+- The fidelity review ADR-0018 §2 asks for was skipped on #1090, in the first run after #1060 said that no
+  coordinator may waive it (HRN-034).
+- A broken workflow that nothing reported, after L012 and L071: `pr-hygiene`, this time on PRs (HRN-035).
+- Claim refs left on closed issues, for the third time (HRN-036).
+- A due retro passed at orient, for the third time, and now a due process review with it (HRN-037).
+- A red test changed after its red commit, twice in one run (HRN-038).
+
+**For the entries under review.** This is evidence only; their text is unchanged.
+- **HRN-027 (#939):** 7 more uncounted reviews in the 2026-10-29 run, and one run with no figure at all.
+- **HRN-028 (#939):** a third report. Run 2026-12-05's log, at #1097: the "commit hook let red through with
+  2 eslint errors".
+- **HRN-029 (#939):** the 2026-10-29 run practised (i) to (iii) again (§1). On (iv), run 2026-12-05 stopped
+  dispatch at the owner's line itself (its R2), with no margin, and closed one point below it (its R14).
+- **HRN-030 (#939):** the due line was passed a third time (HRN-037). The trigger also cannot see a run that
+  closes with no record: run 2026-12-05's 24 merges showed only because an older record had made the line due.
+
+**For the filed entries.**
+- **HRN-008 (#871):** this run was dispatched as a general-purpose agent handed the role file again; #870 is
+  open.
+- **HRN-021 (#1050):** since #1099 the merge tool stops without a trusted PASS. #1119 merged with none, so it
+  did not go through the tool's gate.
+- **HRN-024 (#1069):** its rule gave the two BLOCKs on #1071, and its out-of-contract showing was used on #1088.
+- **HRN-031 (#1073):** not yet exercised: run 2026-12-05 merged the rule and wrote no records PR.
+
+**Prune check:** the quarterly proposal, due in the week of 2026-12-18, is HRN-040: the per-PR Cursor second
+opinion, unused for a fifth window.
+
+**Held** (found, but no entry this run):
+
+- **Dormant mode passed over.** From 16:33Z on 2026-12-05 five agent PRs were open (#514, #1071, #1088, #1090,
+  #1093), the cap in `docs/portfolio.md`. The run claimed three more builds (#1074, #1072, #1075) before its R6
+  stopped new ones, without naming the cap. Once.
+- **#1119 merged with no verdict**, a `feat` that cut v2.72.0. Nothing on GitHub requires one. Once.
+- **Sonnet builders on `risk:1`** (#1095, #1100), against `implementer-brief.md`'s tier; its R10 sends the next
+  ones to Opus. One run.
+- **#1101 built without `agent-ready`** by ruling (its R11). Once.
+- **A wall-clock assertion under load** (#1108's body). Three tests assert under 500 ms; one failed, once.
+  #435 is the nearest issue.
+- **The workspace mirror of `ha-prompt-it`** has drifted by about 20 hunks (its state file); the 2026-10-30
+  record measured three, by design. The mirror is outside this repo.
+- **Times written from estimates**, a fourth run: its log is out of order (18:55Z, then 18:46Z).
+- **`retro due:` names 2026-10-29's record twice**, because two commits on `main` add that file. Cosmetic.
+
+**Not measured:** owner minutes; run 2026-12-05's tokens and the `run-reviews` sessions'; what `ready` printed
+at that run's orient, computed from `main` and not read from a log; whether #1119's merge was the owner's
+own hand; this retro's own tokens.
 
 ## Queue
 
@@ -1436,5 +1511,240 @@ test` and the MCP `hacer_hdl` tool take) passes where the reference fails, or fa
 - `pnpm run test:differential` passes on today's corpus.
 ## Verification command
 `pnpm run test:differential`
+## Blocked by
+—
+
+### HRN-034 · `merge-on-green` refuses an engine PR that has neither a fidelity verdict nor a verifier's reason for none
+- **Date:** 2026-12-22 · **Kind:** mechanise · **Retro run:** 2026-12-22
+- **Status:** proposed
+- **Evidence:**
+  - The rule: `ha-next` §4 dispatches a fresh `hacer-fidelity` agent on a PR that changes semantics under
+    `src/core/**` or `src/simulation/**`, the test engine named, and says no coordinator's ruling waives it
+    (HRN-023, #1060, merged 2026-10-29T23:02Z).
+  - The next run skipped it. #1090 changes how `src/core/testing/engine.ts` sizes an internal bus and grades
+    a header-only `.cmp`. It merged on its verifier's reference run, with no `## Fidelity verdict:` comment;
+    none of the run's 14 rulings names a waiver, and `judge-inbox.md` has no entry for one. #1102, in the same
+    run and the same file, got its review.
+  - Earlier occurrences: 14 waivers in one run (HRN-023) and five more in the next (fifth run).
+  - The digest `ha-next` §4 asks for after a qualifying merge is not in the run's log either, after six merges
+    that touch `src/core/`.
+  - Read: `scripts/merge-on-green.mjs` checks the verifier's verdict only.
+  - Cost of the check, measured: 10 of the window's 43 PRs change a non-test file under the two paths. Three
+    have a fidelity verdict (two posted after the merge, by the digest), five change only `src/core/spec`
+    or `src/core/layout`, #1106 is a refactor, and #1090 is the miss.
+  - No open issue covers it (searched `fidelity merge-on-green` and `fidelity verdict gate`).
+- **Cost if wrong:** about one PR in four carries one more line in its verdict, and a coordinator that forgets
+  it is stopped at the merge with exit 5.
+- **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
+
+**Draft issue body** (`risk:1`)
+## Goal
+`node scripts/merge-on-green.mjs <pr>` does not merge a PR that changes engine code until a trusted comment
+gives a fidelity verdict or the verifier says why none is needed.
+## Acceptance criteria
+- For a PR with a changed non-test file under `ENGINE_PREFIXES` (`scripts/backlog.logic.mjs`), a pure
+  `fidelityGate` in `scripts/merge-on-green.logic.mjs` passes on a trusted `## Fidelity verdict:` heading, or on
+  a line `**Fidelity review:** not needed — <reason>` in the newest trusted PASS. Otherwise the tool stops with
+  outcome `no-fidelity`, exit 5.
+- Tests, red first: an engine PR with neither stops; with either it passes; a line with no reason stops; a
+  comment from outside the allowlist does not count; a PR with no engine file passes with neither.
+- `docs/harness/verifier-brief.md` and `.claude/agents/hacer-verifier.md` ask for the line on an engine PR,
+  pinned as twins, and `ha-next` §5 names the outcome.
+## Verification command
+`pnpm exec vitest run --project node --maxWorkers=3 scripts/merge-on-green.logic.test.mjs scripts/skills.logic.test.mjs`
+## Blocked by
+—
+
+### HRN-035 · `ready` and `next` say when a required workflow cannot start on PRs, not only when one fails on `main`
+- **Date:** 2026-12-22 · **Kind:** mechanise · **Retro run:** 2026-12-22
+- **Status:** proposed
+- **Evidence:**
+  - `pr-hygiene`, a required check, ended in `startup_failure` on every PR run from 2026-12-03T23:12Z until the
+    owner added an Actions policy on 2026-12-05 (#1091): 28 runs (measured), the first five on dependabot PRs
+    two days before the run began.
+  - Run 2026-12-05 opened at 15:55Z and learned of it from its first merge attempt, which stopped with exit 4; it filed #1091
+    at 16:17Z.
+    Seven verified PRs waited, the first until 17:41Z, and the run stopped new builds (its R6).
+  - The class, a broken workflow that nothing reported: L012 (five releases) and L071 (20 releases in 20 hours).
+    L071's mechanism, #888, reads `--branch main` only (`mainRuns` in `scripts/backlog.mjs`), and a
+    `pull_request_target` run carries its PR's branch, so `ready` could not show this one.
+  - No open issue covers it (searched `startup_failure` and `pr-hygiene failing ready`).
+- **Cost if wrong:** three more API reads per `ready`. A single bad run could print a line that the next good
+  run clears.
+- **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
+
+**Draft issue body** (`risk:1`)
+## Goal
+A required check that cannot start is seen at orient, before a build waits on it.
+## Acceptance criteria
+- For each workflow file behind `REQUIRED_CONTEXTS` (`scripts/required-checks.logic.mjs`), `ready` and `next`
+  read its newest completed PR runs. When the newest is a `startup_failure` they print, on stderr,
+  `required: <workflow> cannot start on PRs, <n> in a row since <time> (run <id>)`. A plain `failure` prints
+  nothing, since a PR may fail its own check.
+- A read that fails prints `required: unread (<reason>)`, never a throw, as the `main:` line does.
+- Tests in `scripts/backlog.logic.test.mjs`, red first: a streak of `startup_failure`, one ended by a success,
+  a plain failure, and a failed read.
+- `ha-next` §1 says to fix or file it before the first claim, as for a `main:` line.
+## Verification command
+`pnpm exec vitest run --project node --maxWorkers=3 scripts/backlog.logic.test.mjs`
+## Blocked by
+—
+
+### HRN-036 · `ready` names the claims nobody is building on: those on closed issues, which anyone may release, and those whose PR has gone idle
+- **Date:** 2026-12-22 · **Kind:** mechanise · **Retro run:** 2026-12-22
+- **Status:** proposed
+- **Evidence:**
+  - Closed issues: 22 of the 25 `claim/*` refs on origin point at closed issues, all still labelled
+    `in-progress` (measured: `git ls-remote origin 'refs/heads/claim/*'`, then `gh issue view`). All 22 are run
+    2026-12-05's. It happened before: five refs on 2026-09-25 (its record) and 13 on 2026-10-14 (R807).
+  - The likely cause, inferred: `ha-next` §5 has "the holder" release after the merge. That run's builders
+    claimed under their own ids (`claude-implementer-1054`), as `implementer-brief.md` § *Claim* tells them, and
+    stop after their PR. The 2026-10-29 run claimed as `claude-local`, and only #1047's claim, paused, is left
+    of its refs.
+  - Idle PRs: a claim whose issue has an open PR is never stale (`readClaims`, `scripts/backlog.logic.mjs`), so
+    `ready` prints a bare `claimed`. #1047's was paused on 2026-10-30, for "the next run" to resume first (R928;
+    2026-10-29, *How to resume* step 1). Run 2026-12-05's files never name it, and PR #1071 has been still for
+    53 days. #470's PR #514 has a BLOCK, now conflicts, and has been still for 88. The two also hold two of
+    dormant mode's five places.
+  - No open issue covers it (searched `claim release closed`, `claim refs merged` and `paused claim stale`).
+    #203 and #156 name stale claims in passing, and both are unshaped.
+- **Cost if wrong:** two more lines at orient. A sweep could free a claim on an issue closed by mistake; it is
+  claimed again after reopening.
+- **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
+
+**Draft issue body** (`risk:1`)
+## Goal
+No claim outlives its work unseen.
+## Acceptance criteria
+- `ready` prints on stderr `claims on closed issues: #a, #b (release --closed)` when there are any, and
+  `idle claim: #n · PR #p · <intent> · <d> days` for a claim whose open PR has had no commit or comment, and the
+  issue no claim comment, for 7 days.
+- `node scripts/backlog.mjs release --closed --by <id>` deletes every claim ref on a closed issue, whoever holds
+  it, removes `in-progress`, and names each. It touches no claim on an open issue.
+- Tests in `scripts/backlog.logic.test.mjs`, red first, for both lines, for a claim that is neither, and for
+  the sweep's choice of refs.
+- `ha-next` §1 says an idle claim is resumed, handed off or closed before a new pick, and §5 that the
+  coordinator releases a builder's claim after the merge.
+## Verification command
+`pnpm exec vitest run --project node --maxWorkers=3 scripts/backlog.logic.test.mjs scripts/skills.logic.test.mjs`
+## Blocked by
+—
+
+### HRN-037 · `backlog.mjs claim` refuses while a retro or a process review is due, unless the claim says why
+- **Date:** 2026-12-22 · **Kind:** mechanise · **Retro run:** 2026-12-22
+- **Status:** proposed
+- **Evidence:**
+  - The rule: `ha-next` §1 dispatches a due retro and a due process review "before the first claim". Only the
+    printed line carries it.
+  - Passed a third time. Run 2026-12-05 made its first claim at 15:52Z (#1054) and 23 in all. Computed from
+    `main`, the retro had been due since #1077 merged on 2026-10-30, and the process review since 2026-11-05,
+    14 days after the 2026-10-22 cycle. Neither ran, no ruling says why, and the run's state file lists both as
+    owed at close.
+  - The first two were the judge run and the 90% run of 2026-10-22 (HRN-030).
+  - What it cost: this retro reads 43 merges over 54 days, and the process review is at 61 days against 14.
+  - HRN-030, still `proposed`, settles what counts as a close and the order between due lines. This entry
+    enforces whatever order stands and does not depend on it.
+- **Cost if wrong:** a short run under a tight usage line spends on a retro, or writes one reason. The owner's 5%
+  line on 2026-12-05 may have been such a reason; nobody wrote it down.
+- **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
+
+**Draft issue body** (`risk:1`)
+## Goal
+A due retro or process review is either dispatched or passed over with a written reason.
+## Acceptance criteria
+- `node scripts/backlog.mjs claim <n> …` exits 1, creating no ref, when the retro line reads `retro due:` or the
+  process review line `process review due:`, and prints the line. With `--despite-due "<reason>"` it goes ahead,
+  and the claim comment gains `Passed over: <line>, <reason>`.
+- A line that reads `unread` warns and does not refuse.
+- The retro and the review need no claim, so nothing blocks them. The flag is documented in the usage text and
+  in `ha-next` §1, including for a run whose retro is already dispatched.
+- Tests in `scripts/backlog.logic.test.mjs`, red first: each line due, neither due, unread, and the flag.
+## Verification command
+`pnpm exec vitest run --project node --maxWorkers=3 scripts/backlog.logic.test.mjs`
+## Blocked by
+—
+
+### HRN-038 · A red test that is itself wrong: let the builder correct it under three conditions, as practised, or hold to "stop and say so on the issue"
+- **Date:** 2026-12-22 · **Kind:** policy · **Retro run:** 2026-12-22
+- **Status:** proposed
+- **Review:** own
+- **Evidence:**
+  - The rule, `implementer-brief.md` § TDD step 3: "Test files do not change after red, except the correction of
+    a test-only issue's deliberate fault; if an assertion looks wrong, stop and say so on the issue."
+  - Broken twice in run 2026-12-05. #1105's `623687ef` corrected a red fixture that put an entry on line 9 where
+    the assertion reads line 10. #1107's `c49d3b4d` rewrote an expectation an earlier red had added, which the
+    builder found to be a false positive. Neither builder asked on the issue; both told the PR or its verifier.
+  - Both verifiers accepted it, giving the same reasons: the corrected test still fails before the
+    implementation, for the stated reason, and is no weaker (7443761726, 7444097300). `verifier-brief.md` has no
+    rule for it. The run's R12 accepted #1107's and names the risk: "a precedent for revising reds".
+  - Measured over the window: in four of 43 PRs a commit after the first one with tests touches a test file. In
+    #1045 and #1048 it only adds; only these two change an existing line of a red.
+- **Proposal:**
+  - **(a)** Write down the practice. A builder may correct a wrong red in its own `test:` commit, before the green
+    it guards, when the PR body says what was wrong, the corrected test fails without the implementation for the
+    stated reason, and it demands no less. The verifier runs it at that commit, and any other change to a red is
+    a **BLOCK**.
+  - **(b)** Keep the rule. The verifier BLOCKs a changed red whose issue has no comment about it.
+- **Cost if wrong:** with (a), a builder may bend a test to its code, and only the verifier's check stands in the
+  way. With (b), a one-line fixture slip costs a stop and a new dispatch. Left as it is, each verifier decides
+  alone.
+- **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
+
+### HRN-039 · An inbox review gets one pick in 24, so every waiting entry is past 14 days: give an overdue review a due line and the first slot
+- **Date:** 2026-12-22 · **Kind:** policy · **Retro run:** 2026-12-22
+- **Status:** proposed
+- **Evidence:**
+  - All 10 `proposed` entries are more than 14 days old, eight of them 60 days or more (numbers above).
+  - The rotation: a review issue is `project:upkeep`. `aux` is one slot in eight and takes `verify → upkeep →
+    bugs` in turn (`docs/portfolio.md` § *Pick rule*), so a full rotation reaches it once in 24 picks. A
+    `judge-review` issue goes first, by rule 0.
+  - Run 2026-12-05 made 23 claims and none was a review. It looked at them at close, when `run-reviews --check`
+    returned ERROR for Grok, and decided none, because a panel needs both reports (its R14).
+  - The 2026-10-29 run found the same check failing only while another Grok session ran (§3), and it decided 10
+    entries in one evening by launching reviews one after another.
+  - What waits on them: HRN-028 to HRN-030 were each borne out again in this window.
+- **Proposal:**
+  - **(a)** `ready` prints `inbox review due: #<n> (<d> days)` when an open review's oldest entry is over 14 days
+    old, and `ha-next` §1 starts the oldest before the first build claim, one at a time beside the builds. The
+    availability check runs at orient; if a seat fails, it is tried again at each later pick, and the record says
+    so if it never answers.
+  - **(b)** Move `inbox-review` issues into pick rule 0, after `judge-review`: all of them before any build.
+- **Cost if wrong:** with (a), one of the run's slots goes to a review (two reviewers and a panel) while builds
+  wait; under a small usage line that may be a large share of the run. With (b), seven reviews would come before
+  the next build. Left as it is, a finding waits two months and the next retro finds it again.
+- **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
+
+### HRN-040 · Quarterly prune: delete the per-PR Cursor second opinion and its daily ration
+- **Date:** 2026-12-22 · **Kind:** policy · **Retro run:** 2026-12-22
+- **Status:** proposed
+- **Evidence:**
+  - README § *How this process changes* path 4 asks this run for the first quarterly proposal.
+  - Unused: the lane's audit log has 14 rows, the last on 2026-09-21T09:52Z. 200 PRs have merged since
+    (measured: `node scripts/run-prs.mjs --from 2026-09-21T09:53Z --to 2026-12-22T17:11Z`), and five retros in a
+    row found no new row. README § *Budgets* still asks for one run per head on every `risk:1` or `risk:2` PR.
+  - Little shown for it: `model-tiering.md` records 0 of 2 real blockers caught, by a reviewer that cannot run
+    commands. No ruling or record in those windows reports missing it.
+  - Its cost: 1,240 lines under `scripts/` (`second-opinion*` 774, `lane-budget*` 466), two Budgets rows, most of
+    `cursor-lane.md`, half of `usage-rationing.md` and a verifier-brief input, all read by agents as live rules.
+  - **Not done:** path 4 wants the deletion tried on a branch, with the definition of done, before the proposal.
+    This role writes only this file, so the trial is the draft's first criterion.
+- **Cost if wrong:** the loop loses a ready-made non-Claude read of a PR. It comes back with a revert, and Grok
+  still reads every inbox and judge entry.
+- **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
+
+**Draft issue body** (`risk:1`)
+## Goal
+The per-PR Cursor second opinion is gone from the scripts and from every live instruction.
+## Acceptance criteria
+- `scripts/second-opinion*` and `scripts/lane-budget*` are deleted with their tests, and `pnpm run lint`,
+  `pnpm run test:run` and `pnpm run build` exit 0. If something else turns out to need them, stop and say so here.
+- README's two Cursor rows, `verifier-brief.md`'s input, `cursor-lane.md` §1, `docs/harness/cursor-usage.json` and
+  the Cursor half of `usage-rationing.md` go. What stays: how to read Claude's own meter, `cursor-lane.md` §2.1
+  (which `cloud-queue.md` cites) and the trial's result that `model-tiering.md` cites, moved there if its section
+  goes.
+- `git grep -il 'second.opinion'` lists only dated history, this inbox, the ledger, fixtures, and lines about the
+  cloud queue or `model-tiering.md`'s measurement.
+## Verification command
+`pnpm run lint && pnpm run test:run && pnpm run build && pnpm run lint:docs`
 ## Blocked by
 —
