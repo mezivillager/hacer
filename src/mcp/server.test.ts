@@ -22,7 +22,7 @@ afterAll(async () => {
   await mcp.close()
 })
 
-const call = (args: Record<string, string>) => mcp.client.callTool({ name: HDL_TOOL, arguments: args })
+const call = (args: Record<string, unknown>) => mcp.client.callTool({ name: HDL_TOOL, arguments: args })
 
 describe('hacer_hdl over an in-process client', () => {
   it('is the one tool, and it is read-only', async () => {
@@ -95,6 +95,49 @@ describe('hacer_hdl over an in-process client', () => {
   it('answers a call missing an argument with an error result, not a throw', async () => {
     const result = await call({ hdl: xor.hdl, tst: xor.tst })
     expect(result.isError).toBe(true)
+  })
+})
+
+describe('hacer_hdl takes parts', () => {
+  const MY_NOT = 'CHIP MyNot { IN in; OUT out; PARTS: Nand(a=in, b=in, out=out); }'
+  const xorOver = (part: string) => ({
+    ...xor,
+    hdl: `CHIP Xor { IN a, b; OUT out; PARTS: ${part}(in=a, out=na); ${part}(in=b, out=nb); And(a=a, b=nb, out=x); And(a=na, b=b, out=y); Or(a=x, b=y, out=out); }`,
+  })
+  const pass = { status: 'pass', chip: 'Xor', rows: { passed: 4, expected: 4 }, failure: null, error: null }
+
+  it('and passes Xor over a MyNot given in them, which it does not know without them', async () => {
+    const without = await call(xorOver('MyNot'))
+    expect(without.structuredContent).toMatchObject({ status: 'error', chip: 'Xor' })
+    expect((without.structuredContent as { error: string }).error).toContain('Unknown chip-part: "MyNot"')
+    expect((await call({ ...xorOver('MyNot'), parts: { MyNot: MY_NOT } })).structuredContent).toEqual(pass)
+  })
+
+  it.each([
+    ['holding another chip', MY_NOT.replace('MyNot', 'Foo'), /^parts\.MyNot: Wrong chip name: MyNot holds CHIP Foo$/],
+    ['that does not parse', 'CHIP MyNot {', /^parts\.MyNot:1:\d+: /],
+    ['that is empty', '', /^parts\.MyNot:1:\d+: /],
+  ])('and names a part %s as parts.MyNot', async (_, source, error) => {
+    const result = await call({ ...xorOver('MyNot'), parts: { MyNot: source } })
+    expect(result.structuredContent).toMatchObject({ status: 'error', chip: 'Xor', rows: null, error: expect.stringMatching(error) })
+  })
+
+  it('and its input schema refuses one that is not a string', async () => {
+    const result = await call({ ...xorOver('MyNot'), parts: { MyNot: 1 } })
+    expect(result.isError).toBe(true)
+    expect(JSON.stringify(result.content)).toContain('parts/MyNot must be string')
+  })
+
+  it('and does not use one named after a builtin', async () => {
+    const parts = { MyNot: MY_NOT, And: 'CHIP And { IN a, b; OUT out; PARTS: Nand(a=a, b=b, out=out); }', Or: 'not HDL' }
+    expect((await call({ ...xorOver('MyNot'), parts })).structuredContent).toEqual(pass)
+  })
+
+  it('and says what a part resolves to', async () => {
+    const [{ inputSchema }] = (await mcp.client.listTools()).tools
+    const { hdl, parts } = inputSchema.properties as Record<string, { description: string }>
+    expect(hdl.description).toContain('resolve to the Project 1 and 2 builtins, then to `parts`')
+    expect(parts.description).toContain('named after a builtin is not used')
   })
 })
 
