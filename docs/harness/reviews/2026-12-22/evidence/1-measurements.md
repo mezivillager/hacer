@@ -83,6 +83,6 @@ shape due: #151 · foundation · Tamper flag: protected paths, removed expect(),
 - **Claims:** `git ls-remote origin 'refs/heads/claim/*'` gives 25 refs; `gh issue view` on each gives 22 closed and 3 open.
 - **`pr-hygiene`:** `gh run list -w pr-hygiene.yml -L 400`: `startup_failure` 5 on 2026-12-03 and 23 on 2026-12-05, none on another day.
 - **Inboxes:** `node scripts/inbox.mjs list --json`: 89 entries, of which FID 6 and HRN 4 are `proposed`.
-- **Verifier models, by the `Verified on:` line:** 82 verdicts over 81 PRs: coordinator 27, Sonnet 23, Opus 25, 7 lines that name only "Claude".
+- **Verifier models, by the `Verified on:` line:** 82 verdicts over 81 PRs: coordinator 27, Sonnet 27, Opus 28. (Corrected by the coordinator after the verifier's block: this read Sonnet 23, Opus 25 and 7 that name only "Claude". No finding rests on it.)
 - **Random picks:** the first two bytes of `sha256("2026-12-22-review-1")`, each modulo 82, over the sorted PR numbers: #1044 and #1113.
 - **Tokens:** `Subagent tokens:` lines of the 2026-10-22, 10-23 and 10-29 records: 4,427,514 + 2,313,408 + 1,966,707 + 5,816,985 + 5,244,711.
