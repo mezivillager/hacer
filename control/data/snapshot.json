@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T18:02:46.528Z",
+  "generatedAt": "2026-12-22T18:08:17.996Z",
   "head": {
-    "sha": "c63de2b6e7fdace49644d78b028079af73d9cca1",
-    "date": "2026-12-22T21:01:42+03:00",
-    "subject": "chore(deps): bump pnpm/action-setup from 6.1.0 to 6.1.1"
+    "sha": "5bc2d257428de21cca91fe4fb62de8bcca3fae13",
+    "date": "2026-12-22T21:07:02+03:00",
+    "subject": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-22T18:02:46.528Z",
+      "fetchedAt": "2026-12-22T18:08:17.996Z",
       "status": "ok"
     }
   },
@@ -2392,22 +2392,6 @@
         ]
       },
       {
-        "number": 1120,
-        "title": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0",
-        "url": "https://github.com/mezivillager/hacer/pull/1120",
-        "author": "app/dependabot",
-        "labels": [
-          "dependencies",
-          "github_actions"
-        ],
-        "headRefName": "dependabot/github_actions/actions/setup-node-7.2.0",
-        "isDraft": false,
-        "createdAt": "2026-12-10T23:13:06Z",
-        "mergedAt": null,
-        "closes": [],
-        "verdicts": []
-      },
-      {
         "number": 1071,
         "title": "chore(pr-hygiene): read context lines and count only live expect( in the refactor rule",
         "url": "https://github.com/mezivillager/hacer/pull/1071",
@@ -2514,6 +2498,22 @@
         "isDraft": false,
         "createdAt": "2026-12-17T23:13:12Z",
         "mergedAt": "2026-12-22T17:56:45Z",
+        "closes": [],
+        "verdicts": []
+      },
+      {
+        "number": 1120,
+        "title": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0",
+        "url": "https://github.com/mezivillager/hacer/pull/1120",
+        "author": "app/dependabot",
+        "labels": [
+          "dependencies",
+          "github_actions"
+        ],
+        "headRefName": "dependabot/github_actions/actions/setup-node-7.2.0",
+        "isDraft": false,
+        "createdAt": "2026-12-10T23:13:06Z",
+        "mergedAt": "2026-12-22T18:07:03Z",
         "closes": [],
         "verdicts": []
       },
@@ -4041,40 +4041,13 @@
             "url": "https://github.com/mezivillager/hacer/pull/1015#issuecomment-6375000117"
           }
         ]
-      },
-      {
-        "number": 1013,
-        "title": "feat(layout): hold a previous drawing and never move a hinted node (N.4b)",
-        "url": "https://github.com/mezivillager/hacer/pull/1013",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "risk:1",
-          "project:foundation"
-        ],
-        "headRefName": "feat/940-layout-previous",
-        "isDraft": false,
-        "createdAt": "2026-10-23T20:51:22Z",
-        "mergedAt": "2026-10-23T21:05:33Z",
-        "closes": [
-          940
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Claude Opus 5.5 (claude-opus-5-5)",
-            "at": "2026-10-23T21:04:33Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1013#issuecomment-6374707963"
-          }
-        ]
       }
     ],
     "coverage": {
       "merged": 60,
-      "withVerdict": 56,
-      "withoutVerdict": 4,
-      "pass": 56,
+      "withVerdict": 55,
+      "withoutVerdict": 5,
+      "pass": 55,
       "block": 0,
       "belowTier": []
     }
@@ -6859,7 +6832,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-23",
-        "merges": 10
+        "merges": 9
       },
       {
         "date": "2026-10-24",
@@ -6883,15 +6856,15 @@
       },
       {
         "date": "2026-12-22",
-        "merges": 3
+        "merges": 4
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-12-08T18:02:46.528Z",
-      "merged": 6,
+      "since": "2026-12-08T18:08:17.996Z",
+      "merged": 7,
       "openToMergeHours": {
-        "median": 1458.3,
+        "median": 954.8,
         "p90": 1458.5
       },
       "blockedOnce": {
@@ -6906,7 +6879,7 @@
           "without": []
         },
         "nonCode": {
-          "merged": 6,
+          "merged": 7,
           "withVerdict": 0,
           "without": [
             999,
@@ -6914,6 +6887,7 @@
             1002,
             1082,
             1084,
+            1120,
             1121
           ]
         }
@@ -20695,11 +20669,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "c63de2b6e7fdace49644d78b028079af73d9cca1",
+        "sha": "5bc2d257428de21cca91fe4fb62de8bcca3fae13",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51130480344/job/157899574193",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51131657266/job/157903679244",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -20879,51 +20853,6 @@
         "conclusion": "SUCCESS",
         "completedAt": "2026-10-30T00:30:39Z",
         "url": "https://github.com/mezivillager/hacer/actions/runs/40979796300/job/123816707364",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
-        "verdict": "PASS",
-        "fields": {
-          "known": 68,
-          "new": 0
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1120,
-        "sha": "9b9ad2a12d00f1c38e407456ecb5dc258642b19b",
-        "check": "pr-hygiene",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-10T23:13:23Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/48670206815/job/149593931730",
-        "line": "HYGIENE: PASS reviewable=24 test=0 excluded=0 files=10 issue=skipped",
-        "verdict": "PASS",
-        "fields": {
-          "reviewable": 24,
-          "test": 0,
-          "excluded": 0,
-          "files": 10,
-          "issue": "skipped"
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1120,
-        "sha": "9b9ad2a12d00f1c38e407456ecb5dc258642b19b",
-        "check": "browser-qa",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-10T23:13:26Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/48670211831/job/149593948691",
-        "line": "BROWSER-QA: skipped (no critical paths)",
-        "verdict": "SKIPPED",
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1120,
-        "sha": "9b9ad2a12d00f1c38e407456ecb5dc258642b19b",
-        "check": "ci",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-10T23:15:54Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/48670211596/job/149593948577",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
