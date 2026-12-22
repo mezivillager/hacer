@@ -1,6 +1,6 @@
 import { Vector3, Euler } from 'three'
 import type { PinHelpers, Position, CircuitStore, GateInstance, BusComponent } from '../../types'
-import { computeChipLayout } from '@/components/scene/chipBodyLayout'
+import { computeChipLayout } from '@/core'
 import { computeBusPinLayout } from '@/components/scene/busBodyLayout'
 import { getBuiltinChipRegistry, getUserChipRegistry } from '@/core/chips/appRegistry'
 
