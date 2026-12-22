@@ -7,6 +7,7 @@ import type { TSTOutputColumn, TSTScript } from './types'
 import type { CmpFile } from './cmpParser'
 import { valueCell } from './formatColumnValue'
 import { headerCell } from './headerCell'
+import { TIME_COLUMN } from './tstParser'
 
 export interface RunTestOptions {
   registry: ChipRegistry
@@ -73,9 +74,6 @@ function pinWidths(chip: ChipDefinition, registry: ChipRegistry): Map<string, nu
   }
   return widths
 }
-
-/** The reference's clock column: any `output-list` may name it (Project 3 onward). */
-const TIME_COLUMN = 'time'
 
 /** Each bare output-list name at its pin's width, as the reference IDE sizes it once it holds the chip. */
 function resolveColumns(columns: readonly TSTOutputColumn[], widths: ReadonlyMap<string, number | undefined>): TSTOutputColumn[] {
@@ -173,11 +171,36 @@ function cmpWalk(script: TSTScript, resolve: (columns: readonly TSTOutputColumn[
   }
 }
 
+/** What each pin and wire of the active chip holds: a `set` writes one, an evaluation the outputs and wires. */
+function chipPins(registry: ChipRegistry, maxDepth: number | undefined) {
+  let pins: Record<string, number> = {}
+  /** The error that stopped it, or null. */
+  const evaluate = (chip: ChipDefinition): string | null => {
+    try {
+      Object.assign(pins, evaluateChip(chip, pins, registry, { maxDepth, onWires: (wires) => Object.assign(pins, wires) }))
+      return null
+    } catch (e) {
+      return e instanceof ChipCompileError ? e.refusals.join('; ') : e instanceof Error ? e.message : String(e)
+    }
+  }
+  return {
+    evaluate,
+    /** A fresh chip, as the reference's page loads one: every input 0, and evaluated. */
+    load(chip: ChipDefinition): string | null {
+      pins = Object.fromEntries(chip.inputs.map((pin) => [pin.name, 0]))
+      return evaluate(chip)
+    },
+    set(name: string, value: number): void {
+      pins[name] = value
+    },
+    /** `time` is the reference's clock, whatever the chip holds under that name; no command the parser takes moves it from 0. */
+    read: (name: string): number => (name === TIME_COLUMN ? 0 : (pins[name] ?? 0)),
+  }
+}
+
 export function runTest(script: TSTScript, options: RunTestOptions): TestResult {
   const { registry, maxDepth } = options
-  const inputs: Record<string, number> = {}
-  let lastOutputs: Record<string, number> = {}
-  let lastWires: Record<string, number> = {}
+  const pins = chipPins(registry, maxDepth)
   let activeChip: ChipDefinition | null = options.chip ?? null
   let outputList: TSTOutputColumn[] = []
   const cmpExplicit = options.cmpData !== undefined
@@ -211,14 +234,18 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
   const unknownPin = (chip: ChipDefinition, command: 'set' | 'output-list', pin: string, line: number | undefined): TestResult =>
     fail(`${line === undefined ? '' : `line ${line}: `}${command} names pin "${pin}", but chip ${chip.name} has no such pin`)
 
+  const unusable = activeChip === null ? null : pins.load(activeChip)
+  if (unusable !== null) return fail(unusable)
+
   for (const cmd of commandsRun(script)) {
     switch (cmd.type) {
       case 'load': {
         const name = stripExt(cmd.filename)
         const def = registry.get(name)
         if (!def) return fail(`Chip "${name}" not found`)
-        if (def !== activeChip) lastWires = {}
         activeChip = def
+        const refused = pins.load(def)
+        if (refused !== null) return fail(refused)
         break
       }
       case 'compare-to': {
@@ -244,24 +271,17 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
       }
       case 'set':
         if (activeChip && !hasPin(activeChip, cmd.pin)) return unknownPin(activeChip, 'set', cmd.pin, cmd.line)
-        inputs[cmd.pin] = cmd.value
-        delete lastWires[cmd.pin]
+        pins.set(cmd.pin, cmd.value)
         break
-      case 'eval':
+      case 'eval': {
         if (!activeChip) return fail('eval before a chip was loaded')
-        try {
-          lastOutputs = evaluateChip(activeChip, inputs, registry, { maxDepth, onWires: (wires) => { lastWires = wires } })
-        } catch (e) {
-          return fail(e instanceof ChipCompileError ? e.refusals.join('; ') : e instanceof Error ? e.message : String(e))
-        }
+        const refused = pins.evaluate(activeChip)
+        if (refused !== null) return fail(refused)
         break
+      }
       case 'output': {
         const values: Record<string, number> = {}
-        for (const { name } of outputList) {
-          // The reference reads its clock for `time`, whatever the chip holds under that name.
-          const wire = name === TIME_COLUMN ? undefined : lastWires[name]
-          values[name] = lastOutputs[name] ?? wire ?? inputs[name] ?? 0
-        }
+        for (const { name } of outputList) values[name] = pins.read(name)
         outputRows.push({ values })
         const grade = walk.row(values, outputList, outputRows.length)
         if (grade !== null) return graded(grade)
