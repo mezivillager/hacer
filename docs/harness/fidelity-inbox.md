@@ -846,14 +846,14 @@ Rule 4 states which reference grader HACER's part lookup follows, and that a use
 ### FID-041 · ADR-0020 §1.11 records that a bare `output-list` name takes its pin's width, as the web IDE does, and not the book's `%B1.1.1`
 - **Date:** 2026-12-22 · **Target epic:** #139 spine
 - **Status:** proposed
-- **Why:** #1090 gave a bare name the width of its pin. That matches the web IDE (`../web-ide/simulator/src/test/tst.ts:69-71`). The book's Appendix B (p. 4) and the Java tools (`Script.java:257-260`, read from a mirror, not run) default to `%B1.1.1`. The official `conformance/vectors/02/ALU.tst` decides it for the pin's width: its bare `out` is 16 bits, and the `.cmp` beside it prints 16 digits. No ADR records the choice, or that the book's default loses.
+- **Why:** #1090 gave a bare name the width of its pin. That matches the web IDE (`../web-ide/simulator/src/test/tst.ts:69-71`). The book's Appendix B (p. 4) and the Java tools (`Script.java:257-260`, read from a mirror, not run) default to `%B1.1.1`. The vendored `conformance/vectors/02/ALU.tst` decides it for the pin's width: its bare `out` is 16 bits, and the `.cmp` beside it prints 16 digits. No ADR records the choice, or that the book's default loses.
 - **Review note:** the fidelity verdict on merged PR #1090 (issuecomment-7963615988)
 
 **Draft issue body**
 ## Goal
 The width of a bare `output-list` name is a recorded choice with its sources, not a side effect of #1090.
 ## Acceptance criteria
-- ADR-0020 §1.11 rule 5 has a bullet that names the choice, the web IDE's line, Appendix B p. 4 and `Script.java:257-260`, the official ALU vector, and the tests of #599 and #1055 that pin it.
+- ADR-0020 §1.11 rule 5 has a bullet that names the choice, the web IDE's line, Appendix B p. 4 and `Script.java:257-260`, the vendored ALU vector, and the tests of #599 and #1055 that pin it.
 ## Verification command
 `pnpm run lint:docs`
 ## Blocked by
