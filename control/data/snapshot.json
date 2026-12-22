@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T19:36:47.758Z",
+  "generatedAt": "2026-12-22T20:11:57.096Z",
   "head": {
-    "sha": "282791da0e524ed8aed9616c063676322ecf584a",
-    "date": "2026-12-22T22:35:36+03:00",
-    "subject": "chore(deps): bump React to 19.3.1, @react-three/fiber to 9.8.2 and radix-ui to 1.9.1"
+    "sha": "00409535fe163ca4e1f95711cc432c7da5d84348",
+    "date": "2026-12-22T23:10:51+03:00",
+    "subject": "fix(testing): an output column naming a wire between parts prints its value (#620)"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-22T19:36:47.758Z",
+      "fetchedAt": "2026-12-22T20:11:57.096Z",
       "status": "ok"
     }
   },
@@ -81,16 +81,13 @@
         "slug": "foundation",
         "epicNumber": 318,
         "open": 18,
-        "ready": 1,
-        "inProgress": 0,
+        "ready": 0,
+        "inProgress": 1,
         "needsHuman": 0,
         "staleClaims": [],
         "agentReady": 2,
         "filedElsewhere": [],
-        "next": {
-          "number": 184,
-          "title": "Pin geometry moves into `src/core/layout`: `computeChipLayout` and the terminal pin offset, one source for the 3D body and for `route`"
-        },
+        "next": null,
         "title": "Foundation audit: is the codebase structured for the autonomous loop? Measured audit, prioritized refactorings, fitness functions",
         "subIssues": {
           "completed": 32,
@@ -103,7 +100,7 @@
         "lane": "process",
         "slug": "harness",
         "epicNumber": 138,
-        "open": 21,
+        "open": 22,
         "ready": 1,
         "inProgress": 3,
         "needsHuman": 3,
@@ -219,10 +216,10 @@
         "epicNumber": 139,
         "open": 20,
         "ready": 0,
-        "inProgress": 2,
+        "inProgress": 1,
         "needsHuman": 0,
         "staleClaims": [],
-        "agentReady": 4,
+        "agentReady": 3,
         "filedElsewhere": [],
         "next": null,
         "title": "Epic: spine — nand2tetris alignment 0.5 → 0.7",
@@ -405,11 +402,6 @@
     ],
     "next": [
       {
-        "number": 184,
-        "title": "Pin geometry moves into `src/core/layout`: `computeChipLayout` and the terminal pin offset, one source for the 3D body and for `route`",
-        "project": "foundation"
-      },
-      {
         "number": 939,
         "title": "Inbox review: HRN-027, HRN-028, HRN-029, HRN-030 · a batch of 4 harness entries",
         "project": "upkeep"
@@ -453,6 +445,7 @@
     "dormant": {
       "dormant": false,
       "agentPrs": [
+        1143,
         1139,
         1132,
         514
@@ -461,24 +454,6 @@
   },
   "tasks": {
     "items": [
-      {
-        "number": 184,
-        "title": "Pin geometry moves into `src/core/layout`: `computeChipLayout` and the terminal pin offset, one source for the 3D body and for `route`",
-        "labels": [
-          "project:core",
-          "agent-ready",
-          "risk:1",
-          "project:foundation"
-        ],
-        "blocking": [
-          380
-        ],
-        "project": "foundation",
-        "rank": 1,
-        "lane": "feature",
-        "pickable": true,
-        "reason": null
-      },
       {
         "number": 939,
         "title": "Inbox review: HRN-027, HRN-028, HRN-029, HRN-030 · a batch of 4 harness entries",
@@ -788,6 +763,25 @@
         "lane": "enabler",
         "pickable": false,
         "reason": "unshaped"
+      },
+      {
+        "number": 184,
+        "title": "Pin geometry moves into `src/core/layout`: `computeChipLayout` and the terminal pin offset, one source for the 3D body and for `route`",
+        "labels": [
+          "project:core",
+          "agent-ready",
+          "in-progress",
+          "risk:1",
+          "project:foundation"
+        ],
+        "blocking": [
+          380
+        ],
+        "project": "foundation",
+        "rank": 1,
+        "lane": "feature",
+        "pickable": false,
+        "reason": "claimed"
       },
       {
         "number": 194,
@@ -1793,24 +1787,6 @@
         "reason": "unshaped"
       },
       {
-        "number": 620,
-        "title": ".tst engine: an output-list column naming an internal HDL wire prints 0 instead of its value",
-        "labels": [
-          "bug",
-          "project:spine",
-          "agent-ready",
-          "in-progress",
-          "risk:1",
-          "sev:high"
-        ],
-        "blocking": [],
-        "project": "spine",
-        "rank": 7,
-        "lane": "feature",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 677,
         "title": "Standing rules: one file the orient step reads; rulings are decisions only",
         "labels": [
@@ -2192,29 +2168,39 @@
         "lane": "feature",
         "pickable": false,
         "reason": "unshaped"
+      },
+      {
+        "number": 1140,
+        "title": "pre-commit: a commit that changes only docs skips the full typecheck",
+        "labels": [
+          "project:harness",
+          "risk:0"
+        ],
+        "blocking": [],
+        "project": "harness",
+        "rank": 2,
+        "lane": "process",
+        "pickable": false,
+        "reason": "unshaped"
+      },
+      {
+        "number": 1141,
+        "title": "Test engine: a `time` column prints the chip's pin or the last `set` value, where the web IDE prints the clock",
+        "labels": [
+          "bug",
+          "project:spine",
+          "risk:1",
+          "fidelity"
+        ],
+        "blocking": [],
+        "project": "spine",
+        "rank": 7,
+        "lane": "feature",
+        "pickable": false,
+        "reason": "unshaped"
       }
     ],
     "byProject": {
-      "foundation": [
-        184,
-        325,
-        380,
-        381,
-        382,
-        383,
-        384,
-        385,
-        386,
-        389,
-        395,
-        400,
-        462,
-        506,
-        719,
-        722,
-        728,
-        742
-      ],
       "upkeep": [
         939,
         945,
@@ -2247,7 +2233,8 @@
         1037,
         1109,
         1134,
-        1135
+        1135,
+        1140
       ],
       "spine": [
         165,
@@ -2262,14 +2249,14 @@
         177,
         235,
         236,
-        620,
         1089,
         1092,
         1104,
         1123,
         1124,
         1125,
-        1137
+        1137,
+        1141
       ],
       "core": [
         179,
@@ -2278,6 +2265,26 @@
         401,
         405,
         452
+      ],
+      "foundation": [
+        184,
+        325,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        389,
+        395,
+        400,
+        462,
+        506,
+        719,
+        722,
+        728,
+        742
       ],
       "verify": [
         194,
@@ -2345,6 +2352,24 @@
   "prs": {
     "open": [
       {
+        "number": 1143,
+        "title": "refactor(core): move pin geometry into src/core/layout",
+        "url": "https://github.com/mezivillager/hacer/pull/1143",
+        "author": "mezivillager",
+        "labels": [
+          "project:core",
+          "risk:1"
+        ],
+        "headRefName": "refactor/184-pin-geometry",
+        "isDraft": false,
+        "createdAt": "2026-12-22T20:04:01Z",
+        "mergedAt": null,
+        "closes": [
+          184
+        ],
+        "verdicts": []
+      },
+      {
         "number": 1139,
         "title": "docs(harness): the 2026-12-22 process review consolidated",
         "url": "https://github.com/mezivillager/hacer/pull/1139",
@@ -2358,7 +2383,15 @@
         "createdAt": "2026-12-22T19:30:29Z",
         "mergedAt": null,
         "closes": [],
-        "verdicts": []
+        "verdicts": [
+          {
+            "verdict": "BLOCK",
+            "round": 1,
+            "model": "Sonnet 5.6 (claude-sonnet-5-6)",
+            "at": "2026-12-22T19:41:21Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1139#issuecomment-7965076336"
+          }
+        ]
       },
       {
         "number": 1132,
@@ -2453,6 +2486,32 @@
       }
     ],
     "merged": [
+      {
+        "number": 1142,
+        "title": "fix(testing): an output column naming a wire between parts prints its value (#620)",
+        "url": "https://github.com/mezivillager/hacer/pull/1142",
+        "author": "mezivillager",
+        "labels": [
+          "project:spine",
+          "risk:1"
+        ],
+        "headRefName": "fix/620-internal-wire-column",
+        "isDraft": false,
+        "createdAt": "2026-12-22T19:46:31Z",
+        "mergedAt": "2026-12-22T20:10:52Z",
+        "closes": [
+          620
+        ],
+        "verdicts": [
+          {
+            "verdict": "PASS",
+            "round": 1,
+            "model": "Claude Opus 5.6 (claude-opus-5-6)",
+            "at": "2026-12-22T19:54:55Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1142#issuecomment-7965498014"
+          }
+        ]
+      },
       {
         "number": 1136,
         "title": "chore(deps): bump React to 19.3.1, @react-three/fiber to 9.8.2 and radix-ui to 1.9.1",
@@ -4002,33 +4061,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/1028#issuecomment-6376997818"
           }
         ]
-      },
-      {
-        "number": 1027,
-        "title": "feat(core): Project 2 slice 1, HalfAdder, FullAdder and Add16 on the grading path",
-        "url": "https://github.com/mezivillager/hacer/pull/1027",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "project:spine",
-          "risk:1"
-        ],
-        "headRefName": "feat/984-project2-adders",
-        "isDraft": false,
-        "createdAt": "2026-10-23T22:49:04Z",
-        "mergedAt": "2026-10-23T23:03:50Z",
-        "closes": [
-          984
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Opus 5.5 (claude-opus-5-5)",
-            "at": "2026-10-23T23:02:52Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1027#issuecomment-6376457816"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4540,6 +4572,32 @@
         }
       },
       {
+        "number": 184,
+        "ref": "refs/heads/claim/184",
+        "sha": "282791da0e524ed8aed9616c063676322ecf584a",
+        "state": "OPEN",
+        "title": "Pin geometry moves into `src/core/layout`: `computeChipLayout` and the terminal pin offset, one source for the 3D body and for `route`",
+        "url": "https://github.com/mezivillager/hacer/issues/184",
+        "labels": [
+          "project:core",
+          "agent-ready",
+          "in-progress",
+          "risk:1",
+          "project:foundation"
+        ],
+        "onClosedIssue": false,
+        "claim": {
+          "claimedBy": "claude-local",
+          "intent": "building",
+          "session": "hacer-loop-2026-12-22",
+          "branch": "refactor/184-pin-geometry",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-22T19:41:42Z",
+          "url": "https://github.com/mezivillager/hacer/issues/184#issuecomment-7965087971"
+        }
+      },
+      {
         "number": 257,
         "ref": "refs/heads/claim/257",
         "sha": "76a30a99126bf80ebb7bdcc7e66cbf0bc4c5b87e",
@@ -4593,7 +4651,7 @@
         "number": 620,
         "ref": "refs/heads/claim/620",
         "sha": "66f0107cbf82d26872ae8815163602110b7adcb6",
-        "state": "OPEN",
+        "state": "CLOSED",
         "title": ".tst engine: an output-list column naming an internal HDL wire prints 0 instead of its value",
         "url": "https://github.com/mezivillager/hacer/issues/620",
         "labels": [
@@ -4604,7 +4662,7 @@
           "risk:1",
           "sev:high"
         ],
-        "onClosedIssue": false,
+        "onClosedIssue": true,
         "claim": {
           "claimedBy": "claude-local",
           "intent": "building",
@@ -4773,7 +4831,7 @@
         }
       }
     ],
-    "onClosedIssues": 22
+    "onClosedIssues": 23
   },
   "cloudLane": {
     "items": [
@@ -6929,7 +6987,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-23",
-        "merges": 2
+        "merges": 1
       },
       {
         "date": "2026-10-24",
@@ -6953,20 +7011,20 @@
       },
       {
         "date": "2026-12-22",
-        "merges": 11
+        "merges": 12
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-12-08T19:36:47.758Z",
-      "merged": 14,
+      "since": "2026-12-08T20:11:57.096Z",
+      "merged": 15,
       "openToMergeHours": {
-        "median": 114.7,
+        "median": 1.6,
         "p90": 1458.4
       },
       "blockedOnce": {
         "count": 6,
-        "of": 7,
+        "of": 8,
         "prs": [
           1122,
           1126,
@@ -6978,8 +7036,8 @@
       },
       "coverage": {
         "code": {
-          "merged": 1,
-          "withVerdict": 1,
+          "merged": 2,
+          "withVerdict": 2,
           "without": []
         },
         "nonCode": {
@@ -20779,11 +20837,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "282791da0e524ed8aed9616c063676322ecf584a",
+        "sha": "00409535fe163ca4e1f95711cc432c7da5d84348",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51150793228/job/157970433589",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51158233277/job/157996330297",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -20927,16 +20985,16 @@
       },
       {
         "pr": 1132,
-        "sha": "388c5de28adb87f7623a0277db348fc77184a639",
+        "sha": "ed8df1af610de33bc9de70c89dbef21f6aff0183",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:22:07Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51147834259/job/157960107175",
-        "line": "HYGIENE: WARN reviewable=202 test=144 excluded=0 files=10 issue=#1123 linked=fixes",
-        "verdict": "WARN",
+        "completedAt": "2026-12-22T20:01:00Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51156047138/job/157988762259",
+        "line": "HYGIENE: PASS reviewable=192 test=161 excluded=0 files=10 issue=#1123 linked=fixes",
+        "verdict": "PASS",
         "fields": {
-          "reviewable": 202,
-          "test": 144,
+          "reviewable": 192,
+          "test": 161,
           "excluded": 0,
           "files": 10,
           "issue": "#1123",
@@ -20946,11 +21004,11 @@
       },
       {
         "pr": 1132,
-        "sha": "388c5de28adb87f7623a0277db348fc77184a639",
+        "sha": "ed8df1af610de33bc9de70c89dbef21f6aff0183",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:22:08Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51147834089/job/157960106770",
+        "completedAt": "2026-12-22T20:00:59Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51156046917/job/157988762183",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -20958,11 +21016,11 @@
       },
       {
         "pr": 1132,
-        "sha": "388c5de28adb87f7623a0277db348fc77184a639",
+        "sha": "ed8df1af610de33bc9de70c89dbef21f6aff0183",
         "check": "ci",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:24:17Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51147603626/job/157959319739",
+        "completedAt": "2026-12-22T20:04:08Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51156038187/job/157988727313",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
@@ -20973,18 +21031,18 @@
       },
       {
         "pr": 1139,
-        "sha": "45d4bd99b71b81fca38557d0e65d9afc2c8afbce",
+        "sha": "e8d216789fa9262036fc854fd198f171be09fb00",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:30:49Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51149683311/job/157966614005",
-        "line": "HYGIENE: WARN reviewable=211 test=0 excluded=0 files=6 issue=#138 linked=part-of",
-        "verdict": "WARN",
+        "completedAt": "2026-12-22T19:48:09Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51153333321/job/157979336117",
+        "line": "HYGIENE: PASS reviewable=200 test=0 excluded=0 files=7 issue=#138 linked=part-of",
+        "verdict": "PASS",
         "fields": {
-          "reviewable": 211,
+          "reviewable": 200,
           "test": 0,
           "excluded": 0,
-          "files": 6,
+          "files": 7,
           "issue": "#138",
           "linked": "part-of"
         },
@@ -20992,11 +21050,11 @@
       },
       {
         "pr": 1139,
-        "sha": "45d4bd99b71b81fca38557d0e65d9afc2c8afbce",
+        "sha": "e8d216789fa9262036fc854fd198f171be09fb00",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:30:54Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51149682450/job/157966612707",
+        "completedAt": "2026-12-22T19:48:09Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51153337117/job/157979354112",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -21004,15 +21062,68 @@
       },
       {
         "pr": 1139,
-        "sha": "45d4bd99b71b81fca38557d0e65d9afc2c8afbce",
+        "sha": "e8d216789fa9262036fc854fd198f171be09fb00",
         "check": "ci",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:33:33Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51149677950/job/157966593712",
+        "completedAt": "2026-12-22T19:50:45Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51153336986/job/157979351277",
         "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
           "known": 68,
+          "new": 0
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1143,
+        "sha": "b61adfda96634304dd50f4dae54bac7588967142",
+        "check": "pr-hygiene",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T20:04:25Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51156764524/job/157991244283",
+        "line": "HYGIENE: PASS reviewable=42 test=15 excluded=70 files=11 issue=#184 linked=fixes ratchet=shrank",
+        "verdict": "PASS",
+        "fields": {
+          "reviewable": 42,
+          "test": 15,
+          "excluded": 70,
+          "files": 11,
+          "issue": "#184",
+          "linked": "fixes",
+          "ratchet": "shrank"
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1143,
+        "sha": "b61adfda96634304dd50f4dae54bac7588967142",
+        "check": "browser-qa",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T20:09:21Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51156763523/job/157991242322",
+        "line": "BROWSER-QA: PASS suites=store passed=107 failed=0 flaky=0 skipped=0",
+        "verdict": "PASS",
+        "fields": {
+          "suites": "store",
+          "passed": 107,
+          "failed": 0,
+          "flaky": 0,
+          "skipped": 0
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1143,
+        "sha": "b61adfda96634304dd50f4dae54bac7588967142",
+        "check": "ci",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T20:07:06Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51156759405/job/157991229212",
+        "line": "LAYER-RATCHET: 64 known violations (34 production edges · 23 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
+        "verdict": "PASS",
+        "fields": {
+          "known": 64,
           "new": 0
         },
         "disagrees": false
