@@ -88,6 +88,7 @@ src/
 │   │   └── builtins/ # project01.ts — the 16 Project 1 builtins (definition + evaluate + test)
 │   ├── hdl/          # HACK HDL parser + compiler, Project 1 HDL sources/fixtures
 │   ├── layout/       # layout (spec document → placements), chipBody.ts — a chip's body and pin positions
+│   ├── route/        # route (placed spec document → each net's wires, or why it has none)
 │   ├── serialization/ # Circuit document save/load format (wired via persistenceActions)
 │   └── testing/      # .tst/.cmp parsers, test engine, implementation sources
 ├── lib/              # notify (Sonner-backed), utils (cn helper), demoTour, performanceModeStorage, chipCompletionStorage

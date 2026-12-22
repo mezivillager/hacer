@@ -1187,8 +1187,10 @@ Consequences of the change, each stated:
   rasterise-and-judge experiment, now at much lower stakes because it compares a good drawing against
   a better one rather than deciding the default.
 
-**`route(doc, placements) → RoutedNets` — total, one pass, canonical net order, no shared mutable
-occupancy state. Channel routing, not search.**
+**`route(doc, placements, chips) → RoutedNet[]` — total, one pass, canonical net order, no shared
+mutable occupancy state. Channel routing, not search.** `chips` is the chip registry: `Placements`
+holds one centre per node and the document holds chip names, so only the registry can say where a
+part's pins are.
 
 **`route` is total: every net in the document receives a non-empty path whose endpoints are the
 declared pins, or a failure named against that net's id.** *This is the review's C3 and it is
@@ -1208,9 +1210,26 @@ wording leaves is the escape clause, and it is closed here: **a named failure is
 attached to that net id, carried by `describeScene` and drawn (1.1). It can never be a silent
 absence** — which is the precise failure mode B-003 was.
 
-Layer-channel orthogonal routing gives each net a lane whose index is its position in the canonical
-net order *restricted to that channel*; no net's path depends on any other net's path. Measured
-against sequential grid BFS on the same 16 placements and 22 nets:
+**Two of the reasons are not failures.** A literal has no pin, so its net is `constant`; an output
+nobody reads has nowhere to go, so its net is `no-sink`. Both are legal and are named beside
+`no-driver` and `unknown-pin`, so that no net is absent without saying why. One legal net is still
+called `no-driver`: a read of some bits of a signal that another net drives whole, which has a null
+driver in the document ([#1144](https://github.com/mezivillager/hacer/issues/1144)).
+
+**A lane belongs to a pin, not to a net** (amended 2026-12-22,
+[#380](https://github.com/mezivillager/hacer/issues/380)). Layer-channel orthogonal routing gives
+every pin a lane in the channel beside it, and every driver pin a track between two rows, each
+computed from that pin's own lattice cell and nothing else. No net's path depends on any other net.
+The first version of this section gave a *net* the lane of its position in the canonical net order
+restricted to the channel. That separates the runs along a channel but not the stubs at the two pins'
+levels: rebuilt over `layout`'s placements, it drew different sources on one track, away from any
+common sink pin, on 9 of the 20 Project 1 and 2 chips. Lanes by pin do so on none, and adding a part
+re-routes none of the nets whose definition and ends stay the same. The price is wire length: 33%
+more on `Mux`, 10% more on `ALU`.
+
+Channel routing measured against sequential grid BFS on the same 16 placements and 22 nets. This is
+one chip, `Parity5`, with 1-bit nets, no chip terminals and a lane per net, so it settles channel
+against search and says nothing about buses or fan-in to one pin:
 
 | | channel | grid BFS |
 |---|---|---|
@@ -1483,8 +1502,8 @@ orthogonal-visibility-graph router with A\* and nudging was designed for *intera
 its own caveat reads "budget the visibility-graph pass for real-time drag". With no drag, that
 constraint is gone, and Stages 2–4 are cancelled. Stage 1 shipped and its ideas survive inside
 channel routing. What is kept is ADR-0007's core finding — uniform-grid maze running collapses dense
-pins onto one grid line — which channel routing avoids by construction, because a lane is a net's
-position in the canonical order restricted to one channel.
+pins onto one grid line — which channel routing avoids by construction, because every pin has a lane
+of its own (§2).
 
 **ADR-0008 (scene-graph routing testing layer) — amended, not superseded.** The layer stays, the
 `@react-three/test-renderer` suite is kept and re-pointed at the new renderer, and the overlap oracle
@@ -1499,13 +1518,16 @@ circuit. Its seven assertions become properties:
 | 3 | dense chips reach distinct pins | property of `route` — lane disjointness |
 | 4 | transit separation | property of `route` — lane disjointness |
 | 5 | CASE1 off-backbone | property of `route` — lane disjointness |
-| 6 | node-drag re-route | **does not survive read-only** *as a drag*. Two properties replace it, and both are needed: **`route` is total** (§2 — every net gets a non-empty path between its declared pins, or a named, rendered failure), which carries B-003's no-orphan force over every spec edit rather than only over `updateInputNodePosition`; **and** *"a spec edit re-routes only the nets that changed"*, measured at 2 of 22. The draft kept only the second, which a net re-routing to nothing satisfies |
+| 6 | node-drag re-route | **does not survive read-only** *as a drag*. Two properties replace it, and both are needed: **`route` is total** (§2 — every net gets a non-empty path between its declared pins, or a named, rendered failure), which carries B-003's no-orphan force over every spec edit rather than only over `updateInputNodePosition`; **and** *"a spec edit re-routes only the nets that changed"*, measured at 0 of 9,702 untouched nets over 371 one-part additions. The draft kept only the second, which a net re-routing to nothing satisfies |
 | 7 | broad overlap sweep | property of `route` |
 
-3, 4, 5 and 7 collapse into one invariant — *no two nets with different sources share a collinear
-track* — which channel routing satisfies by construction rather than by test. ADR-0008's stated
-limitation that "the oracle assumes junction-free test circuits" **dissolves**: there are no
-junctions.
+3, 4, 5 and 7 collapse into one invariant — *two segments share a track only when they belong to the
+same pin's trunk* — which §2's lanes by pin are built to give. A property test holds it on the 20
+chips and on generated documents whose parts have at most five pins a side; `layout` spaces rows
+evenly, so taller neighbours can bring two pins to one level. It is worded by trunk and not by source
+because sixteen parts drive the one `out` of `And16`, and any drawing joins them where they reach that
+pin. ADR-0008's stated limitation that "the oracle assumes junction-free test circuits" **dissolves**:
+there are no junctions.
 
 **ADR-0009 (bus components as an entity; `'bus'` WireEndpoint) — superseded in the document, kept in
 the projection.** `BusComponent` and `WireEndpointType: 'bus'` leave the spec (1.2). Two things it
