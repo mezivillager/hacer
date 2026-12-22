@@ -5,6 +5,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { runCli } from '@/cli/runCli'
 import { project1DependencyOrder, project1HdlSources, project2HdlSources } from '@/core'
 import { testChip, type TestReport } from '@/core/testing/testChip'
+import { userPartsScenarios } from '@/scenarios/userParts'
 import {
   compareOutputs,
   describeVerdict,
@@ -12,6 +13,7 @@ import {
   exceptionFor,
   formatDisagreement,
   GRADING_EXCEPTIONS,
+  hacerGrade,
   loadReference,
   type Grader,
   type ReferenceSimulator,
@@ -176,11 +178,13 @@ describe("HACER's grading beside the reference's", () => {
     expect(describeVerdict(verdict)).toBe('MISGRADED Not.tst on Not.hdl: the reference fails; HACER passes')
   })
 
-  it('hands the grader the vector as its three files', async () => {
+  it('hands the grader the vector as its three files, and its parts by name', async () => {
     hacerPrints(PASSING)
     const grade = vi.fn(graded({ status: 'pass' }))
-    expect(await differential(reference, not, grade)).toEqual({ script: 'Not', status: 'agree' })
-    expect(grade).toHaveBeenCalledWith({ path: 'Not.hdl', source: not.hdl }, { path: 'Not.tst', source: not.tst }, { path: 'Not.cmp', source: not.cmp })
+    expect(await differential(reference, { ...not, parts: { MyNot: 'its hdl' } }, grade)).toEqual({ script: 'Not', status: 'agree' })
+    expect(grade).toHaveBeenCalledWith({ path: 'Not.hdl', source: not.hdl }, { path: 'Not.tst', source: not.tst }, { path: 'Not.cmp', source: not.cmp }, expect.any(Function))
+    const partSource = grade.mock.lastCall?.[3]
+    expect([partSource?.('MyNot'), partSource?.('constructor')]).toEqual([{ path: 'MyNot.hdl', source: 'its hdl' }, null])
   })
 
   it('keeps an exception to its script, its HDL and the result it records', async () => {
@@ -290,6 +294,36 @@ describe('a wire between parts, beside the reference simulator (#620)', () => {
 
   it('a .cmp that says 0000 for the 4-bit wire is rejected by both', async () => {
     expect(await differential(reference, { ...C4, cmp: '|inner |\n| 0000 |\n' })).toEqual({ script: 'C', status: 'rejected' })
+  })
+})
+
+describe("a chip built from the user's own chips, beside the reference simulator (#1124)", () => {
+  const [{ chip, hdl, tst, cmp, parts }] = userPartsScenarios()
+  const over = (myNot: Record<string, string>): Vector => ({ script: chip, chip, hdl, tst, cmp, parts: { ...parts, ...myNot } })
+  let reference: ReferenceSimulator
+  beforeAll(async () => {
+    reference = await loadReference(referenceDir)
+  })
+
+  it('user-parts/Xor: both engines write the same .out, and it is the official .cmp', async () => {
+    expect(describeVerdict(await differential(reference, over({})))).toBe('AGREE Xor')
+  })
+
+  it('user-parts/Xor over a wrong MyNot is rejected by both', async () => {
+    const wrong = over({ MyNot: 'CHIP MyNot { IN in; OUT out; PARTS: And(a=in, b=in, out=out); }' })
+    expect(await differential(reference, wrong)).toEqual({ script: 'Xor', status: 'rejected' })
+  })
+
+  it.each([
+    ['reads its own OUT', 'CHIP MyNot { IN in; OUT out, o; PARTS: Not(in=in, out=out); Not(in=out, out=o); }', 'Cannot use output pin as input'],
+    ['has _ in a name', 'CHIP MyNot { IN in; OUT out; PARTS: Not(in=in, out=t_1); Not(in=t_1, out=t2); Not(in=t2, out=out); }', 'Name "t_1" contains "_"'],
+    ['is BUILTIN Not', 'CHIP MyNot { IN in; OUT out; BUILTIN Not; }', 'BUILTIN Not in MyNot'],
+  ])('the reference refuses each part file HACER refuses: a MyNot that %s', async (_, myNot, cause) => {
+    const refused = over({ MyNot: myNot })
+    // The reference names a part it cannot build and one it cannot find alike, so the control shows it reads the files.
+    expect(await reference.run(hdl, tst, parts)).toHaveProperty('out')
+    expect(await reference.run(hdl, tst, refused.parts)).toEqual({ error: expect.stringContaining('MyNot') })
+    expect(hacerGrade(testChip, refused)).toEqual({ status: 'error', error: expect.stringContaining(cause) })
   })
 })
 
