@@ -40,7 +40,7 @@ dies is started again: no decision is made on one report.
 
 Only the owner adds a model, and only for the entry it was named for (R932). Its review is a third
 report, always read-only, through `run-reviews`, the `multi-review` skill's launcher. The launcher
-reviews a commit, so make one that sets the status, one line per entry for a batch; it is never pushed:
+reviews a commit, so make one that sets the status, for a batch only the entries it was named for; it is never pushed:
 
 ```bash
 bash scripts/wt-new chore/inbox-<id>      # → ../hacer-wt-inbox-<id>, from a fresh origin/main
