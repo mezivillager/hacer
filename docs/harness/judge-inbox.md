@@ -489,3 +489,42 @@ reused.
 - **Cost of delay:** `hacer test`, `testChip` and `hacer_hdl` fail or error a correct chip on a learner's `.cmp` that is the reference's own .out in five shapes, and pass a `.cmp` the reference fails when only its padding differs; nothing vendored that runs reaches it and nothing is blocked. From 2026-10-29T22:42Z for the report; the guess in `parseCellValue` is older (its date is not measured). The Project 3 vectors cannot be trusted as an oracle once #207 runs them.
 - **Cost if wrong:** One `risk:1` builder and verifier, about 311k tokens (inferred, as in JDG-012), and a fidelity review (not measured). A text compare could turn a hand-written `.cmp` in a test red (the 15 `cmp(` lines in `src/core/testing/engine.test.ts` were not each checked), though the vendored fixtures stay green (measured above). If the `*` rule is wrong, a `.cmp` with a `*` passes in HACER where the web IDE's runner fails it. The reference run in the verification is what catches a mis-measured shape; the padding reversal is a behaviour change for any learner whose hand-written `.cmp` passes today only because of trimming (inferred).
 - **Decides:** the judge (`judge-brief.md`); the owner may override
+
+### JDG-016 · What is left of #151 (tamper flag, `risk:2`): build the sticky PR comment, extend the existing warning and make the verifier answer it, or close it as delivered?
+- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** #151; `shape due: #151 · foundation` from `node scripts/backlog.mjs ready`
+- **Status:** proposed
+- **Evidence:**
+  - Delivered, read on `main` 6eef2e35: the oracle paths, renames out of them and the weakened-test flag warn (#941, PR #1015); a refactor PR that loses assertions fails (#942); undeclared ratchet growth fails (#406, #429).
+  - Foundation plan item 1.6 asks for the flag on the vectors, the differential harness and the characterization goldens only (`docs/research/2026-09-21-foundation-audit/REPORT.md` §6). All three are protected.
+  - Left: the sticky comment and the harness-wide paths, kept in #151 at `risk:2` until someone measured how many ordinary PRs touch those paths (#941, Scope).
+  - Measured 2026-12-22 on the 80 most recently created merged PRs: 18 touch #151's list, 15 of them through `.claude/**`. Without the skills and with the guard scripts added, it is 15, and 9 of the 80 would go from PASS to WARN.
+  - Measured: 6 of the 80 touch a path that is already protected, and 3 of the 6 verifier verdicts mention it. `docs/harness/verifier-brief.md` has no rule about protected paths.
+  - Read: `.github/workflows/pr-hygiene.yml` runs on `pull_request_target` with `contents: read` and `pull-requests: read`, allows no third-party action, and has no concurrency group on purpose (#530). A PR opened with two labels starts three runs within seconds (L042). Inferred: runs that look for a comment and then create one can each create it.
+- **Options:**
+  - (A) As filed: the sticky comment and the full list, `.claude/skills/**` included.
+  - (B) The narrowed list on the existing warning, plus one verifier rule that makes each named path a stop. No comment and no new permission.
+  - (C) Close #151 as delivered and leave the harness paths unflagged.
+
+  The coordinator recommends (B), because the weak point measured is that the reader does not have to answer the warning, and a comment does not change that, while a verifier rule does.
+- **Cost of delay:** Low. A PR that edits CI, a hook or a guard script draws no warning today. In the sample, none touched `.github/**` or `.husky/**` and 8 touched the guard scripts.
+- **Cost if wrong:** One builder and one Opus verifier, plus one more stop for the verifier on about one PR in five. If the list is noisy, removing an entry is a one-line change.
+- **Decides:** the judge (`judge-brief.md`); the owner may override
+
+### JDG-017 · How is #1047's third criterion met (an `expect(` inside a string literal is not a witness), when the check it belongs to cannot load a tokenizer?
+- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** #1047; R928; PR #1071's two BLOCK verdicts (issuecomment-6511579893, issuecomment-6512009468)
+- **Status:** proposed
+- **Evidence:**
+  - R928 sent the next run to the TypeScript scanner in `devDependencies`. Read on `main` 6eef2e35: `.github/workflows/pr-hygiene.yml` runs `node scripts/pr-hygiene.mjs` on `pull_request_target` from the base checkout, with "no `pnpm install`, no third-party actions" as a stated guard, so `typescript` is not installed there.
+  - Both BLOCKs came from telling strings apart from regexes and JSX text by hand. The second found that a closing JSX tag's `/` flips 150 of 52,695 lines of the repository's tests. Neither came from the comment handling, which a new PR delivers as `Part of #1047`.
+  - On `main` an `expect(` inside a string counts as a witness on the removed side and on the added side alike. Measured by PR #1071's builder with a scanner: 74 such lines, 73 in `scripts/pr-hygiene.logic.test.mjs` and 1 in `src/store/handWrittenJunctions.test.ts`.
+  - What the criterion would catch: a refactor PR that replaces a live assertion with a string holding the same text. No merged refactor PR has done it (the issue: 0 occurrences).
+- **Options:**
+  - (A) Drop the criterion and state the limit in the function's doc comment: a string's `expect(` keeps counting on both sides.
+  - (B) Run the string half in the `ci` job, which has `node_modules`, as a second script. That job runs the PR's own copy, so a PR could edit this half of its guard.
+  - (C) Vendor a small tokenizer into `scripts/`, reviewed as its own PR.
+  - (D) Keep the criterion open and unbuilt.
+
+  The coordinator recommends (A), because the case has never occurred, two attempts each hid live assertions, which is the worse error, and (B) and (C) add a weaker guard or code to maintain. The coordinator does not drop a criterion on its own ruling, so this entry asks.
+- **Cost of delay:** Low. #1047 stays open and holds a claim; the two comment gaps close without this.
+- **Cost if wrong:** Under (A), a refactor PR that turns an assertion into a string passes the refactor rule, as today; the verifier still reads the diff.
+- **Decides:** the judge (`judge-brief.md`); the owner may override
