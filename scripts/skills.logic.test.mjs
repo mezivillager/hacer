@@ -185,6 +185,7 @@ describe('the harness briefs keep their load-bearing rules', () => {
       'docs/harness/fidelity-brief.md',
       'docs/harness/retro-brief.md',
       'docs/harness/inbox-panel-brief.md',
+      'docs/harness/judge-brief.md',
       'docs/harness/process-review-brief.md',
       'docs/harness/qa-brief.md',
       '.claude/skills/ha-next/SKILL.md',

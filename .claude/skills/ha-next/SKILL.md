@@ -26,7 +26,7 @@ HRN entries, each decided on its own (an HRN entry marked `**Review:** own` has 
 `judge-review` for a `docs/harness/judge-inbox.md` entry. The owner may override either.
 
 A `judge due:` line from `ready` means a decision is waiting; it counts every open `judge-review` issue,
-claimed ones included. Run `docs/harness/judge-brief.md` on an unclaimed one (claim, approval commit,
+claimed ones included. Run `docs/harness/judge-brief.md` on an unclaimed one (claim, then the
 reviews in the background) before the first other claim. The loop goes on while its reviews run.
 
 Show the top pick with its *why* (portfolio row, why it is pickable, what it is blocked by if

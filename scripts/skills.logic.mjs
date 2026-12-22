@@ -341,7 +341,18 @@ export const BRIEF_INVARIANTS = [
       { id: 'filed-status-may-name-both-issues', phrases: ["`filed (#871), with #870 as the owner's one ln -s (R865)`"] },
     ],
     absent: [
-      { id: 'standing-second-family', phrases: ['opus,grok', 'Grok (read-only)'], why: 'R932: another model reviews only when the owner names it' },
+      { id: 'standing-second-family-command', phrases: ['opus,grok'], why: 'R932: another model reviews only when the owner names it' },
+      { id: 'standing-second-family-verdict', phrases: ['Grok (read-only)'], why: 'R932: another model reviews only when the owner names it' },
+    ],
+  },
+  {
+    file: 'docs/harness/judge-brief.md',
+    present: [
+      { id: 'judge-reviewers-follow-the-panel', phrases: ['As `inbox-panel-brief.md` §2', "- **For:** the strongest case for the coordinator's recommended option.", '- **Against:** the strongest case for another option'] },
+    ],
+    absent: [
+      { id: 'judge-standing-fable-seat', phrases: ['Fable (verify)'], why: 'R932: another model reviews only when the owner names it' },
+      { id: 'judge-standing-grok-seat', phrases: ['Grok (read-only)'], why: 'R932: another model reviews only when the owner names it' },
     ],
   },
   {
