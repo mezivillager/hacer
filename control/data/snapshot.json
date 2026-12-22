@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T20:19:03.450Z",
+  "generatedAt": "2026-12-22T20:24:40.500Z",
   "head": {
-    "sha": "5d9ff9e9182f66c6eb9016c75122de05ee66932d",
-    "date": "2026-12-22T23:18:21+03:00",
-    "subject": "refactor(core): the terminal pin offset lives beside the chip layout"
+    "sha": "b18ecd55ebcb8fbd8e53380c48b6c758dc6620aa",
+    "date": "2026-12-22T23:23:23+03:00",
+    "subject": "fix(testing): do not judge the wires to a part file whose pins are refused"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-22T20:19:03.450Z",
+      "fetchedAt": "2026-12-22T20:24:40.500Z",
       "status": "ok"
     }
   },
@@ -80,7 +80,7 @@
         "lane": "feature",
         "slug": "foundation",
         "epicNumber": 318,
-        "open": 17,
+        "open": 18,
         "ready": 0,
         "inProgress": 1,
         "needsHuman": 0,
@@ -213,12 +213,12 @@
         "lane": "feature",
         "slug": "spine",
         "epicNumber": 139,
-        "open": 20,
+        "open": 19,
         "ready": 0,
         "inProgress": 2,
         "needsHuman": 0,
         "staleClaims": [],
-        "agentReady": 3,
+        "agentReady": 2,
         "filedElsewhere": [],
         "next": null,
         "title": "Epic: spine — nand2tetris alignment 0.5 → 0.7",
@@ -445,7 +445,6 @@
       "dormant": false,
       "agentPrs": [
         1139,
-        1132,
         514
       ]
     }
@@ -2051,25 +2050,6 @@
         "reason": "unshaped"
       },
       {
-        "number": 1123,
-        "title": "A chip built from the user's own chips is graded: `testChip` resolves a part from the caller's sources, nested to any depth",
-        "labels": [
-          "project:spine",
-          "agent-ready",
-          "in-progress",
-          "risk:1"
-        ],
-        "blocking": [
-          1125,
-          1124
-        ],
-        "project": "spine",
-        "rank": 7,
-        "lane": "feature",
-        "pickable": false,
-        "reason": "claimed"
-      },
-      {
         "number": 1124,
         "title": "`hacer test` and `hacer run-tst` read a user chip's `.hdl` from beside the chip under test, and the differential agrees with the web IDE",
         "labels": [
@@ -2091,6 +2071,7 @@
         "labels": [
           "project:spine",
           "agent-ready",
+          "in-progress",
           "risk:1"
         ],
         "blocking": [],
@@ -2098,7 +2079,7 @@
         "rank": 7,
         "lane": "feature",
         "pickable": false,
-        "reason": "blocked:#1123"
+        "reason": "claimed"
       },
       {
         "number": 1134,
@@ -2179,6 +2160,21 @@
         "lane": "feature",
         "pickable": false,
         "reason": "unshaped"
+      },
+      {
+        "number": 1144,
+        "title": "A read of some bits of a driven signal is placed and wired as if nothing drove it",
+        "labels": [
+          "bug",
+          "risk:1",
+          "project:foundation"
+        ],
+        "blocking": [],
+        "project": "foundation",
+        "rank": 1,
+        "lane": "feature",
+        "pickable": false,
+        "reason": "unshaped"
       }
     ],
     "byProject": {
@@ -2233,7 +2229,6 @@
         1089,
         1092,
         1104,
-        1123,
         1124,
         1125,
         1137,
@@ -2306,7 +2301,8 @@
         719,
         722,
         728,
-        742
+        742,
+        1144
       ],
       "lineage": [
         470,
@@ -2359,46 +2355,6 @@
             "model": "Sonnet 5.6 (claude-sonnet-5-6)",
             "at": "2026-12-22T20:16:46Z",
             "url": "https://github.com/mezivillager/hacer/pull/1139#issuecomment-7966174821"
-          }
-        ]
-      },
-      {
-        "number": 1132,
-        "title": "feat(testing): grade a chip built from the user's own chips",
-        "url": "https://github.com/mezivillager/hacer/pull/1132",
-        "author": "mezivillager",
-        "labels": [
-          "project:spine",
-          "risk:1"
-        ],
-        "headRefName": "feat/1123-user-chip-parts",
-        "isDraft": false,
-        "createdAt": "2026-12-22T18:23:10Z",
-        "mergedAt": null,
-        "closes": [
-          1123
-        ],
-        "verdicts": [
-          {
-            "verdict": "BLOCK",
-            "round": 1,
-            "model": "Opus 5.6 (claude-opus-5-6), the tier the engine clause gives",
-            "at": "2026-12-22T18:32:53Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1132#issuecomment-7962910073"
-          },
-          {
-            "verdict": "BLOCK",
-            "round": 2,
-            "model": "Opus 5.6 (claude-opus-5-6), the tier the engine clause gives",
-            "at": "2026-12-22T19:30:11Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1132#issuecomment-7964719379"
-          },
-          {
-            "verdict": "PASS",
-            "round": 3,
-            "model": "Opus 5.6 (claude-opus-5-6), the tier the engine clause gives",
-            "at": "2026-12-22T20:12:41Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1132#issuecomment-7966046696"
           }
         ]
       },
@@ -2537,6 +2493,46 @@
             "model": "Claude Sonnet 5.6 (claude-sonnet-5-6)",
             "at": "2026-12-22T19:30:31Z",
             "url": "https://github.com/mezivillager/hacer/pull/1136#issuecomment-7964730721"
+          }
+        ]
+      },
+      {
+        "number": 1132,
+        "title": "feat(testing): grade a chip built from the user's own chips",
+        "url": "https://github.com/mezivillager/hacer/pull/1132",
+        "author": "mezivillager",
+        "labels": [
+          "project:spine",
+          "risk:1"
+        ],
+        "headRefName": "feat/1123-user-chip-parts",
+        "isDraft": false,
+        "createdAt": "2026-12-22T18:23:10Z",
+        "mergedAt": "2026-12-22T20:23:24Z",
+        "closes": [
+          1123
+        ],
+        "verdicts": [
+          {
+            "verdict": "BLOCK",
+            "round": 1,
+            "model": "Opus 5.6 (claude-opus-5-6), the tier the engine clause gives",
+            "at": "2026-12-22T18:32:53Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1132#issuecomment-7962910073"
+          },
+          {
+            "verdict": "BLOCK",
+            "round": 2,
+            "model": "Opus 5.6 (claude-opus-5-6), the tier the engine clause gives",
+            "at": "2026-12-22T19:30:11Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1132#issuecomment-7964719379"
+          },
+          {
+            "verdict": "PASS",
+            "round": 3,
+            "model": "Opus 5.6 (claude-opus-5-6), the tier the engine clause gives",
+            "at": "2026-12-22T20:12:41Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1132#issuecomment-7966046696"
           }
         ]
       },
@@ -4019,35 +4015,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/1031#issuecomment-6377446538"
           }
         ]
-      },
-      {
-        "number": 1030,
-        "title": "fix(autosave): report a restored combinational cycle through the boot announcer",
-        "url": "https://github.com/mezivillager/hacer/pull/1030",
-        "author": "mezivillager",
-        "labels": [
-          "bug",
-          "released",
-          "project:bugs",
-          "risk:2",
-          "project:foundation"
-        ],
-        "headRefName": "fix/1003-restore-cycle-report",
-        "isDraft": false,
-        "createdAt": "2026-10-24T00:00:49Z",
-        "mergedAt": "2026-10-24T00:12:36Z",
-        "closes": [
-          1003
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Opus (claude-opus-5-5)",
-            "at": "2026-10-24T00:11:23Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1030#issuecomment-6377324067"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -4482,31 +4449,6 @@
         }
       },
       {
-        "number": 1123,
-        "ref": "refs/heads/claim/1123",
-        "sha": "ea2ccffe0aec069543f7ae2ecf30b1bc58185d77",
-        "state": "OPEN",
-        "title": "A chip built from the user's own chips is graded: `testChip` resolves a part from the caller's sources, nested to any depth",
-        "url": "https://github.com/mezivillager/hacer/issues/1123",
-        "labels": [
-          "project:spine",
-          "agent-ready",
-          "in-progress",
-          "risk:1"
-        ],
-        "onClosedIssue": false,
-        "claim": {
-          "claimedBy": "claude-local",
-          "intent": "building",
-          "session": "hacer-loop-2026-12-22",
-          "branch": "feat/1123-user-chip-parts",
-          "handoff": "none",
-          "author": "mezivillager",
-          "at": "2026-12-22T17:47:11Z",
-          "url": "https://github.com/mezivillager/hacer/issues/1123#issuecomment-7961446230"
-        }
-      },
-      {
         "number": 1124,
         "ref": "refs/heads/claim/1124",
         "sha": "00409535fe163ca4e1f95711cc432c7da5d84348",
@@ -4529,6 +4471,31 @@
           "author": "mezivillager",
           "at": "2026-12-22T20:14:54Z",
           "url": "https://github.com/mezivillager/hacer/issues/1124#issuecomment-7966116690"
+        }
+      },
+      {
+        "number": 1125,
+        "ref": "refs/heads/claim/1125",
+        "sha": "b18ecd55ebcb8fbd8e53380c48b6c758dc6620aa",
+        "state": "OPEN",
+        "title": "`hacer_hdl` takes the sources of the user chips a chip is built from",
+        "url": "https://github.com/mezivillager/hacer/issues/1125",
+        "labels": [
+          "project:spine",
+          "agent-ready",
+          "in-progress",
+          "risk:1"
+        ],
+        "onClosedIssue": false,
+        "claim": {
+          "claimedBy": "claude-local",
+          "intent": "building",
+          "session": "hacer-loop-2026-12-22",
+          "branch": "feat/1125-mcp-part-sources",
+          "handoff": "none",
+          "author": "mezivillager",
+          "at": "2026-12-22T20:24:17Z",
+          "url": "https://github.com/mezivillager/hacer/issues/1125#issuecomment-7966404409"
         }
       },
       {
@@ -4581,32 +4548,6 @@
           "author": "mezivillager",
           "at": "2026-12-22T19:03:32Z",
           "url": "https://github.com/mezivillager/hacer/issues/1135#issuecomment-7963870142"
-        }
-      },
-      {
-        "number": 184,
-        "ref": "refs/heads/claim/184",
-        "sha": "282791da0e524ed8aed9616c063676322ecf584a",
-        "state": "CLOSED",
-        "title": "Pin geometry moves into `src/core/layout`: `computeChipLayout` and the terminal pin offset, one source for the 3D body and for `route`",
-        "url": "https://github.com/mezivillager/hacer/issues/184",
-        "labels": [
-          "project:core",
-          "agent-ready",
-          "in-progress",
-          "risk:1",
-          "project:foundation"
-        ],
-        "onClosedIssue": true,
-        "claim": {
-          "claimedBy": "claude-local",
-          "intent": "building",
-          "session": "hacer-loop-2026-12-22",
-          "branch": "refactor/184-pin-geometry",
-          "handoff": "none",
-          "author": "mezivillager",
-          "at": "2026-12-22T19:41:42Z",
-          "url": "https://github.com/mezivillager/hacer/issues/184#issuecomment-7965087971"
         }
       },
       {
@@ -4841,7 +4782,7 @@
         }
       }
     ],
-    "onClosedIssues": 23
+    "onClosedIssues": 22
   },
   "cloudLane": {
     "items": [
@@ -7008,7 +6949,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-24",
-        "merges": 4
+        "merges": 3
       },
       {
         "date": "2026-10-29",
@@ -7028,33 +6969,34 @@
       },
       {
         "date": "2026-12-22",
-        "merges": 13
+        "merges": 14
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-12-08T20:19:03.450Z",
-      "merged": 16,
+      "since": "2026-12-08T20:24:40.500Z",
+      "merged": 17,
       "openToMergeHours": {
         "median": 1.6,
         "p90": 1458.4
       },
       "blockedOnce": {
-        "count": 6,
-        "of": 9,
+        "count": 7,
+        "of": 10,
         "prs": [
           1122,
           1126,
           1127,
           1129,
           1130,
-          1131
+          1131,
+          1132
         ]
       },
       "coverage": {
         "code": {
-          "merged": 3,
-          "withVerdict": 3,
+          "merged": 4,
+          "withVerdict": 4,
           "without": []
         },
         "nonCode": {
@@ -20699,30 +20641,8 @@
       },
       {
         "date": "2026-12-22",
-        "at": "2026-12-22T19:19:41.539Z",
+        "at": "2026-12-22T20:19:03.450Z",
         "byProject": {
-          "foundation": [
-            184,
-            151,
-            325,
-            380,
-            381,
-            382,
-            383,
-            384,
-            385,
-            386,
-            389,
-            395,
-            400,
-            462,
-            506,
-            719,
-            722,
-            728,
-            742,
-            1047
-          ],
           "upkeep": [
             939,
             945,
@@ -20735,6 +20655,7 @@
             256
           ],
           "harness": [
+            1138,
             154,
             156,
             257,
@@ -20754,7 +20675,8 @@
             1037,
             1109,
             1134,
-            1135
+            1135,
+            1140
           ],
           "spine": [
             165,
@@ -20774,7 +20696,9 @@
             1104,
             1123,
             1124,
-            1125
+            1125,
+            1137,
+            1141
           ],
           "core": [
             179,
@@ -20782,8 +20706,7 @@
             390,
             401,
             405,
-            452,
-            620
+            452
           ],
           "verify": [
             194,
@@ -20827,6 +20750,25 @@
           "bugs": [
             311
           ],
+          "foundation": [
+            325,
+            380,
+            381,
+            382,
+            383,
+            384,
+            385,
+            386,
+            389,
+            395,
+            400,
+            462,
+            506,
+            719,
+            722,
+            728,
+            742
+          ],
           "lineage": [
             470,
             502,
@@ -20854,11 +20796,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "5d9ff9e9182f66c6eb9016c75122de05ee66932d",
+        "sha": "b18ecd55ebcb8fbd8e53380c48b6c758dc6620aa",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51159836651/job/158001890091",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51160894875/job/158005578689",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -21001,58 +20943,12 @@
         "disagrees": false
       },
       {
-        "pr": 1132,
-        "sha": "ed8df1af610de33bc9de70c89dbef21f6aff0183",
-        "check": "pr-hygiene",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T20:01:00Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51156047138/job/157988762259",
-        "line": "HYGIENE: PASS reviewable=192 test=161 excluded=0 files=10 issue=#1123 linked=fixes",
-        "verdict": "PASS",
-        "fields": {
-          "reviewable": 192,
-          "test": 161,
-          "excluded": 0,
-          "files": 10,
-          "issue": "#1123",
-          "linked": "fixes"
-        },
-        "disagrees": false
-      },
-      {
-        "pr": 1132,
-        "sha": "ed8df1af610de33bc9de70c89dbef21f6aff0183",
-        "check": "browser-qa",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T20:00:59Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51156046917/job/157988762183",
-        "line": "BROWSER-QA: skipped (no critical paths)",
-        "verdict": "SKIPPED",
-        "fields": {},
-        "disagrees": false
-      },
-      {
-        "pr": 1132,
-        "sha": "ed8df1af610de33bc9de70c89dbef21f6aff0183",
-        "check": "ci",
-        "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T20:04:08Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51156038187/job/157988727313",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
-        "verdict": "PASS",
-        "fields": {
-          "known": 68,
-          "new": 0
-        },
-        "disagrees": false
-      },
-      {
         "pr": 1139,
-        "sha": "e8d216789fa9262036fc854fd198f171be09fb00",
+        "sha": "fb1c05329bb1178d093e818307b02f9c6b9f160b",
         "check": "pr-hygiene",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:48:09Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51153333321/job/157979336117",
+        "completedAt": "2026-12-22T20:20:53Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51160302511/job/158003513040",
         "line": "HYGIENE: PASS reviewable=200 test=0 excluded=0 files=7 issue=#138 linked=part-of",
         "verdict": "PASS",
         "fields": {
@@ -21067,11 +20963,11 @@
       },
       {
         "pr": 1139,
-        "sha": "e8d216789fa9262036fc854fd198f171be09fb00",
+        "sha": "fb1c05329bb1178d093e818307b02f9c6b9f160b",
         "check": "browser-qa",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:48:09Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51153337117/job/157979354112",
+        "completedAt": "2026-12-22T20:21:21Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51160309361/job/158003538088",
         "line": "BROWSER-QA: skipped (no critical paths)",
         "verdict": "SKIPPED",
         "fields": {},
@@ -21079,15 +20975,15 @@
       },
       {
         "pr": 1139,
-        "sha": "e8d216789fa9262036fc854fd198f171be09fb00",
+        "sha": "fb1c05329bb1178d093e818307b02f9c6b9f160b",
         "check": "ci",
         "conclusion": "SUCCESS",
-        "completedAt": "2026-12-22T19:50:45Z",
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51153336986/job/157979351277",
-        "line": "LAYER-RATCHET: 68 known violations (36 production edges · 25 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
+        "completedAt": "2026-12-22T20:24:25Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51160309332/job/158003538062",
+        "line": "LAYER-RATCHET: 64 known violations (34 production edges · 23 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
         "verdict": "PASS",
         "fields": {
-          "known": 68,
+          "known": 64,
           "new": 0
         },
         "disagrees": false
@@ -30559,6 +30455,13 @@
         ]
       },
       {
+        "id": "#1123",
+        "kind": "github",
+        "citedBy": [
+          "ADR-0020"
+        ]
+      },
+      {
         "id": "#328",
         "kind": "github",
         "citedBy": [
@@ -30778,6 +30681,13 @@
         ]
       },
       {
+        "id": "#165",
+        "kind": "github",
+        "citedBy": [
+          "ADR-0020"
+        ]
+      },
+      {
         "id": "#915",
         "kind": "github",
         "citedBy": [
@@ -30907,13 +30817,6 @@
           "R254",
           "R255",
           "R820"
-        ]
-      },
-      {
-        "id": "#165",
-        "kind": "github",
-        "citedBy": [
-          "ADR-0020"
         ]
       },
       {
