@@ -927,6 +927,46 @@ describe('the refactor rule (#942)', () => {
     ]
     expect(levels(refactor(both))).toEqual(['warn'])
   })
+
+  it('an unchanged assertion wrapped in an added block comment counts as a lost witness', () => {
+    const files = [
+      patched('src/a.test.ts', ['+  /*', '   expect(a).toBe(1)', '+  */']),
+      patched('src/b.test.ts', ['-  /*', '   expect(b).toBe(2)', '-  */', '-  expect(b).toBe(2)']),
+      patched('src/c.test.ts', ['   /*', '   expect(c).toBe(3)', '   */', '   expect(d).toBe(4)', '+  expect(e).toBe(5)']),
+    ]
+    const loss = testWitnessLoss(files)
+    expect(loss.weakened).toEqual([{ filename: 'src/a.test.ts', removed: 1, added: 0 }])
+    expect(loss.witnesses.map(({ removed, added }) => ({ removed, added }))).toEqual([
+      { removed: ['expect(a).toBe(1)'], added: [] },
+      { removed: ['expect(b).toBe(2)'], added: ['expect(b).toBe(2)'] },
+      { removed: [], added: ['expect(e).toBe(5)'] },
+    ])
+    const result = refactor(files)
+    expect(result.verdict).toBe('FAIL')
+    expect(failures(result).join('\n')).toContain('`src/a.test.ts` loses 1 `expect(` call (1 removed, 0 added, 0 moved')
+    expect(warnings(result)).toHaveLength(1)
+    expect(warnings(result)[0]).toContain('`src/a.test.ts`: 1 assertion line removed')
+    expect(warnings(result)[0]).toContain('`expect(a).toBe(1)`')
+    expect(found(result).map((f) => f.message).join('\n')).not.toMatch(/[bc]\.test\.ts/)
+  })
+
+  it('a commented expect on a live line counts once', () => {
+    const files = [
+      patched('src/a.test.ts', ['-  expect(a).toBe(1)', '-  expect(b).toBe(2)', '+  expect(a).toBe(1) /* expect(b).toBe(2) */']),
+      patched('src/b.test.ts', ['-  expect(c).toBe(3)', '-  expect(d).toBe(4)', '+  expect(c).toBe(3) // expect(d).toBe(4)']),
+      patched('src/c.test.ts', ['-  expect(e).toBe(5) /* expect(f).toBe(6) */', '+  expect(e).toBe(5)']),
+      patched('src/d.test.ts', ['-  expect(g).toBe(7); expect(h).toBe(8) // expect(i)', '+  expect(g).toBe(7)', '+  expect(h).toBe(8)']),
+      patched('src/e.test.ts', ['-  /*', '-  expect(j) */ expect(k).toBe(9)', '+  expect(k).toBe(9)']),
+    ]
+    expect(testWitnessLoss(files).weakened).toEqual([
+      { filename: 'src/a.test.ts', removed: 2, added: 1 },
+      { filename: 'src/b.test.ts', removed: 2, added: 1 },
+    ])
+    const failed = failures(refactor(files)).join('\n')
+    expect(failed).toContain('`src/a.test.ts` loses 1 `expect(` call (2 removed, 1 added, 0 moved')
+    expect(failed).toContain('`src/b.test.ts` loses 1 `expect(` call (2 removed, 1 added, 0 moved')
+    expect(failed).not.toMatch(/[cde]\.test\.ts/)
+  })
 })
 
 describe('nextPageUrl', () => {
