@@ -1,6 +1,6 @@
 /**
- * MCP driver. Sends each scenario's `.hdl`, `.tst` and `.cmp` (a recovered circuit's as its NAND
- * chip and recorded vector) to the `hacer_hdl` tool through an MCP client: the verdict is the tool's.
+ * MCP driver. Sends each scenario's `.hdl`, `.tst`, `.cmp` and parts (a recovered circuit's as its
+ * NAND chip and recorded vector) to the `hacer_hdl` tool through an MCP client: the verdict is the tool's.
  */
 import type { Client } from '@modelcontextprotocol/client'
 import type { TestReport } from '@/core'
@@ -19,8 +19,8 @@ export async function runMcpScenario(scenario: Scenario | ChipScenario, client: 
   const asChip = asChipScenario(scenario)
   if (!asChip.ok) return { name, ok: false, errors: asChip.errors }
 
-  const { hdl, tst, cmp } = asChip.scenario
-  const result = await client.callTool({ name: HDL_TOOL, arguments: { hdl, tst, cmp } })
+  const { hdl, tst, cmp, parts } = asChip.scenario
+  const result = await client.callTool({ name: HDL_TOOL, arguments: { hdl, tst, cmp, parts } })
   if (result.isError || !result.structuredContent) {
     return { name, ok: false, errors: [`${HDL_TOOL} failed: ${JSON.stringify(result.content)}`] }
   }
