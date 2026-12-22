@@ -11,4 +11,4 @@ The third cycle, issued 61 days after the second (`node scripts/backlog.mjs read
 | `reviews/2.md` | review 2, on Opus: ten findings | 2026-12-22 |
 | `SYNTHESIS.md` | every finding once, with its decision | 2026-12-22 |
 
-**Status:** consolidated 2026-12-22. Four decisions wait for the judge (JDG-018 to JDG-021).
+**Status:** consolidated 2026-12-22. Three decisions wait for the judge (JDG-018 to JDG-020).
