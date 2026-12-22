@@ -259,7 +259,8 @@ function usesItself(cycle: string[], root: string): string {
   return through.length === 0 ? cannotUseItself(chip) : `${cannotUseItself(chip)} through ${through.join(' → ')}`
 }
 
-export function compileHDL(ast: HDLChip, registry: ChipRegistry): HDLCompileResult {
+/** `mayDrive` names the signals a part left out of `ast` may drive: a read of one is not refused as undriven. */
+export function compileHDL(ast: HDLChip, registry: ChipRegistry, mayDrive: ReadonlySet<string> = new Set()): HDLCompileResult {
   const errors: HDLCompileError[] = []
 
   // 1. BUILTIN passthrough
@@ -432,9 +433,9 @@ export function compileHDL(ast: HDLChip, registry: ChipRegistry): HDLCompileResu
   /** `producer->consumer` -> the signal and shared bits that edge carries, for the cycle message. */
   const edgeCarries = new Map<string, string>()
   const reportedDangling = new Set<string>()
-  const reportDangling = (i: number, message: string): void => {
+  const reportDangling = (i: number, signal: string, message: string): void => {
     const dangling = `${i}:${message}`
-    if (reportedDangling.has(dangling)) return
+    if (mayDrive.has(signal) || reportedDangling.has(dangling)) return
     reportedDangling.add(dangling)
     errors.push(partError(resolved[i].part, message))
   }
@@ -445,13 +446,13 @@ export function compileHDL(ast: HDLChip, registry: ChipRegistry): HDLCompileResu
         // Not a chip input, not a literal, and no part writes it → dangling/typo'd signal. Once
         // per part, as before: `reads` was a Set of names and is now a list of ranges, so a part
         // reading two slices of one missing signal would otherwise say so twice.
-        reportDangling(i, `Signal "${read.signal}" is read by part "${resolved[i].part.name}" but no part produces it`)
+        reportDangling(i, read.signal, `Signal "${read.signal}" is read by part "${resolved[i].part.name}" but no part produces it`)
         return
       }
       // Touching one driven bit is enough, as the spec path's `undriven` rule has it: a whole read
       // of a slice-assembled signal stays legal (#355), and its unwritten bits read 0.
       if (!producers.some((producer) => overlaps(read, producer.bits))) {
-        reportDangling(i, `Signal "${read.signal}"${describeBits(read)} is read by part "${resolved[i].part.name}" but no part drives it`)
+        reportDangling(i, read.signal, `Signal "${read.signal}"${describeBits(read)} is read by part "${resolved[i].part.name}" but no part drives it`)
         return
       }
       // An edge from EVERY producer whose bits this read actually touches. Every producer, because

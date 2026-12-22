@@ -947,8 +947,11 @@ and these rules are pinned by `src/core/spec/compileSpec.test.ts`,
          are refused as `compileHDL` refuses the chip under test: on its line, naming no file
          (`Line 1: Cannot use chip MyNot to implement itself`).
        - The chip under test's own refusal is reported first, whatever makes it, then the part files'
-         in the order they were read. A part whose file does not parse or holds another chip has no
-         pins to check a wire against, so how it is wired is not judged until its file is mended.
+         in the order they were read. A part file's cycle counts as the chip under test's own refusal.
+         The pins of a part are not known when its file does not parse, holds another chip or declares
+         a pin twice, so how it is wired is not judged until its file is mended. Until then the chip
+         above it is refused for its other parts alone, so mending the file can add to that refusal
+         or put another in its place.
        - A part under the other 22 of the 27 is `Unknown chip-part` on the grading path only when the
          caller gives no source for it, where the web IDE grades on its builtin. With one, the part is
          the user chip, as above for the app.

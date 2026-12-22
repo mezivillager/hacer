@@ -82,23 +82,12 @@ const definitionRefusal = (def: ChipDefinition): string | null =>
 /** The file read for the part `name`, and the chain of chips that first reached it (`Xor › MyNot`). */
 type PartFile = { name: string; chain: string; file: TestSource; hdl: HDLParseResult }
 
-/** The user chips a chip reaches: each file in the order read, and the chips of those that hold the chip asked for. */
+/** The user chips a chip reaches: each file in the order read, and the chips whose pins are known: the file holds the chip asked for, well defined. */
 type UserParts = { files: PartFile[]; registry: ChipRegistry }
-
-/** Unlike `createChipRegistry`, it holds a chip whose definition is refused, so the chips over it are still checked against its pins. */
-const registryOf = (chips: ReadonlyMap<string, ChipDefinition>): ChipRegistry => ({
-  get: (name) => chips.get(name),
-  has: (name) => chips.has(name),
-  list: () => [...chips.values()],
-  version: () => chips.size,
-  register: () => {
-    throw new Error('registryOf: read-only view')
-  },
-})
 
 function readParts(ast: HDLChip, builtins: ChipRegistry, partSource: PartSource): UserParts {
   const files: PartFile[] = []
-  const chips = new Map<string, ChipDefinition>()
+  const registry = createChipRegistry()
   // The loop also visits the names added while it runs, each once.
   const chains = new Map(ast.parts.map((part) => [part.name, `${ast.name} › ${part.name}`]))
   for (const [name, chain] of chains) {
@@ -110,38 +99,25 @@ function readParts(ast: HDLChip, builtins: ChipRegistry, partSource: PartSource)
     for (const part of hdl.chip.parts) {
       if (!chains.has(part.name)) chains.set(part.name, `${chain} › ${part.name}`)
     }
-    if (hdl.chip.name === name) chips.set(name, hdlChipDefinition(hdl.chip, file.source))
+    const def = hdlChipDefinition(hdl.chip, file.source)
+    if (def.name === name && definitionRefusal(def) === null) registry.register(def)
   }
-  return { files, registry: registryOf(chips) }
+  return { files, registry }
 }
 
-/**
- * The chip without the parts whose files hold no chip of their name, which have no pins to check: `kept` as written,
- * and `wired` with each signal only such a part can drive read as `false`, so it does not count as undriven.
- */
-function withoutUnread(ast: HDLChip, userParts: UserParts, registry: ChipRegistry): { kept: HDLChip; wired: HDLChip } {
+/** The chip without the parts whose pins are not known, and the signals those parts may drive. */
+function withoutUnread(ast: HDLChip, userParts: UserParts): { kept: HDLChip; mayDrive: Set<string> } {
   const unread = new Set(userParts.files.map((part) => part.name).filter((name) => !userParts.registry.has(name)))
-  const parts = ast.parts.filter((part) => !unread.has(part.name))
-  const known = new Set([...ast.inputs, ...ast.outputs].map((pin) => pin.name))
-  for (const part of parts) {
-    const outputs = registry.get(part.name)?.outputs ?? []
-    part.connections.filter((conn) => outputs.some((pin) => pin.name === conn.internal)).forEach((conn) => known.add(conn.external))
-  }
-  const touched = ast.parts.filter((part) => unread.has(part.name)).flatMap((part) => part.connections.map((conn) => conn.external))
-  const undriven = new Set(touched.filter((name) => !known.has(name)))
-  const wired = parts.map((part) => ({
-    ...part,
-    connections: part.connections.map((conn) => (undriven.has(conn.external) ? { ...conn, external: 'false' } : conn)),
-  }))
-  return { kept: { ...ast, parts }, wired: { ...ast, parts: wired } }
+  const wires = ast.parts.filter((part) => unread.has(part.name)).flatMap((part) => part.connections)
+  return { kept: { ...ast, parts: ast.parts.filter((part) => !unread.has(part.name)) }, mayDrive: new Set(wires.map((conn) => conn.external)) }
 }
 
 /** Why the chip itself does not build, whatever its parts' files say: led by `path` before `compileHDL`, and by `chain` in its refusals. */
 function buildRefusal(ast: HDLChip, userParts: UserParts, registry: ChipRegistry, path: string, chain: string): string | null {
-  const { kept, wired } = withoutUnread(ast, userParts, registry)
+  const { kept, mayDrive } = withoutUnread(ast, userParts)
   const refusal = gradingRefusal(ast, registry) ?? gradingRefusal(kept, registry) ?? definitionRefusal(hdlChipDefinition(ast, ''))
   if (refusal !== null) return `${path}${refusal}`
-  const compiled = compileHDL(wired, registry)
+  const compiled = compileHDL(kept, registry, mayDrive)
   return compiled.success ? null : compiled.errors.map(({ message }) => `${chain}${message}`).join('; ')
 }
 
