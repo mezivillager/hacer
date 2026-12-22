@@ -89,6 +89,7 @@ export function evaluateChip(
     registry,
     depth: 0,
     maxDepth: opts?.maxDepth ?? DEFAULT_MAX_DEPTH,
+    onWires: opts?.onWires,
     evalChip: evaluateChipWithCtx,
   }
   return evaluateChipWithCtx(chip, inputs, ctx)

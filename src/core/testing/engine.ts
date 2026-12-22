@@ -56,8 +56,7 @@ export function commandsRun(script: TSTScript): TSTScript['commands'] {
 /**
  * Names a `.tst` may use for a chip, each with its width when known: its input and output pins
  * and, for an HDL chip, the wires between its parts, which the reference IDE resolves as well and
- * sizes from the part pin that writes them. The evaluator returns only the outputs, so an internal
- * wire's column still prints 0.
+ * sizes from the part pin that writes them.
  */
 function pinWidths(chip: ChipDefinition, registry: ChipRegistry): Map<string, number | undefined> {
   const widths = new Map<string, number | undefined>([...chip.inputs, ...chip.outputs].map((p) => [p.name, p.width]))
@@ -178,6 +177,7 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
   const { registry, maxDepth } = options
   const inputs: Record<string, number> = {}
   let lastOutputs: Record<string, number> = {}
+  let lastWires: Record<string, number> = {}
   let activeChip: ChipDefinition | null = options.chip ?? null
   let outputList: TSTOutputColumn[] = []
   const cmpExplicit = options.cmpData !== undefined
@@ -217,6 +217,7 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
         const name = stripExt(cmd.filename)
         const def = registry.get(name)
         if (!def) return fail(`Chip "${name}" not found`)
+        if (def !== activeChip) lastWires = {}
         activeChip = def
         break
       }
@@ -244,11 +245,12 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
       case 'set':
         if (activeChip && !hasPin(activeChip, cmd.pin)) return unknownPin(activeChip, 'set', cmd.pin, cmd.line)
         inputs[cmd.pin] = cmd.value
+        delete lastWires[cmd.pin]
         break
       case 'eval':
         if (!activeChip) return fail('eval before a chip was loaded')
         try {
-          lastOutputs = evaluateChip(activeChip, inputs, registry, maxDepth === undefined ? undefined : { maxDepth })
+          lastOutputs = evaluateChip(activeChip, inputs, registry, { maxDepth, onWires: (wires) => { lastWires = wires } })
         } catch (e) {
           return fail(e instanceof ChipCompileError ? e.refusals.join('; ') : e instanceof Error ? e.message : String(e))
         }
@@ -256,7 +258,9 @@ export function runTest(script: TSTScript, options: RunTestOptions): TestResult 
       case 'output': {
         const values: Record<string, number> = {}
         for (const { name } of outputList) {
-          values[name] = lastOutputs[name] ?? inputs[name] ?? 0
+          // The reference reads its clock for `time`, whatever the chip holds under that name.
+          const wire = name === TIME_COLUMN ? undefined : lastWires[name]
+          values[name] = lastOutputs[name] ?? wire ?? inputs[name] ?? 0
         }
         outputRows.push({ values })
         const grade = walk.row(values, outputList, outputRows.length)
