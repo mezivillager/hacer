@@ -1,7 +1,7 @@
 # 0020. Spec-only writes, read-only projections
 
 - **Status:** Accepted — the fresh-context adversarial review [#359](https://github.com/mezivillager/hacer/issues/359) required by #327 returned `sound with corrections`, and the second pass over the four post-review deltas returned `accept with corrections` (both on [#358](https://github.com/mezivillager/hacer/pull/358), 2026-09-23). Both sets of corrections are applied below — the second pass's seven under "What the second pass changed" — and no further review round is required. **Amended 2026-09-24** by the spike this ADR scheduled for 1.5/1.6 ([#372](https://github.com/mezivillager/hacer/issues/372)), which ran, found the mechanism 1.5 describes does not work, and replaced it — "What the spike changed". The status does **not** move: the spine, the review's acceptance and every decision stand, and correcting a mechanism is what a scheduled spike is for.
-- **Date:** 2026-09-23 · mechanism amended 2026-09-24 ([#372](https://github.com/mezivillager/hacer/issues/372)) · §7.1 and §9 amended 2026-09-29 ([#598](https://github.com/mezivillager/hacer/issues/598)) · §1.10 added 2026-10-15 ([#374](https://github.com/mezivillager/hacer/issues/374)) · §1.11 added 2026-10-15 ([#378](https://github.com/mezivillager/hacer/issues/378)) · §1.1 and §1.11.5 amended 2026-10-21 ([#813](https://github.com/mezivillager/hacer/issues/813)) · §1.11 rule 4 amended 2026-10-21 ([#825](https://github.com/mezivillager/hacer/issues/825)) · §1, §1.10 and the migration policy amended 2026-10-21 ([#814](https://github.com/mezivillager/hacer/issues/814)) · §1.11 rule 1 amended 2026-10-21 ([#855](https://github.com/mezivillager/hacer/issues/855)) · §1.10 item 10 amended 2026-10-21 ([#844](https://github.com/mezivillager/hacer/issues/844)) · §1.11.5 amended again 2026-10-21 ([#840](https://github.com/mezivillager/hacer/issues/840)) · §1.1 amended again 2026-10-22 ([#882](https://github.com/mezivillager/hacer/issues/882)) · §1.11 rule 2 amended 2026-10-22 ([#903](https://github.com/mezivillager/hacer/issues/903)) · §1.10.9 and §1.10 item 10 amended 2026-10-22 ([#905](https://github.com/mezivillager/hacer/issues/905)) · §1.11 rules 2 and 5 amended 2026-10-22 ([#919](https://github.com/mezivillager/hacer/issues/919)) · §1.11 rule 2 amended 2026-10-22 ([#912](https://github.com/mezivillager/hacer/issues/912)) · §1.10 item 10 amended 2026-10-22 ([#916](https://github.com/mezivillager/hacer/issues/916)) · §1.11 rule 5 amended 2026-10-22 ([#878](https://github.com/mezivillager/hacer/issues/878)) · §1.11 rule 5 amended 2026-10-23 ([#907](https://github.com/mezivillager/hacer/issues/907)) · §1.11 rule 4 amended 2026-10-24 ([#984](https://github.com/mezivillager/hacer/issues/984)) · §1.11 rules 4 and 5 amended 2026-10-24 ([#985](https://github.com/mezivillager/hacer/issues/985)) · §1.11 rule 5 amended 2026-10-29 ([#1029](https://github.com/mezivillager/hacer/issues/1029)) · §1.11 rules 4 and 5 amended 2026-12-22 ([#1123](https://github.com/mezivillager/hacer/issues/1123))
+- **Date:** 2026-09-23 · mechanism amended 2026-09-24 ([#372](https://github.com/mezivillager/hacer/issues/372)) · §7.1 and §9 amended 2026-09-29 ([#598](https://github.com/mezivillager/hacer/issues/598)) · §1.10 added 2026-10-15 ([#374](https://github.com/mezivillager/hacer/issues/374)) · §1.11 added 2026-10-15 ([#378](https://github.com/mezivillager/hacer/issues/378)) · §1.1 and §1.11.5 amended 2026-10-21 ([#813](https://github.com/mezivillager/hacer/issues/813)) · §1.11 rule 4 amended 2026-10-21 ([#825](https://github.com/mezivillager/hacer/issues/825)) · §1, §1.10 and the migration policy amended 2026-10-21 ([#814](https://github.com/mezivillager/hacer/issues/814)) · §1.11 rule 1 amended 2026-10-21 ([#855](https://github.com/mezivillager/hacer/issues/855)) · §1.10 item 10 amended 2026-10-21 ([#844](https://github.com/mezivillager/hacer/issues/844)) · §1.11.5 amended again 2026-10-21 ([#840](https://github.com/mezivillager/hacer/issues/840)) · §1.1 amended again 2026-10-22 ([#882](https://github.com/mezivillager/hacer/issues/882)) · §1.11 rule 2 amended 2026-10-22 ([#903](https://github.com/mezivillager/hacer/issues/903)) · §1.10.9 and §1.10 item 10 amended 2026-10-22 ([#905](https://github.com/mezivillager/hacer/issues/905)) · §1.11 rules 2 and 5 amended 2026-10-22 ([#919](https://github.com/mezivillager/hacer/issues/919)) · §1.11 rule 2 amended 2026-10-22 ([#912](https://github.com/mezivillager/hacer/issues/912)) · §1.10 item 10 amended 2026-10-22 ([#916](https://github.com/mezivillager/hacer/issues/916)) · §1.11 rule 5 amended 2026-10-22 ([#878](https://github.com/mezivillager/hacer/issues/878)) · §1.11 rule 5 amended 2026-10-23 ([#907](https://github.com/mezivillager/hacer/issues/907)) · §1.11 rule 4 amended 2026-10-24 ([#984](https://github.com/mezivillager/hacer/issues/984)) · §1.11 rules 4 and 5 amended 2026-10-24 ([#985](https://github.com/mezivillager/hacer/issues/985)) · §1.11 rule 5 amended 2026-10-29 ([#1029](https://github.com/mezivillager/hacer/issues/1029)) · §1.11 rules 4 and 5 amended 2026-12-22 ([#1123](https://github.com/mezivillager/hacer/issues/1123)) · §2 and §8 amended 2026-12-22 ([#380](https://github.com/mezivillager/hacer/issues/380)) and 2026-12-23 ([#381](https://github.com/mezivillager/hacer/issues/381))
 - **Amended by:** R769, R817, R825, R826, R836, R837
 - **Amends:** ADR-0008 §6, ADR-0009
 - **Supersedes:** ADR-0007
@@ -1277,23 +1277,33 @@ stop, and choosing it would keep ADR-0008's assertions 3, 4, 5 and 7 as goldens 
 properties. **This replaces `src/utils/wiringScheme` (3,435 production lines) and
 `src/utils/wireSharing.ts` (205) — 3,640 lines — it does not move them.**
 
-**`describeScene(doc, placements, routes, signals, options) → SceneDescription` — pure, serialisable,
-canonically ordered, fixed float precision, `schemaVersion`.** It must carry:
+**`describeScene(doc, placements, routes, chips, diagnostics) → SceneDescription` — pure, serialisable,
+canonically ordered, fixed float precision, `schemaVersion`** (amended 2026-12-23,
+[#381](https://github.com/mezivillager/hacer/issues/381)). `chips` is the chip registry: the document holds
+chip names only, and a renderer needs body sizes and pin widths. `diagnostics` is what `parseSpec` or
+`compileSpec` returned. Version 1 leaves out two things: **signal values**, which nothing produces
+before the run slice ([#382](https://github.com/mezivillager/hacer/issues/382)), and **colours**, which are the
+renderer's theme. It must carry:
 
 - stable part, net and pin ids, and an explicit **hierarchy path** so drill-down and level-of-detail
   are data, not renderer state;
-- **declared intent separate from geometry** — `kind`, `chipName`, pin names, widths, signal values
-  on one side; positions, sizes and route points on the other — so an agent can assert on meaning
+- **declared intent separate from geometry** — `kind`, `chip`, pin names and widths on one side; positions, sizes and route points on the other — so an agent can assert on meaning
   without parsing coordinates;
-- per-net **ordered segments with explicit endpoints** (not a point soup), each carrying its `netId`,
-  its `sourceKey` and the **channel/lane index** it used: that is what turns ADR-0008's assertions 4
+- **one wire per connection, its segments ordered and with explicit endpoints** (not a point soup). The
+  net's id and the source pin stand once on the wire, and each segment names its **`trunk`**, the pin
+  whose lane or track it runs on, in place of a channel/lane index: that is what turns ADR-0008's assertions 4
   and 5 from geometry guesses into equalities, and lets the overlap oracle classify same-source
   versus different-source without re-deriving the circuit;
+- **`unwired`: every connection with no wire**, as the net's id, `route`'s reason, and the pins left bare:
+  the source and the sinks the reason covers, where they exist. A renderer writes the net's name beside
+  each of those pins. It never draws a line for the net and never leaves it out silently, and it shows
+  an error only where a diagnostic names the net: `constant` and `no-sink` are legal, and `no-driver`
+  alone proves nothing, as above;
 - resolved **pin world positions keyed by `nodeId:pinName`**, where a `nodeId` is a part id **or**
   a chip I/O terminal's id (1.4) — an I/O terminal has a pin and it is drawn, and keying this by
   `partId` alone would leave assertion 6's own subject unaddressable;
-- **an instancing form — `{ geometryKey, transforms[], colors[], instanceIds[] }` — together with an
-  `instanceId → nodeId` map, mandatory in schema v1** even while the first renderer emits one node
+- **an instancing form — `{ geometryKey, transforms[], instanceIds[] }`, one group per chip, where
+  `instanceIds[i]` is the node drawn at `transforms[i]` — mandatory in schema v1** even while the first renderer emits one node
   per mesh. The measured reason: a 16-part chip is already **148 draw calls and 23,736 triangles**; a
   48-part circuit is **724 draw calls and 98,520 triangles, of which 472 (65%) are wire lines**; 200
   chips reach **1,800 draw calls** against R3F's published maximum of 1,000, or roughly 3 if
@@ -1539,9 +1549,10 @@ of its own (§2).
 
 **ADR-0008 (scene-graph routing testing layer) — amended, not superseded.** The layer stays, the
 `@react-three/test-renderer` suite is kept and re-pointed at the new renderer, and the overlap oracle
-(`expectNoWireOverlaps`, with its exempted same-confluence class) is kept and re-pointed at
-`describeScene`'s segments, which carry `netId` and `sourceKey` so it no longer re-derives the
-circuit. Its seven assertions become properties:
+(`expectNoWireOverlaps`, with its exempted same-confluence class) stays on the legacy canvas until §7.5
+deletes both. The new pipeline does not need it: `route`'s own test holds that no two pins share a
+track, and `describeScene` passes `route`'s segments through unchanged. ADR-0008's seven assertions
+become properties:
 
 | # | Assertion | Becomes |
 |---|---|---|
@@ -1555,11 +1566,19 @@ circuit. Its seven assertions become properties:
 
 3, 4, 5 and 7 collapse into one invariant — *two segments share a track only when they belong to the
 same pin's trunk* — which §2's lanes by pin are built to give. A property test holds it on the 20
-chips and on generated documents whose parts have at most five pins a side; `layout` spaces rows
-evenly, so taller neighbours can bring two pins to one level. It is worded by trunk and not by source
+chips and on generated documents whose parts have at most five pins a side. It is worded by trunk and not by source
 because sixteen parts drive the one `out` of `And16`, and any drawing joins them where they reach that
 pin. ADR-0008's stated limitation that "the oracle assumes junction-free test circuits" **dissolves**:
 there are no junctions.
+
+**Where the invariant can fail** (2026-12-23, [#381](https://github.com/mezivillager/hacer/issues/381)). Wires
+of two pins can share a track:
+- between two neighbours in a column with 12 or more pins between them, counting each part's fuller
+  side: `layout` spaces rows evenly, so tall parts can bring two pins to one level;
+- at a `pitch` of 1.5 or less: on 4 of the 20 chips at 1.5 and 19 at 1, and on none at 1.75 and above;
+- with about 1,000 `Mux` in one column, where lanes come closer than the coordinates' six decimals (900
+  is clean);
+- at hinted nodes, which need not sit on the lattice ([#385](https://github.com/mezivillager/hacer/issues/385)).
 
 **ADR-0009 (bus components as an entity; `'bus'` WireEndpoint) — superseded in the document, kept in
 the projection.** `BusComponent` and `WireEndpointType: 'bus'` leave the spec (1.2). Two things it

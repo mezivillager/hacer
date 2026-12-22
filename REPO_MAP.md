@@ -89,6 +89,7 @@ src/
 │   ├── hdl/          # HACK HDL parser + compiler, Project 1 HDL sources/fixtures
 │   ├── layout/       # layout (spec document → placements), chipBody.ts — a chip's body and pin positions
 │   ├── route/        # route (placed spec document → each net's wires, or why it has none)
+│   ├── scene/        # describeScene (placed and routed spec document → plain data for a renderer)
 │   ├── serialization/ # Circuit document save/load format (wired via persistenceActions)
 │   └── testing/      # .tst/.cmp parsers, test engine, implementation sources
 ├── lib/              # notify (Sonner-backed), utils (cn helper), demoTour, performanceModeStorage, chipCompletionStorage

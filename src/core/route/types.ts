@@ -5,7 +5,10 @@ export type PinKey = `${NodeId}:${string}`
 
 export interface Point { x: number; y: number; z: number }
 
-/** `trunk` is the pin the segment belongs to: two segments share a track only when they share a trunk. */
+/**
+ * `trunk` is the pin the segment belongs to: two segments share a track only when they share a trunk.
+ * The rule has limits (tall neighbours, a small pitch, very long columns, hinted nodes): ADR-0020 §8.
+ */
 export interface Segment { start: Point; end: Point; trunk: PinKey }
 
 /** `constant` (a literal has no pin) and `no-sink` (an output nobody reads) are legal nets. */
