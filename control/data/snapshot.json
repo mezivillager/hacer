@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T21:32:20.977Z",
+  "generatedAt": "2026-12-22T22:06:32.894Z",
   "head": {
-    "sha": "f12ac3df34725892036e1e811954642bf211d68c",
-    "date": "2026-12-23T00:31:31+03:00",
-    "subject": "docs(harness): a guard edit and a hidden assertion are each a verifier stop"
+    "sha": "12657dd442024a90ff7b38d1a3ed61858ca23a63",
+    "date": "2026-12-23T01:05:28+03:00",
+    "subject": "docs(harness): correct seven facts in the 2026-12-22 close record"
   },
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-22T21:32:20.977Z",
+      "fetchedAt": "2026-12-22T22:06:32.894Z",
       "status": "ok"
     }
   },
@@ -85,7 +85,7 @@
         "inProgress": 1,
         "needsHuman": 0,
         "staleClaims": [],
-        "agentReady": 1,
+        "agentReady": 2,
         "filedElsewhere": [],
         "next": null,
         "title": "Foundation audit: is the codebase structured for the autonomous loop? Measured audit, prioritized refactorings, fitness functions",
@@ -484,6 +484,8 @@
     "dormant": {
       "dormant": false,
       "agentPrs": [
+        1166,
+        1165,
         514
       ]
     }
@@ -1495,6 +1497,7 @@
           "project:foundation"
         ],
         "blocking": [
+          1144,
           219,
           174,
           173,
@@ -2220,6 +2223,7 @@
         "title": "A read of some bits of a driven signal is placed and wired as if nothing drove it",
         "labels": [
           "bug",
+          "agent-ready",
           "risk:1",
           "project:foundation"
         ],
@@ -2228,7 +2232,7 @@
         "rank": 1,
         "lane": "feature",
         "pickable": false,
-        "reason": "unshaped"
+        "reason": "blocked:#381"
       },
       {
         "number": 1154,
@@ -2481,6 +2485,43 @@
   "prs": {
     "open": [
       {
+        "number": 1166,
+        "title": "feat(scene): describe one placed and routed document for a renderer",
+        "url": "https://github.com/mezivillager/hacer/pull/1166",
+        "author": "mezivillager",
+        "labels": [
+          "risk:1",
+          "project:foundation"
+        ],
+        "headRefName": "feat/381-describe-scene",
+        "isDraft": false,
+        "createdAt": "2026-12-22T21:46:48Z",
+        "mergedAt": null,
+        "closes": [
+          381
+        ],
+        "verdicts": []
+      },
+      {
+        "number": 1165,
+        "title": "fix(hdl): a chip, pin or wire may be called constructor, toString, valueOf or hasOwnProperty",
+        "url": "https://github.com/mezivillager/hacer/pull/1165",
+        "author": "mezivillager",
+        "labels": [
+          "project:spine",
+          "risk:1",
+          "fidelity"
+        ],
+        "headRefName": "fix/1154-hdl-names",
+        "isDraft": false,
+        "createdAt": "2026-12-22T21:41:33Z",
+        "mergedAt": null,
+        "closes": [
+          1154
+        ],
+        "verdicts": []
+      },
+      {
         "number": 514,
         "title": "feat(lineage): lineage correct — the correction plan, one draft per dependent (DL-5)",
         "url": "https://github.com/mezivillager/hacer/pull/514",
@@ -2508,6 +2549,37 @@
       }
     ],
     "merged": [
+      {
+        "number": 1168,
+        "title": "docs(harness): the 2026-12-22 run's session record, rulings and ledger rows",
+        "url": "https://github.com/mezivillager/hacer/pull/1168",
+        "author": "mezivillager",
+        "labels": [
+          "project:harness",
+          "risk:0"
+        ],
+        "headRefName": "docs/session-record-2026-12-22",
+        "isDraft": false,
+        "createdAt": "2026-12-22T21:49:41Z",
+        "mergedAt": "2026-12-22T22:05:29Z",
+        "closes": [],
+        "verdicts": [
+          {
+            "verdict": "BLOCK",
+            "round": 1,
+            "model": "Claude Sonnet 5.6 (claude-sonnet-5-6), head 8b094892",
+            "at": "2026-12-22T21:59:50Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1168#issuecomment-7969283887"
+          },
+          {
+            "verdict": "PASS",
+            "round": 2,
+            "model": "Claude Sonnet 5.6 (claude-sonnet-5-6), head a3f3f1dc",
+            "at": "2026-12-22T22:05:06Z",
+            "url": "https://github.com/mezivillager/hacer/pull/1168#issuecomment-7969438535"
+          }
+        ]
+      },
       {
         "number": 1164,
         "title": "docs(harness): a guard edit and a hidden assertion are each a verifier stop",
@@ -4097,33 +4169,6 @@
             "url": "https://github.com/mezivillager/hacer/pull/1044#issuecomment-6508504540"
           }
         ]
-      },
-      {
-        "number": 1042,
-        "title": "chore(mission-control): a scenario suite that fails to run reads as metrics partial (#1024)",
-        "url": "https://github.com/mezivillager/hacer/pull/1042",
-        "author": "mezivillager",
-        "labels": [
-          "released",
-          "risk:1",
-          "project:mission-control"
-        ],
-        "headRefName": "fix/1024-suite-error",
-        "isDraft": false,
-        "createdAt": "2026-10-29T20:13:34Z",
-        "mergedAt": "2026-10-29T20:35:00Z",
-        "closes": [
-          1024
-        ],
-        "verdicts": [
-          {
-            "verdict": "PASS",
-            "round": 1,
-            "model": "Sonnet 5.5 (claude-sonnet-5-5)",
-            "at": "2026-10-29T20:29:45Z",
-            "url": "https://github.com/mezivillager/hacer/pull/1042#issuecomment-6507606599"
-          }
-        ]
       }
     ],
     "coverage": {
@@ -5072,6 +5117,14 @@
         "title": "Session record — 2026-12-05: the ready queue to 5% weekly usage, 24 PRs, and a required check GitHub had switched off",
         "status": null,
         "lines": 63
+      },
+      {
+        "file": "docs/harness/sessions/2026-12-22.md",
+        "date": "2026-12-22",
+        "kind": "record",
+        "title": "Session record — 2026-12-22: seven product PRs, a process review, and a run the owner steered twice",
+        "status": null,
+        "lines": 82
       }
     ]
   },
@@ -5740,10 +5793,58 @@
         "shouldHaveBeenCaughtBy": "a rule that a unit test asserts work done, not elapsed time",
         "mechanised": "no — the assertion form is not covered by #1107",
         "decision": "—"
+      },
+      {
+        "id": "L084",
+        "date": "2026-12-22",
+        "whatWentWrong": "A background job committed and pushed the synthesis PR's fix, and ended with exit 0 although the commit had failed the doc-path check. Its steps were joined with `;`, so the last one decided the exit code. Noticed two minutes later, because the remote head had not moved",
+        "shouldHaveBeenCaughtBy": "the job itself: `set -e`, and a comparison of the local and the remote head, which every later commit job of the run had",
+        "mechanised": "no — first occurrence",
+        "decision": "—"
+      },
+      {
+        "id": "L085",
+        "date": "2026-12-22",
+        "whatWentWrong": "The coordinator resolved a rebase conflict with a script whose check failed, and the next command in the same line went on with the rebase, so the commit held the conflict markers. Seen before the push, by comparing the changed lines with the verified head's, and redone",
+        "shouldHaveBeenCaughtBy": "the steps chained with `&&`; nothing in `scripts/`, the hooks or CI looks for a conflict marker in a commit",
+        "mechanised": "no — first occurrence",
+        "decision": "—"
+      },
+      {
+        "id": "L086",
+        "date": "2026-12-22",
+        "whatWentWrong": "The verifier of #1155 made two throwaway probe commits with the hooks switched off (`core.hooksPath=/dev/null`). Both were detached and went to a private test repository only, and it said so itself",
+        "shouldHaveBeenCaughtBy": "`verifier-brief.md`, which does not say how to run a probe that needs a commit. The run's next verifier brief (#1164) said only never to skip the hooks",
+        "mechanised": "no — first occurrence",
+        "decision": "—"
+      },
+      {
+        "id": "L087",
+        "date": "2026-12-22",
+        "whatWentWrong": "#1132 was blocked twice after its builder and the cloud suite were green: a part file's refusal came before the chip's own, and a correct chip was blamed for a broken part file. Both are about which error a learner reads, which no example test covered",
+        "shouldHaveBeenCaughtBy": "a random-design probe by the builder, before the first verifier. The briefs of #1124, #1125 and #1137 asked for one, and none of their three PRs was blocked",
+        "mechanised": "no — first occurrence",
+        "decision": "—"
+      },
+      {
+        "id": "L088",
+        "date": "2026-12-22",
+        "whatWentWrong": "The coordinator tried to take a criterion it could not meet out of #1047's text. The permission check of its own session refused, nothing changed, and the judge closed the issue instead (JDG-017)",
+        "shouldHaveBeenCaughtBy": "the coordinator: a criterion is changed by whoever decides the issue, never by the one who has to meet it",
+        "mechanised": "no — first occurrence",
+        "decision": "R933"
+      },
+      {
+        "id": "L089",
+        "date": "2026-12-22",
+        "whatWentWrong": "In the run's first 2 h 20 min, 61% of the tokens of the 26 finished agents went to harness and docs work and 35% to the product, and no product PR had merged. The owner asked what the drag was. With product work first, seven product PRs merged in the next 1 h 40 min",
+        "shouldHaveBeenCaughtBy": "the picking step: `ha-next` runs every due harness step before the first product claim",
+        "mechanised": "no — first occurrence",
+        "decision": "—"
       }
     ],
     "byMechanised": {
-      "no": 20,
+      "no": 26,
       "yes": 56,
       "other": 1,
       "partly": 6
@@ -7009,7 +7110,7 @@
     "mergesPerDay": [
       {
         "date": "2026-10-29",
-        "merges": 10
+        "merges": 9
       },
       {
         "date": "2026-10-30",
@@ -7025,20 +7126,20 @@
       },
       {
         "date": "2026-12-22",
-        "merges": 20
+        "merges": 21
       }
     ],
     "flow": {
       "days": 14,
-      "since": "2026-12-08T21:32:20.977Z",
-      "merged": 23,
+      "since": "2026-12-08T22:06:32.894Z",
+      "merged": 24,
       "openToMergeHours": {
         "median": 1.4,
         "p90": 1458.3
       },
       "blockedOnce": {
-        "count": 8,
-        "of": 16,
+        "count": 9,
+        "of": 17,
         "prs": [
           1122,
           1126,
@@ -7047,7 +7148,8 @@
           1130,
           1131,
           1132,
-          1139
+          1139,
+          1168
         ]
       },
       "coverage": {
@@ -7057,8 +7159,8 @@
           "without": []
         },
         "nonCode": {
-          "merged": 14,
-          "withVerdict": 7,
+          "merged": 15,
+          "withVerdict": 8,
           "without": [
             999,
             1001,
@@ -20698,21 +20800,12 @@
       },
       {
         "date": "2026-12-22",
-        "at": "2026-12-22T20:19:03.450Z",
+        "at": "2026-12-22T21:32:20.977Z",
         "byProject": {
-          "upkeep": [
-            939,
-            945,
-            946,
-            1009,
-            1010,
-            1062,
-            1133,
-            229,
-            256
-          ],
           "harness": [
-            1138,
+            1151,
+            1152,
+            1153,
             154,
             156,
             257,
@@ -20731,9 +20824,24 @@
             994,
             1037,
             1109,
-            1134,
-            1135,
             1140
+          ],
+          "upkeep": [
+            939,
+            945,
+            946,
+            1009,
+            1010,
+            1062,
+            1133,
+            1145,
+            1146,
+            1147,
+            1148,
+            1149,
+            1150,
+            229,
+            256
           ],
           "spine": [
             165,
@@ -20751,11 +20859,9 @@
             1089,
             1092,
             1104,
-            1123,
-            1124,
-            1125,
-            1137,
-            1141
+            1154,
+            1158,
+            1160
           ],
           "core": [
             179,
@@ -20809,7 +20915,6 @@
           ],
           "foundation": [
             325,
-            380,
             381,
             382,
             383,
@@ -20824,7 +20929,11 @@
             719,
             722,
             728,
-            742
+            742,
+            1144,
+            1161,
+            1162,
+            1163
           ],
           "lineage": [
             470,
@@ -20853,11 +20962,11 @@
     "items": [
       {
         "pr": null,
-        "sha": "f12ac3df34725892036e1e811954642bf211d68c",
+        "sha": "12657dd442024a90ff7b38d1a3ed61858ca23a63",
         "check": "ci",
         "conclusion": null,
         "completedAt": null,
-        "url": "https://github.com/mezivillager/hacer/actions/runs/51175134929/job/158054832156",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51181969312/job/158078513813",
         "line": null,
         "verdict": null,
         "fields": {},
@@ -20905,6 +21014,98 @@
         "verdict": "PASS",
         "fields": {
           "known": 71,
+          "new": 0
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1165,
+        "sha": "ff81f7ec02bd8fc93f775b41641a531091bb7692",
+        "check": "pr-hygiene",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T21:41:50Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51177167401/job/158061895375",
+        "line": "HYGIENE: PASS reviewable=8 test=76 excluded=0 files=3 issue=#1154 linked=fixes",
+        "verdict": "PASS",
+        "fields": {
+          "reviewable": 8,
+          "test": 76,
+          "excluded": 0,
+          "files": 3,
+          "issue": "#1154",
+          "linked": "fixes"
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1165,
+        "sha": "ff81f7ec02bd8fc93f775b41641a531091bb7692",
+        "check": "browser-qa",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T21:41:56Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51177167291/job/158061895579",
+        "line": "BROWSER-QA: skipped (no critical paths)",
+        "verdict": "SKIPPED",
+        "fields": {},
+        "disagrees": false
+      },
+      {
+        "pr": 1165,
+        "sha": "ff81f7ec02bd8fc93f775b41641a531091bb7692",
+        "check": "ci",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T21:44:38Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51177161014/job/158061873142",
+        "line": "LAYER-RATCHET: 64 known violations (34 production edges · 23 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
+        "verdict": "PASS",
+        "fields": {
+          "known": 64,
+          "new": 0
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1166,
+        "sha": "35ab2cbafcd2f294e97370baad9740106f6113d7",
+        "check": "pr-hygiene",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T21:47:09Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51178227809/job/158065570495",
+        "line": "HYGIENE: WARN reviewable=226 test=266 excluded=356 files=8 issue=#381 linked=fixes",
+        "verdict": "WARN",
+        "fields": {
+          "reviewable": 226,
+          "test": 266,
+          "excluded": 356,
+          "files": 8,
+          "issue": "#381",
+          "linked": "fixes"
+        },
+        "disagrees": false
+      },
+      {
+        "pr": 1166,
+        "sha": "35ab2cbafcd2f294e97370baad9740106f6113d7",
+        "check": "browser-qa",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T21:47:09Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51178224110/job/158065572680",
+        "line": "BROWSER-QA: skipped (no critical paths)",
+        "verdict": "SKIPPED",
+        "fields": {},
+        "disagrees": false
+      },
+      {
+        "pr": 1166,
+        "sha": "35ab2cbafcd2f294e97370baad9740106f6113d7",
+        "check": "ci",
+        "conclusion": "SUCCESS",
+        "completedAt": "2026-12-22T21:49:50Z",
+        "url": "https://github.com/mezivillager/hacer/actions/runs/51178224222/job/158065558019",
+        "line": "LAYER-RATCHET: 64 known violations (34 production edges · 23 test-only · 7 cycle edges in 3 cycles) · 6 engine globals suppressed · 0 new",
+        "verdict": "PASS",
+        "fields": {
+          "known": 64,
           "new": 0
         },
         "disagrees": false
@@ -27408,6 +27609,57 @@
         ],
         "assumes": null,
         "costIfWrong": "a comment wrap that no verifier notices passes in silence, as it does today. #1135 says when to reopen #1047."
+      },
+      {
+        "id": "R934",
+        "kind": "ruling",
+        "title": "Project 3 does not start headless before the surfaces epic exits; the clock work stays deferred",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:24",
+        "buildsOn": [
+          "R93"
+        ],
+        "amends": null,
+        "assumes": null,
+        "costIfWrong": "the spine has less to pick while #142 is open."
+      },
+      {
+        "id": "R935",
+        "kind": "ruling",
+        "title": "In `route`, a lane belongs to a pin, and two pins never share a track",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:32",
+        "buildsOn": [
+          "ADR-0020 §2"
+        ],
+        "amends": [
+          "ADR-0020 §2",
+          "ADR-0020 §8"
+        ],
+        "assumes": null,
+        "costIfWrong": "about 20 lines of lane arithmetic and one golden. Wires are 10 to 33% longer than with a lane per net."
+      },
+      {
+        "id": "R936",
+        "kind": "ruling",
+        "title": "What a `.tst` column prints when no fresh `eval` stands behind it",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:40",
+        "buildsOn": [
+          "ADR-0020 §1.11"
+        ],
+        "amends": null,
+        "assumes": null,
+        "costIfWrong": "one place in `runTest` changes. A learner who forgets `eval` sees a value and no message."
+      },
+      {
+        "id": "R937",
+        "kind": "ruling",
+        "title": "The first scene description keeps what ADR-0020 §2 makes mandatory",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:48",
+        "buildsOn": [
+          "ADR-0020 §2"
+        ],
+        "amends": null,
+        "assumes": null,
+        "costIfWrong": "three small fields that nobody reads until #383 and #172."
       }
     ],
     "edges": [
@@ -29527,6 +29779,40 @@
         "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:17"
       },
       {
+        "from": "R934",
+        "to": "R93",
+        "kind": "builds-on",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:25"
+      },
+      {
+        "from": "R935",
+        "to": "ADR-0020",
+        "kind": "builds-on",
+        "anchor": "§2",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:33"
+      },
+      {
+        "from": "R935",
+        "to": "ADR-0020",
+        "kind": "amends",
+        "anchor": "§2, §8",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:34"
+      },
+      {
+        "from": "R936",
+        "to": "ADR-0020",
+        "kind": "builds-on",
+        "anchor": "§1.11",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:41"
+      },
+      {
+        "from": "R937",
+        "to": "ADR-0020",
+        "kind": "builds-on",
+        "anchor": "§2",
+        "source": "docs/decisions/rulings/2026-12-22-hacer-loop.md:49"
+      },
+      {
         "from": "L046",
         "to": "R310",
         "kind": "introduced-by",
@@ -29621,6 +29907,12 @@
         "to": "R925",
         "kind": "introduced-by",
         "source": "docs/harness/ledger.md:94"
+      },
+      {
+        "from": "L088",
+        "to": "R933",
+        "kind": "introduced-by",
+        "source": "docs/harness/ledger.md:103"
       }
     ],
     "artefacts": [
@@ -30122,7 +30414,8 @@
         "citedBy": [
           "ADR-0018",
           "ADR-0019",
-          "R72"
+          "R72",
+          "R934"
         ]
       },
       {
@@ -30678,7 +30971,8 @@
         "id": "#380",
         "kind": "github",
         "citedBy": [
-          "ADR-0020"
+          "ADR-0020",
+          "R935"
         ]
       },
       {
@@ -30686,7 +30980,8 @@
         "kind": "github",
         "citedBy": [
           "ADR-0020",
-          "R329"
+          "R329",
+          "R937"
         ]
       },
       {
@@ -31542,7 +31837,8 @@
         "citedBy": [
           "R255",
           "R846",
-          "R848"
+          "R848",
+          "R935"
         ]
       },
       {
@@ -33049,7 +33345,8 @@
         "id": "#381",
         "kind": "github",
         "citedBy": [
-          "R826"
+          "R826",
+          "R937"
         ]
       },
       {
@@ -33064,7 +33361,8 @@
         "kind": "github",
         "citedBy": [
           "R827",
-          "R898"
+          "R898",
+          "R937"
         ]
       },
       {
@@ -34033,6 +34331,41 @@
         ]
       },
       {
+        "id": "#1143",
+        "kind": "github",
+        "citedBy": [
+          "R935"
+        ]
+      },
+      {
+        "id": "#1156",
+        "kind": "github",
+        "citedBy": [
+          "R935"
+        ]
+      },
+      {
+        "id": "#1137",
+        "kind": "github",
+        "citedBy": [
+          "R936"
+        ]
+      },
+      {
+        "id": "#1159",
+        "kind": "github",
+        "citedBy": [
+          "R936"
+        ]
+      },
+      {
+        "id": "#383",
+        "kind": "github",
+        "citedBy": [
+          "R937"
+        ]
+      },
+      {
         "id": "FID-001",
         "kind": "inbox-entry",
         "title": "Adopt the reference clock contract for Phase 0.6: tick samples, tock commits",
@@ -34318,6 +34651,13 @@
         "title": "ADR-0020 §1.11 records that a bare `output-list` name takes its pin's width, as the web IDE does, and not the book's `%B1.1.1`",
         "status": "proposed",
         "source": "docs/harness/fidelity-inbox.md:846"
+      },
+      {
+        "id": "FID-042",
+        "kind": "inbox-entry",
+        "title": "ADR-0020 §1.11 rule 5 names the reference each `.tst` state reading follows",
+        "status": "proposed",
+        "source": "docs/harness/fidelity-inbox.md:862"
       },
       {
         "id": "HRN-001",
@@ -35319,6 +35659,48 @@
         "date": "2026-12-05",
         "title": "A wall-clock assertion failed under load: `fromLegacyCircuit`'s \"under 500 ms\" case took 702 ms on a busy laptop and passed on a rerun of the full suite. HRN-022's class, whose mechanism (`lint:test-timeouts`, #1107) covers child processes and test limits, not assertions on elapsed time",
         "source": "docs/harness/ledger.md:98"
+      },
+      {
+        "id": "L084",
+        "kind": "ledger-row",
+        "date": "2026-12-22",
+        "title": "A background job committed and pushed the synthesis PR's fix, and ended with exit 0 although the commit had failed the doc-path check. Its steps were joined with `;`, so the last one decided the exit code. Noticed two minutes later, because the remote head had not moved",
+        "source": "docs/harness/ledger.md:99"
+      },
+      {
+        "id": "L085",
+        "kind": "ledger-row",
+        "date": "2026-12-22",
+        "title": "The coordinator resolved a rebase conflict with a script whose check failed, and the next command in the same line went on with the rebase, so the commit held the conflict markers. Seen before the push, by comparing the changed lines with the verified head's, and redone",
+        "source": "docs/harness/ledger.md:100"
+      },
+      {
+        "id": "L086",
+        "kind": "ledger-row",
+        "date": "2026-12-22",
+        "title": "The verifier of #1155 made two throwaway probe commits with the hooks switched off (`core.hooksPath=/dev/null`). Both were detached and went to a private test repository only, and it said so itself",
+        "source": "docs/harness/ledger.md:101"
+      },
+      {
+        "id": "L087",
+        "kind": "ledger-row",
+        "date": "2026-12-22",
+        "title": "#1132 was blocked twice after its builder and the cloud suite were green: a part file's refusal came before the chip's own, and a correct chip was blamed for a broken part file. Both are about which error a learner reads, which no example test covered",
+        "source": "docs/harness/ledger.md:102"
+      },
+      {
+        "id": "L088",
+        "kind": "ledger-row",
+        "date": "2026-12-22",
+        "title": "The coordinator tried to take a criterion it could not meet out of #1047's text. The permission check of its own session refused, nothing changed, and the judge closed the issue instead (JDG-017)",
+        "source": "docs/harness/ledger.md:103"
+      },
+      {
+        "id": "L089",
+        "kind": "ledger-row",
+        "date": "2026-12-22",
+        "title": "In the run's first 2 h 20 min, 61% of the tokens of the 26 finished agents went to harness and docs work and 35% to the product, and no product PR had merged. The owner asked what the drag was. With product work first, seven product PRs merged in the next 1 h 40 min",
+        "source": "docs/harness/ledger.md:104"
       },
       {
         "id": "PRD-001",
