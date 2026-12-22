@@ -279,13 +279,30 @@ describe("a part that is no builtin resolves from the caller's sources (#165)", 
       ['itself as a part', UNDERSCORE, 'MyNot(in=a, out=na); Xor(a=b, b=b, out=nb);', 'Line 1: Cannot use chip Xor to implement itself'],
       ['an input it leaves unconnected', UNDERSCORE, 'MyNot(out=na); MyNot(in=b, out=nb);', unconnected('MyNot')],
       ['a signal it drives twice', UNDERSCORE, 'MyNot(in=a, out=na); MyNot(in=b, out=na);', 'Line 1: Signal "na" is driven by more than one part'],
-      ['a signal it drives twice, beside a pin declared twice', TWO_INS, 'MyNot(in=a, out=na); MyNot(in=b, out=na);', 'Line 1: Signal "na" is driven by more than one part'],
+      ['a signal no part drives, beside a pin declared twice', TWO_INS, 'MyNot(in=a, out=na); MyNot(in=b, out=na);', 'Line 1: Signal "nb" is read by part "And" but no part produces it'],
       ['a part with no source, beside a file that does not parse', SYNTAX, 'MyNot(in=a, out=na); Zzz(in=b, out=nb);', 'Line 1: Unknown chip-part: "Zzz"'],
       ['another part miswired, beside a file that does not parse', SYNTAX, 'MyNot(in=a, out=na); Not(inn=b, out=nb);', noInn('Not')],
       ['a read of its own OUT, beside a file that does not parse', SYNTAX, 'MyNot(in=a, out=na); Not(in=out, out=nb);', 'Line 1: Cannot use output pin as input'],
       ['another part miswired, beside a file of another chip', WRONG_NAME, 'MyNot(in=a, out=na); Not(inn=b, out=nb);', noInn('Not')],
     ])('the chip under test before a broken part file: %s', (_, myNot, inverters, error) => {
       expectRefused({ MyNot: myNot }, error, xorOf(`${inverters} ${GATES}`))
+    })
+
+    const declaring = (name: string, pins: string): string => `CHIP ${name} { ${pins} PARTS: Not(in=in, out=out); }`
+    it.each([
+      ['as an IN and an OUT', 'IN in, out; OUT out;', 'out'],
+      ['at two widths', 'IN in[2], in; OUT out;', 'in'],
+    ])('a part file with a pin declared twice, not the wires to it: %s', (_, pins, pin) => {
+      expectRefused({ MyNot: declaring('MyNot', pins) }, `MyNot.hdl: Duplicate pin name: "${pin}"`)
+    })
+
+    it('a pin declared twice two files down, not the correct part file above it', () => {
+      expectRefused({ MyNot: MY_NOT_OVER_MY_INV, MyInv: declaring('MyInv', 'IN in, out; OUT out;') }, 'MyInv.hdl: Duplicate pin name: "out"')
+    })
+
+    it('a signal only an unparsed part file drives, by the name the chip gives it', () => {
+      const sliced = xorOf('Not(inn=b, out=nb); MyNot(in=a, out=na); And(a=na[0..3], b=b, out=out);')
+      expectRefused({ MyNot: SYNTAX }, `${noInn('Not')}; Line 1: Part "And" pin "a" width 1 != slice "na[0..3]" width 4`, sliced)
     })
 
     it.each([
