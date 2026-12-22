@@ -444,7 +444,7 @@ from that run's own log, rulings, state and queue files, cited as "run 2026-12-0
 | median reviewable lines | **28**: code PRs 24, docs PRs 168 (the last window: 95, code 87.5, docs 197). Over 400: 0. The largest are #1079 (361) and #1102 (314) | measured: the first run's script (`docs/research/2026-09-continual-refinement/evidence/first-retro-run.md`), equal to the `HYGIENE:` line of all 43 `pr-hygiene` logs |
 | verdicts | 42 of 43 have a `## Verifier verdict: PASS`: 12 Opus, 21 Sonnet, 9 coordinator reviews. #1119 has none. **0 BLOCK on a merged PR**; 2 on #1071, still open | measured: verdict headings and `Verified on:` lines in each PR's comments, same script |
 | overturned | **0**: the label has never been applied. Candidates: #1048, whose nit 1 is a wrong red that the base passed, fixed by #1090; and #1042, whose nit 1 shows the PR body's hook premise false for a hook inside a `describe`, fixed by #1093. Both PASSes predate #1070's rule. #1088 is not one: its nit shows the input out of contract (no caller), and #1098 fixed it before one existed | measured: `gh pr list --state all --label overturned --limit 200` printed nothing; the verdict comments |
-| escaped defects | **2, inferred:** #1058 (`sev:high`): `.cmp` cells graded as guessed numbers, in `parseCellValue` since `dce56fa3` (2026-03-26), found by the fidelity digest; and #1037, the unquoted `$1` in `.husky/commit-msg`, found by a builder. The others were known at merge, as verifier findings filed as follow-ups | inferred: reading the window's 34 issues; `git log -S` |
+| escaped defects | **2, inferred:** #1058 (`sev:high`): `.cmp` cells graded as guessed numbers, in `parseCellValue` since `3b307379`, found by the fidelity digest; and #1037, the unquoted `$1` in `.husky/commit-msg`, found by a builder. The others were known at merge, as verifier findings filed as follow-ups | inferred: reading the window's 34 issues; `git log -S` |
 | tokens per merged PR | **349,647** for the 2026-10-29 run (5,244,711 over 35 agents, 15 PRs), as its §2 reports it; `unmeasured` under README § *What to measure*, since 7 `run-reviews` reviews report no count (HRN-027). **unmeasured** for run 2026-12-05, whose files hold no count, and for 2026-10-30, whose record has no such line | measured: 2026-10-29 §2; a search of the run's files |
 | owner minutes per merged PR | **unmeasured**. Proxy: 1 `needs-human` issue opened, #1091, closed after 1 h 26 min. #870, #993 and #677 are open from before the window | measured: the window's issues by label |
 | follow-up volume | 34 issues opened, 8 still open: #1037, #1047, #1056, #1062, #1089, #1092, #1104, #1109 | measured: `gh issue list --state all --search "created:2026-10-29..2026-12-22"`, filtered to the window's times |
@@ -1607,7 +1607,7 @@ A required check that cannot start is seen at orient, before a build waits on it
     53 days. #470's PR #514 has a BLOCK, now conflicts, and has been still for 88. The two also hold two of
     dormant mode's five places.
   - No open issue covers it (searched `claim release closed`, `claim refs merged` and `paused claim stale`).
-    #203 and #156 name stale claims in passing, and both are unshaped.
+    #203 names stale claims in passing, and is unshaped.
 - **Cost if wrong:** two more lines at orient. A sweep could free a claim on an issue closed by mistake; it is
   claimed again after reopening.
 - **Decides:** the inbox panel (`inbox-panel-brief.md`); the owner may override
@@ -1719,8 +1719,9 @@ A due retro or process review is either dispatched or passed over with a written
 - **Status:** proposed
 - **Evidence:**
   - README § *How this process changes* path 4 asks this run for the first quarterly proposal.
-  - Unused: the lane's audit log has 14 rows, the last on 2026-09-21T09:52Z. 200 PRs have merged since
-    (measured: `node scripts/run-prs.mjs --from 2026-09-21T09:53Z --to 2026-12-22T17:11Z`), and five retros in a
+  - Unused: the lane's audit log has 14 rows, the last on 2026-09-21T09:52Z. 397 PRs have merged since,
+    366 without Dependabot's (measured: GitHub's PR search from 2026-09-21T09:53Z to 2026-12-22T17:11Z;
+    `scripts/run-prs.mjs` stops at 200), and five retros in a
     row found no new row. README § *Budgets* still asks for one run per head on every `risk:1` or `risk:2` PR.
   - Little shown for it: `model-tiering.md` records 0 of 2 real blockers caught, by a reviewer that cannot run
     commands. No ruling or record in those windows reports missing it.
