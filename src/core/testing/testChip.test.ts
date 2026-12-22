@@ -326,3 +326,12 @@ describe("a part that is no builtin resolves from the caller's sources (#165)", 
     })
   })
 })
+
+describe('a name that is a member of Object.prototype (#1154)', () => {
+  it.each(['__proto__', '__defineGetter__'])('%s is refused for its "_", as any other name', (name) => {
+    const hdl = { path: 'Foo.hdl', source: `CHIP Foo { IN in; OUT out; PARTS: Not(in=in, out=${name}); Not(in=${name}, out=out); }` }
+    expect(testChip(hdl, { path: 'Foo.tst', source: 'output;' }, { path: 'Foo.cmp', source: '| in |' }).error).toBe(
+      `Line 1: Name "${name}" contains "_": a name is a letter, then letters and digits`,
+    )
+  })
+})
