@@ -41,7 +41,8 @@ Cost if wrong: about 20 lines of lane arithmetic and one golden. Wires are 10 to
 Builds on: ADR-0020 §1.11
 Four readings, each taken from a reference (#1137, built in #1159). An output before the first `eval` prints the chip evaluated at inputs 0, and is
 not refused. A `set` on an OUT or on a wire is taken. A `load` starts a fresh chip, as the web IDE's page does and its CLI grader does not. A
-`time` column prints 0 until the parser accepts `tick`; no clock is built, so R934 holds. FID-042 asks for the four in the ADR with their sources.
+`time` column prints 0 until the parser accepts `tick`; no clock is built, so R934 holds. FID-042 asks that the ADR names the
+reference behind the `load`, `set` and `time` readings, and behind a script with no `load`.
 Cost if wrong: one place in `runTest` changes. A learner who forgets `eval` sees a value and no message.
 
 ## R937 — The first scene description keeps what ADR-0020 §2 makes mandatory
