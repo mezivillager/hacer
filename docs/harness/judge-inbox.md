@@ -544,7 +544,7 @@ reused.
 - **Evidence:**
   - No plan slice has merged since #1028 (2026-10-23); 47 other PRs have (both reviews).
   - `shapeDueLines` (`scripts/backlog.logic.mjs`) picks the lowest-numbered unshaped issue, and only when a row has nothing pickable. When both reviews ran it named #151, a tamper flag, for foundation, while #380 (N.5) and #382 (N.7) were unshaped with no open blocker. This run then shaped #380 by hand, behind #184.
-  - One follow-up chain runs five generations from the slice #1013: #1014, #1026, #1054, #1087, #1098. The first three are each marked "depth 1". `src/core/layout`, `parseSpec` and `fromLegacyCircuit` have no caller outside `src/core` (grep over `src/`).
+  - One chain runs through five PRs, #1013, #1025, #1053, #1088 and #1098, by way of four follow-up issues: #1014, #1026, #1054 and #1087. The first three issues are each marked "depth 1". `src/core/layout`, `parseSpec` and `fromLegacyCircuit` have no caller outside `src/core` (grep over `src/`).
 - **Options:**
   - (A) Both rules: plan slices first, with `shape due:` in `N.<n>` order whenever no slice is pickable; and a follow-up carries its true generation, where from the second on it is `agent-ready` only if a shipped surface or an official vector reaches the defect. Otherwise it becomes a line on the first issue that will use the code.
   - (B) Plan order only.
