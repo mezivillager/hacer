@@ -495,6 +495,7 @@ export function compileHDL(ast: HDLChip, registry: ChipRegistry): HDLCompileResu
   const orderedParts = order.map((i) => resolved[i])
 
   // 5. Build evaluator closure
+  const ownPins = new Set([...ast.inputs, ...ast.outputs].map((p) => p.name))
   const evaluate: CompiledEvaluator = (inputs, ctx) => {
     const signals: Record<string, number> = {}
     for (const pin of ast.inputs) signals[pin.name] = inputs[pin.name] ?? 0
@@ -520,7 +521,7 @@ export function compileHDL(ast: HDLChip, registry: ChipRegistry): HDLCompileResu
           ? writeSubBus(partInputs[conn.internal] ?? 0, value, conn.internalSlice.start, bits)
           : value
       }
-      const partOutputs = ctx.evalChip(def, partInputs, { ...ctx, depth: ctx.depth + 1 })
+      const partOutputs = ctx.evalChip(def, partInputs, { ...ctx, depth: ctx.depth + 1, onWires: undefined })
       for (const conn of part.connections) {
         const outPin = def.outputs.find((p) => p.name === conn.internal)
         if (!outPin) continue // not an output pin
@@ -537,6 +538,7 @@ export function compileHDL(ast: HDLChip, registry: ChipRegistry): HDLCompileResu
 
     const result: Record<string, number> = {}
     for (const pin of ast.outputs) result[pin.name] = signals[pin.name] ?? 0
+    ctx.onWires?.(Object.fromEntries(Object.entries(signals).filter(([name]) => !ownPins.has(name))))
     return result
   }
 
