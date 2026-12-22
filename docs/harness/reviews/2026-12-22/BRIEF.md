@@ -18,6 +18,8 @@ about 20 s). Every other number names its source. *Inferred* marks what was not 
 | The conformance count shows on Mission Control | Yes (#950): 22 of 39 scripts pass, Project 1 at 16 of 16, Project 2 at 6 of 6, Projects 3 to 5 at 0 of 17 (`node scripts/mission-control/collect.mjs --json`, `metrics.conformance`) |
 | HRN-019, 021, 023, 024 decided | All four built: #958, #1050, #1057, #1069 |
 | Harness against product merges | §2's table |
+| The share of merges from a plan slice, inbox inflow against outflow | Not measured by this brief |
+| Whether a run began without the owner starting it | No; R903 keeps it so |
 | The five owner decisions | Decided by the new judge role (R889) as JDG-001 to JDG-005; the owner overrode JDG-003 (R903: he starts every run) |
 
 ## 2. The runs
@@ -28,9 +30,10 @@ gaps longer than a day are 5.7 days (from 10-24), 36.0 (from 10-30) and 16.3 (fr
 | Window | Runs | Merged | harness | foundation | spine | Weekly meter |
 |---|---|---|---|---|---|---|
 | 10-22 08:30Z → 10-23 20:06Z | loop-to-80, loop-to-90, loop-to-97 | 21 | 15 | 7 | 0 | 70% → 79%, 84% → 87%, 89% → 93% |
-| 10-23 20:06Z → 10-24 00:51Z | loop-to-12 | 18 | 6 | 7 | 6 | 3% → 10% |
+| 10-23 20:06Z → 10-24 00:51Z | loop-to-12 | 17 | 5 | 7 | 6 | 3% → 10% |
 | 10-29 18:19Z → 10-30 00:55Z | loop-to-90 | 15 | 8 | 3 | 4 | 51% → 73% |
-| 10-30 | skill-text changes, no loop | 3 | 1 | 0 | 0 | — |
+| 10-24 and 10-30, after a close | the session records of loop-to-12 (#1035) and of the 10-29 run (#1077) | 2 | 2 | 0 | 0 | — |
+| 10-30 | skill-text changes, no loop (#1079, #1081) | 2 | 0 | 0 | 0 | — |
 | 12-05 15:55Z → 21:20Z | queue | 24 | 16 | 3 | 3 | closed at 4% of an allowed 5% |
 
 A PR can carry two project labels, and one PR (#1119, polish) merged outside these windows. The last run closed without
@@ -54,7 +57,7 @@ its record; #1122 adds it.
   tasks, all inbox reviews, and 79 issues read `unshaped`.
 - **Cost:** 19,769,325 subagent tokens over 112 agents for 50 merged PRs in the five October runs, 395,387 each (the records'
   `Subagent tokens:` lines). The December run kept no count.
-- **Size of the process:** 5,482 lines in `docs/harness/*.md`, 551 numbered rulings, 83 ledger rows once #1122 lands.
+- **Size of the process:** 5,482 lines in `docs/harness/*.md`, 550 numbered rulings, 83 ledger rows once #1122 lands.
 - **Waiting on the owner:** #993 (since 10-22), #870 (since 10-21), #677 (since 10-02).
 
 **Not measured:** the coordinator's own tokens, the owner's minutes, escaped defects, and whether anyone reads the records.

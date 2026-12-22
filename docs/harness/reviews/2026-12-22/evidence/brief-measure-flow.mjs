@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The GitHub numbers BRIEF.md cites, re-measurable by the reviewer rather than taken on trust.
 // Usage: node brief-measure-flow.mjs [--from 2026-10-22T08:35:00Z] [--to 2026-12-22T17:12:00Z] [--repo mezivillager/hacer]
-// Needs an authenticated `gh`. Read-only. "Open now" counts move; the dated windows do not.
+// Needs an authenticated `gh`. Read-only. "Open now" counts move, and issue searches count by whole day; the PR windows do not move.
 import { execFileSync } from 'node:child_process'
 
 const arg = (name, fallback) => {
@@ -18,7 +18,7 @@ const RUNS = [
   ['10-22 loop-to-97', '2026-10-22T21:16:00Z', '2026-10-23T20:05:59Z'],
   ['10-23 loop-to-12', '2026-10-23T20:06:00Z', '2026-10-24T00:51:29Z'],
   ['10-29 loop-to-90', '2026-10-29T18:19:00Z', '2026-10-30T00:55:30Z'],
-  ['12-05 queue', '2026-12-05T15:55:00Z', '2026-12-06T21:25:00Z'],
+  ['12-05 queue', '2026-12-05T15:55:00Z', '2026-12-05T21:30:00Z'],
 ]
 const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 256 << 20 })
 const json = (...args) => JSON.parse(gh(...args))
