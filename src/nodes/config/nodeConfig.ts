@@ -1,4 +1,5 @@
 // Node configuration - dimensions, colors, and geometry for circuit I/O nodes
+import { TERMINAL_PIN_OFFSET } from '@/core'
 import { colors } from '@/theme'
 
 /**
@@ -110,14 +111,11 @@ export const JUNCTION_CONFIG = {
 export function calculateNodePinPosition(
   nodeType: 'input' | 'output'
 ): { x: number; y: number; z: number } {
-  const bodyHalfWidth = NODE_DIMENSIONS.BODY_WIDTH / 2
-  const pinOffset = bodyHalfWidth + NODE_DIMENSIONS.PIN_RADIUS
-
   if (nodeType === 'output') {
     // Output node has input pin on left
-    return { x: -pinOffset, y: 0, z: 0 }
+    return { x: -TERMINAL_PIN_OFFSET, y: 0, z: 0 }
   }
 
   // Input nodes have output pin on right
-  return { x: pinOffset, y: 0, z: 0 }
+  return { x: TERMINAL_PIN_OFFSET, y: 0, z: 0 }
 }
