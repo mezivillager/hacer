@@ -492,7 +492,7 @@ reused.
 
 ### JDG-016 · What is left of #151 (tamper flag, `risk:2`): build the sticky PR comment, extend the existing warning and make the verifier answer it, or close it as delivered?
 - **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** #151; `shape due: #151 · foundation` from `node scripts/backlog.mjs ready`
-- **Status:** proposed
+- **Status:** filed (#1138)
 - **Evidence:**
   - Delivered, read on `main` 6eef2e35: the oracle paths, renames out of them and the weakened-test flag warn (#941, PR #1015); a refactor PR that loses assertions fails (#942); undeclared ratchet growth fails (#406, #429).
   - Foundation plan item 1.6 asks for the flag on the vectors, the differential harness and the characterization goldens only (`docs/research/2026-09-21-foundation-audit/REPORT.md` §6). All three are protected.
@@ -519,7 +519,7 @@ reused.
 
 ### JDG-017 · Is #1047 finished (only a live `expect(` counts as a witness, not one in a comment or a string), or closed, after three blocked attempts?
 - **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** #1047; R928; PR #1071's two BLOCK verdicts (issuecomment-6511579893, issuecomment-6512009468); PR #1128's (issuecomment-7961618932)
-- **Status:** proposed
+- **Status:** filed (#1138)
 - **Evidence:**
   - R928 sent the next run to the TypeScript scanner in `devDependencies`. Read on `main` 6eef2e35: `.github/workflows/pr-hygiene.yml` runs `node scripts/pr-hygiene.mjs` on `pull_request_target` from the base checkout, with "no `pnpm install`, no third-party actions" as a stated guard, so `typescript` is not installed there.
   - #1071's two BLOCKs came from telling strings apart from regexes and JSX text by hand. For the second, the verifier appended ` // expect(a).toBe(1)` to every test line without an `expect(`: the `/` of a closing or self-closing JSX tag made 150 of 52,695 read wrongly. On the tests as they are, only string-literal lines differed.
@@ -536,4 +536,70 @@ reused.
   The coordinator recommends (E), because three attempts were blocked, each for hiding live assertions, which is the worse error, and no real PR has hit the gaps. (B) and (C) add a weaker guard or code to maintain. The coordinator does not drop a criterion on its own ruling, so this entry asks.
 - **Cost of delay:** Low. #1047 keeps its claim, and #1071 and #1128 stay open and count toward dormant mode.
 - **Cost if wrong:** Under (E), a refactor PR that turns an assertion into a comment or a string can pass the refactor rule, as today; the verifier still reads the diff.
+- **Decides:** the judge (`judge-brief.md`); the owner may override
+
+### JDG-018 · Does a foundation or spine slot take the next plan slice before any follow-up, and is a second-generation follow-up filed only when something shipped can reach it?
+- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** S1 and S2 in `docs/harness/reviews/2026-12-22/SYNTHESIS.md`
+- **Status:** proposed
+- **Evidence:**
+  - No plan slice has merged since #1028 (2026-10-23); 47 other PRs have (both reviews).
+  - `shapeDueLines` (`scripts/backlog.logic.mjs`) picks the lowest-numbered unshaped issue, and only when a row has nothing pickable. Today it names #151 for foundation. #380 (N.5) and #382 (N.7) have no open blocker (`gh api …/dependencies/blocked_by`).
+  - One follow-up chain runs five generations, #1013 to #1098, each marked "depth 1". `src/core/layout`, `parseSpec` and `fromLegacyCircuit` have no caller outside `src/core` (grep over `src/`).
+- **Options:**
+  - (A) Both rules: plan slices first, with `shape due:` in `N.<n>` order whenever no slice is pickable; and a follow-up carries its true generation, where from the second on it is `agent-ready` only if a shipped surface or an official vector reaches the defect. Otherwise it becomes a line on the first issue that will use the code.
+  - (B) Plan order only.
+  - (C) Keep both rules as they are.
+
+  The coordinator recommends (A), because each rule alone leaves the other way to stall. The grading chain that found #1058 passes the test, so it would still have been built.
+- **Cost of delay:** the next run picks follow-ups again; N.5 has waited since 2026-10-23.
+- **Cost if wrong:** a real defect in unused code waits for its first caller, with the line on that issue as the reminder.
+- **Decides:** the judge (`judge-brief.md`); the owner may override
+
+### JDG-019 · Is the fidelity verdict enforced before the merge, or does ADR-0018 change to say it comes after?
+- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** S3 in `docs/harness/reviews/2026-12-22/SYNTHESIS.md`; HRN-034; L079
+- **Status:** proposed
+- **Evidence:**
+  - Of 22 PRs that changed a non-test file under `src/core` or `src/simulation`, 1 had its verdict before the merge, 9 after and 12 never (review 1 and review 2).
+  - Two of the nine came back mixed on #1016 and #1048, which verifiers had passed; that became #1058 (`sev:high`).
+  - ADR-0018 §2 asks for the verdict before the merge of a semantic PR, and R925 ended coordinator waivers. #1090 merged without one after that.
+- **Options:**
+  - (A) `merge-on-green` refuses such a PR without a fidelity verdict or a `Fidelity: not semantic — <reason>` line that the verifier confirms in its own verdict.
+  - (B) ADR-0018 changes to a batch after merge, and releases may ship an unreviewed reading.
+  - (C) Leave the rule to the coordinator's memory.
+
+  The coordinator recommends (A). The product's claim is engineering truth, and memory missed #1090.
+- **Cost of delay:** each engine PR until then depends on the coordinator remembering.
+- **Cost if wrong:** one more reviewer per semantic PR, or one line per PR that is not.
+- **Decides:** the judge (`judge-brief.md`); the owner may override
+
+### JDG-020 · What counts toward dormant mode, and when is an idle agent PR closed?
+- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** S5 and S6 in `docs/harness/reviews/2026-12-22/SYNTHESIS.md`
+- **Status:** proposed
+- **Evidence:**
+  - `ready` printed `DORMANT MODE — 6 open agent PRs` (cap 5) while four of the six were this cycle's own documents and guard fix. The one pickable product task, #1123, was behind it.
+  - #514 has carried a BLOCK since 2026-09-25, with its claim held.
+- **Options:**
+  - (A) `risk:0` docs-only PRs do not count; an agent PR idle for 14 days is closed with a comment naming its branch and what was left, and its claim is released. #514 is the first.
+  - (B) Only the first half.
+  - (C) Keep the count as it is.
+
+  The coordinator recommends (A). The cap protects review capacity for code, and a closed PR's branch can be picked up again.
+- **Cost of delay:** each review cycle stops product work, or teaches coordinators to pass the banner, as this run did.
+- **Cost if wrong:** docs PRs pile up unseen, or a parked PR someone meant to finish has to be reopened.
+- **Decides:** the judge (`judge-brief.md`); the owner may override
+
+### JDG-021 · Does JDG-004's exception to "foundation first" extend to Project 3, headless only?
+- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** S9 in `docs/harness/reviews/2026-12-22/SYNTHESIS.md`; #177; #207
+- **Status:** proposed
+- **Evidence:**
+  - #177 lists #193 and #378 as blockers, and both are closed. All 8 Project 3 scripts score 0.
+  - JDG-004 opened Project 2 on the grading path, and #1027 and #1028 took it to 6 of 6 in under two days.
+  - Clocked chips need `tick` and `tock` in the `.tst` parser (#207) and state between rows, which no engine work covers yet.
+- **Options:**
+  - (A) Yes, after a fidelity verdict on clock semantics, and after #1123 to #1125. First tasks: that verdict, #207's parser half, then DFF and Bit against their vectors.
+  - (B) No: N.5 to N.7 first.
+
+  The coordinator recommends (A). The spine is empty again after #1125, and the work shares no file with the renderer slices.
+- **Cost of delay:** none until #1125 merges.
+- **Cost if wrong:** clock semantics are built before the new store exists, and part of the wiring is redone.
 - **Decides:** the judge (`judge-brief.md`); the owner may override

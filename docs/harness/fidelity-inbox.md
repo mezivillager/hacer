@@ -791,6 +791,7 @@ A `.tst` `set` whose value does not fit its pin has one reading on the grading p
   - **The web IDE's UI** compares cell by cell, a cell that is all `*` after trimming matching any cell (`../web-ide/components/src/compare.ts:47`), on cells its CMP grammar reads; the grammar skips whitespace between lines and takes `\r\n` (`../web-ide/simulator/src/languages/grammars/cmp.ohm`, `base.ohm:37`).
   - HACER after #1102 takes the UI's reading on both: a `*` cell of any width matches (`src/core/testing/engine.ts`, `matches`), and `parseCmp` drops blank lines and trims each line outside its pipes (`src/core/testing/cmpParser.ts`, unchanged by #1102). So `|*|` against a printed `|     10 |`, and a blank or indented line mid-`.cmp`, pass in HACER and in the UI and fail in the Java tools and the runner.
   - No vendored vector reaches either: `conformance/vectors/05/CPU.cmp` has 86 `*` cells, all `*******` in a 7-character column, and no `.cmp` under `conformance/vectors/` has a blank, indented or CRLF line (2026-12-05). A learner's own `.cmp` reaches both through `hacer test` and the MCP `hacer_hdl` tool.
+  - **Added 2026-12-22**, from the fidelity verdict on merged PR #1090 (issuecomment-7963615988): the graders also disagree on `.cmp` lines with no printed line beside them. For a header with no `output-list`, the runner fails (`../web-ide/simulator/src/projects/runner.ts:108`) while the UI passes (`../web-ide/components/src/compare.ts:40`) and, by reading, so do the Java tools. HACER passes `|x|` as the UI does, but errors on `|x|` with a row under it, which the runner fails and the UI passes. The panel should name one grader for both shapes and for an empty `.cmp`. #1089 waits for that: its behaviour is live, but its evidence cites a comparison that does not grade chips.
 - **Review note:** the fidelity verdict comment on PR #1102 (2026-12-05)
 
 **Draft issue body**
@@ -805,3 +806,53 @@ Where the Java tools, the web IDE's runner and its UI grade a `.cmp` line differ
 `pnpm exec vitest run --project node src/core/testing --maxWorkers=3 && pnpm run test:differential`
 ## Blocked by
 #1058 (PR #1102)
+
+### FID-039 · A part file for a primitive HACER has no builtin for says so
+- **Date:** 2026-12-22 · **Target epic:** #139 spine
+- **Status:** proposed
+- **Why:** after #1132, a part no grading builtin covers comes from the caller's sources. The course's own file for `ROM32K` holds `BUILTIN ROM32K;`, so handing it over gives `BUILTIN ROM32K in ROM32K: a part's own file must be built from parts`. The learner did nothing wrong: the course supplies that chip, and HACER has no builtin for it on the grading path yet. Only `Nand` of the seven names in `PRIMITIVES` (`src/core/testing/testChip.ts`) has one.
+- **Review note:** the fidelity verdict on PR #1132 (issuecomment-7963510059)
+
+**Draft issue body**
+## Goal
+A part file whose chip is a primitive HACER cannot evaluate yet is refused with a message that says HACER has no builtin for it yet, not that the learner must build it from parts.
+## Acceptance criteria
+- `src/core/testing/testChip.test.ts`: a part file for `ROM32K` with `BUILTIN ROM32K;`, and one for `DFF`, give `status: 'error'` and a message that names the chip and says HACER has no builtin for it yet.
+- A `BUILTIN` body in any other part file keeps today's message.
+## Verification command
+`pnpm exec vitest run --project node src/core/testing/testChip.test.ts --maxWorkers=3`
+## Blocked by
+#1123
+
+### FID-040 · ADR-0020 §1.11 rule 4 names the reference grader its part lookup follows, and says the 22 names can flip a grade
+- **Date:** 2026-12-22 · **Target epic:** #139 spine
+- **Status:** proposed
+- **Why:** measured on the web IDE at `91ef428`:
+  - The web IDE's chip page finds a user part as `<dir>/<part>.hdl`. Its CLI grader builds the chip with no directory (`maybeBuild`, `../web-ide/simulator/src/projects/runner.ts:61`), so it finds none: `Undefined chip name: MyNot`. HACER follows the page, and the ADR does not say so.
+  - For the 22 names the web IDE has builtins for and HACER's grading path does not, a caller's source is used in HACER and the builtin in the web IDE. A user `Xor16` that computes XNOR gave a HACER pass and a web IDE fail.
+- **Review note:** the fidelity verdict on PR #1132 (issuecomment-7963510059)
+
+**Draft issue body**
+## Goal
+Rule 4 states which reference grader HACER's part lookup follows, and that a user chip under one of the 22 names can be graded differently.
+## Acceptance criteria
+- ADR-0020 §1.11 rule 4 says both, with the sources above.
+- `conformance/differential/harness.test.ts` pins one flip as a named exception, with a user `Xor16` that computes XNOR.
+## Verification command
+`pnpm run lint:docs && pnpm run test:differential`
+## Blocked by
+#1124, whose harness must pass `dir` and `fs` to the reference's `parse`
+
+### FID-041 · ADR-0020 §1.11 records that a bare `output-list` name takes its pin's width, as the web IDE does, and not the book's `%B1.1.1`
+- **Date:** 2026-12-22 · **Target epic:** #139 spine
+- **Status:** proposed
+- **Why:** #1090 gave a bare name the width of its pin. That matches the web IDE (`../web-ide/simulator/src/test/tst.ts:69-71`). The book's Appendix B (p. 4) and the Java tools (`Script.java:257-260`, read from a mirror, not run) default to `%B1.1.1`. No vendored vector decides it, since every bare name there is 1 bit wide, and no ADR records the choice.
+- **Review note:** the fidelity verdict on merged PR #1090 (issuecomment-7963615988)
+
+**Draft issue body**
+## Goal
+The width of a bare `output-list` name is a recorded choice with its sources, not a side effect of #1090.
+## Acceptance criteria
+- ADR-0020 §1.11 rule 5 has a bullet that names the choice, the web IDE's line, Appendix B p. 4 and `Script.java:257-260`, and the tests of #599 and #1055 that pin it.
+## Verification command
+`pnpm run lint:docs`
