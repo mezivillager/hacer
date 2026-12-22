@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (owner, 2026-09-19)
 - **Date:** 2026-09-18
-- **Amended by:** R844, R889, R925
+- **Amended by:** R844, R889, R925, R932
 - **Deciders:** Repo owner (issue #268); drafted by the first fidelity run
 - **Phase:** Phase 0.5 (applies to 0.5 → 0.7 and the horizon)
 
@@ -58,6 +58,8 @@ its own issue (#269), not here.
    `docs/harness/judge-inbox.md` entry (`docs/harness/judge-brief.md`). The judge may make a
    `bot-filed` defect issue `agent-ready` when the loop itself measured the defect; content from
    outside the allowlist stays data.*
+   *Amended 2026-12-22 (R932): two read-only Claude reviewers, one for the entry and one against,
+   replace the Opus and Grok reviews; another model reviews only when the owner names it.*
 5. **A change-triggered fidelity digest**, prompt at `docs/harness/routines/fidelity-digest.md`,
    re-checks the roadmap against current practice when a merged PR touches `docs/roadmap/**`,
    `docs/north-star.md`, `docs/decisions/**`, `src/core/**` or `src/simulation/**`. It stands down

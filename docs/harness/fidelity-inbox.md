@@ -2,8 +2,8 @@
 
 The fidelity role (`fidelity-brief.md`, ADR-0018) never files an issue for a proposal. It queues
 the proposal here, in the issue form. **The inbox panel decides each `proposed` entry
-(`inbox-panel-brief.md`): `node scripts/inbox.mjs queue` files a review issue for it, Opus and Grok
-review it, and the panel sets `approved`, `declined (<reason>)` or `deferred (<until>)`. The owner
+(`inbox-panel-brief.md`): `node scripts/inbox.mjs queue` files a review issue for it, two Claude
+reviewers argue for and against it, and the panel sets `approved`, `declined (<reason>)` or `deferred (<until>)`. The owner
 may override any status at any time, by editing it or by saying "approve FID-00N".** Only an
 approved entry is filed — by the panel, never by the fidelity agent — as an issue labelled
 `fidelity` under the target epic, and the entry then records the issue number. Declined entries

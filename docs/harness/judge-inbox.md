@@ -3,8 +3,8 @@
 A decision the loop used to put to the owner, a `needs-human` question with a recommended answer or
 an item "for the owner" in a record or review, is queued here instead (R889). **The judge decides
 each `proposed` entry (`judge-brief.md`): `node scripts/inbox.mjs queue` files a `judge-review`
-issue for it, the loop picks that issue ahead of every other task, Fable and Grok review it, and a
-fresh-context Opus judge decides. Its decision stands in for the owner's. He may override any status
+issue for it, the loop picks that issue ahead of every other task, two Claude reviewers argue for and
+against the recommended option, and a fresh-context Opus judge decides. Its decision stands in for the owner's. He may override any status
 at any time, by editing it or by saying "decide JDG-00N <option>".**
 
 A decision only the owner's hand can carry out (a ruleset or security setting, an account
