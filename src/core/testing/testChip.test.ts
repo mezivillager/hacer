@@ -334,4 +334,21 @@ describe('a name that is a member of Object.prototype (#1154)', () => {
       `Line 1: Name "${name}" contains "_": a name is a letter, then letters and digits`,
     )
   })
+
+  const NAMES = ['constructor', 'toString', 'valueOf', 'hasOwnProperty']
+  const foo = (source: string, commands: string, cmp: string, half?: string) =>
+    testChip({ path: 'Foo.hdl', source }, { path: 'Foo.tst', source: `load Foo.hdl,\n${commands}` }, { path: 'Foo.cmp', source: cmp }, (chip) =>
+      chip === 'Half' && half !== undefined ? { path: 'Half.hdl', source: half } : null,
+    )
+
+  it.each(NAMES)('an OUT called %s that no part drives prints 0', (name) => {
+    const hdl = `CHIP Foo { IN in; OUT out, ${name}; PARTS: Not(in=in, out=out); }`
+    expect(foo(hdl, `output-list ${name}%S1.16.1;\nset in 0, eval, output;\n`, '|*|\n| 0                |\n')).toMatchObject({ status: 'pass', failure: null, error: null })
+  })
+
+  it.each(NAMES)("a wire called %s fed by a part's undriven OUT of that name carries 0", (name) => {
+    const half = `CHIP Half { IN in[16]; OUT out[16], ${name}[16]; PARTS: Not16(in=in, out=out); }`
+    const hdl = `CHIP Foo { IN in[16]; OUT out[16]; PARTS: Half(in=in, ${name}=${name}); Add16(a=${name}, b=in, out=out); }`
+    expect(foo(hdl, 'output-list out%D1.6.1;\nset in 5, eval, output;\n', '|*|\n|      5 |\n', half)).toMatchObject({ status: 'pass', failure: null, error: null })
+  })
 })
