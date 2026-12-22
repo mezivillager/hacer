@@ -44,6 +44,19 @@ describe('evaluateChip', () => {
     for (const a of [0, 1]) expect(evaluateChip(chip, { a }, registry)).toEqual({ o: 1 - a, p: a })
   })
 
+  it("onWires is given the chip's own wires, and the outputs are unchanged", () => {
+    const pins = { inputs: [{ name: 'a', width: 1 }, { name: 'b', width: 1 }], outputs: [{ name: 'out', width: 1 }] }
+    registry.register({ name: 'AndVia', ...pins, implementation: { type: 'hdl', source: 'CHIP AndVia { IN a, b; OUT out; PARTS: Nand(a=a, b=b, out=nab); Nand(a=nab, b=nab, out=out); }' } })
+    registry.register({ name: 'NandVia', ...pins, implementation: { type: 'hdl', source: 'CHIP NandVia { IN a, b; OUT out; PARTS: AndVia(a=a, b=b, out=and); Nand(a=and, b=and, out=out); }' } })
+    const inputs = { a: 1, b: 0 }
+    for (const [name, wires] of [['AndVia', { nab: 1 }], ['NandVia', { and: 0 }]] as const) {
+      const chip = registry.get(name)!
+      const onWires = vi.fn()
+      expect(evaluateChip(chip, inputs, registry, { onWires })).toEqual(evaluateChip(chip, inputs, registry))
+      expect(onWires.mock.calls).toEqual([[wires]])
+    }
+  })
+
   it('enforces the recursion depth guard', () => {
     const LAST = 11
     for (let i = 0; i <= LAST; i++) {

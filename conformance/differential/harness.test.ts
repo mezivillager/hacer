@@ -251,6 +251,48 @@ describe('broken shapes a stub cannot reach: both sides fail them', () => {
   })
 })
 
+describe('a wire between parts, beside the reference simulator (#620)', () => {
+  const C4: Vector = {
+    script: 'C',
+    chip: 'C',
+    hdl: 'CHIP C { IN a[16]; OUT out[16]; PARTS: Not16(in=a, out[0..3]=inner, out=x); Not16(in[0..3]=inner, out=out); }',
+    tst: 'load C.hdl,\noutput-list inner%B1.4.1;\nset a 0, eval, output;\n',
+    cmp: '|inner |\n| 1111 |\n',
+  }
+  const andVia = (commands: string, cmp: string): Vector => ({
+    script: 'AndVia',
+    chip: 'AndVia',
+    hdl: 'CHIP AndVia { IN a, b; OUT out; PARTS: Nand(a=a, b=b, out=nab); Nand(a=nab, b=nab, out=out); }',
+    tst: `load AndVia.hdl,\noutput-list a b nab out;\n${commands}`,
+    cmp: `| a | b |nab|out|\n${cmp}`,
+  })
+  let reference: ReferenceSimulator
+  beforeAll(async () => {
+    reference = await loadReference(referenceDir)
+  })
+
+  it.each([
+    ['a 4-bit wire', C4],
+    [
+      'a 1-bit wire over four rows',
+      andVia(
+        'set a 0, set b 0, eval, output;\nset b 1, eval, output;\nset a 1, set b 0, eval, output;\nset b 1, eval, output;\n',
+        '| 0 | 0 | 1 | 0 |\n| 0 | 1 | 1 | 0 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 0 | 1 |\n',
+      ),
+    ],
+    [
+      'a set on the wire, until the next eval',
+      andVia('set a 1, set b 1, eval, output;\nset nab 1, output;\neval, output;\n', '| 1 | 1 | 0 | 1 |\n| 1 | 1 | 1 | 1 |\n| 1 | 1 | 0 | 1 |\n'),
+    ],
+  ])('both engines write the same .out, and it is the .cmp: %s', async (_, wire) => {
+    expect(describeVerdict(await differential(reference, wire))).toBe(`AGREE ${wire.script}`)
+  })
+
+  it('a .cmp that says 0000 for the 4-bit wire is rejected by both', async () => {
+    expect(await differential(reference, { ...C4, cmp: '|inner |\n| 0000 |\n' })).toEqual({ script: 'C', status: 'rejected' })
+  })
+})
+
 describe('current: whether the cached reference can be trusted', () => {
   const made: string[] = []
   afterEach(() => {

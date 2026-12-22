@@ -83,7 +83,7 @@ export function evaluateChip(
   chip: ChipDefinition,
   inputs: Record<string, number>,
   registry: ChipRegistry,
-  opts?: { maxDepth?: number },
+  opts?: Partial<Pick<EvalContext, 'maxDepth' | 'onWires'>>,
 ): Record<string, number> {
   const ctx: EvalContext = {
     registry,

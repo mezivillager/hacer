@@ -13,6 +13,8 @@ export interface EvalContext {
   maxDepth: number
   /** Recursion hook — injected by evaluateChip so compiler never imports it (no cycle). */
   evalChip: (chip: ChipDefinition, inputs: Record<string, number>, ctx: EvalContext) => Record<string, number>
+  /** Given the values of the evaluated HDL chip's own wires, by name, once its parts have run; never those of a part's. */
+  onWires?: (wires: Record<string, number>) => void
 }
 
 export type CompiledEvaluator = (inputs: Record<string, number>, ctx: EvalContext) => Record<string, number>
