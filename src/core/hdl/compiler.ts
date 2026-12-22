@@ -189,7 +189,7 @@ function sourceHeader(def: ChipDefinition): { name: string; inputs: readonly Chi
 }
 
 /** The reference's `Wrong chip name`, naming the first of `names` that is not the source's CHIP name. */
-const wrongChipName = (source: string, names: readonly string[]): string | null => {
+export const wrongChipName = (source: string, names: readonly string[]): string | null => {
   const holder = names.find((name) => name !== source)
   return holder === undefined ? null : `Wrong chip name: ${holder} holds CHIP ${source}`
 }

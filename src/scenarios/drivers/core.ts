@@ -79,8 +79,9 @@ export function runScenario(scenario: Scenario): CoreScenarioResult {
 export type ChipScenarioResult = Pick<CoreScenarioResult, 'name' | 'ok' | 'errors'>
 
 /** Run one chip scenario in process, through `testChip`. */
-export function runChipScenario({ name, chip, hdl, tst, cmp }: ChipScenario): ChipScenarioResult {
-  const report = testChip({ path: `${chip}.hdl`, source: hdl }, { path: `${chip}.tst`, source: tst }, { path: `${chip}.cmp`, source: cmp })
+export function runChipScenario({ name, chip, hdl, tst, cmp, parts = {} }: ChipScenario): ChipScenarioResult {
+  const sources = new Map(Object.entries(parts).map(([part, source]) => [part, { path: `${part}.hdl`, source }]))
+  const report = testChip({ path: `${chip}.hdl`, source: hdl }, { path: `${chip}.tst`, source: tst }, { path: `${chip}.cmp`, source: cmp }, (part) => sources.get(part) ?? null)
   return { name, ok: report.status === 'pass', errors: testReportErrors(report) }
 }
 
