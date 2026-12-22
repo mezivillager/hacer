@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { project1HdlSources } from '../hdl/project1HdlSources'
-import { loadChipTest, testChip, type TestSource } from './testChip'
+import { loadChipTest, testChip, type PartSource, type TestSource } from './testChip'
 
 describe('a chip the registry refuses to register', () => {
   it.each([
@@ -170,5 +170,97 @@ describe('a .cmp line is graded as text, cell by cell, as the reference grades i
       failure: null,
       error: '.cmp line 3 has 2 columns, but the output list has 1',
     })
+  })
+})
+
+describe("a part that is no builtin resolves from the caller's sources (#165)", () => {
+  const VECTORS = import.meta.glob<string>('../../../conformance/vectors/01/Xor.{tst,cmp}', { query: '?raw', import: 'default', eager: true })
+  const vector = (file: string): TestSource => ({ path: file, source: VECTORS[`../../../conformance/vectors/01/${file}`] })
+  const TST = vector('Xor.tst')
+  const CMP = vector('Xor.cmp')
+
+  const xorOf = (parts: string): TestSource => ({ path: 'Xor.hdl', source: `CHIP Xor { IN a, b; OUT out; PARTS: ${parts} }` })
+  const GATES = 'And(a=a, b=nb, out=x); And(a=na, b=b, out=y); Or(a=x, b=y, out=out);'
+  const XOR = xorOf(`MyNot(in=a, out=na); MyNot(in=b, out=nb); ${GATES}`)
+  const inverter = (name: string, parts: string): string => `CHIP ${name} { IN in; OUT out; PARTS: ${parts} }`
+  const MY_INV = inverter('MyInv', 'Nand(a=in, b=in, out=out);')
+  const MY_NOT_OVER_MY_INV = inverter('MyNot', 'MyInv(in=in, out=out);')
+
+  const from = (parts: Record<string, string>): PartSource => {
+    const sources = new Map(Object.entries(parts).map(([chip, source]) => [chip, { path: `${chip}.hdl`, source }]))
+    return (chip) => sources.get(chip) ?? null
+  }
+  const grade = (parts: Record<string, string>, xor = XOR) => testChip(xor, TST, CMP, from(parts))
+  const refusal = (error: string) => ({ status: 'error', chip: 'Xor', rows: null, failure: null, error })
+  const expectRefused = (parts: Record<string, string>, error: string, xor = XOR): void => {
+    expect(testChip(xor, TST, CMP, from(parts))).toEqual(refusal(error))
+    expect(loadChipTest(xor, TST, from(parts))).toEqual(refusal(error))
+  }
+  const passed = { status: 'pass', chip: 'Xor', rows: { passed: 4, expected: 4 }, failure: null, error: null }
+
+  it('passes Xor over a user MyNot, and over a MyNot built from a user MyInv', () => {
+    expect(grade({ MyNot: inverter('MyNot', 'Nand(a=in, b=in, out=out);') })).toEqual(passed)
+    expect(grade({ MyNot: MY_NOT_OVER_MY_INV, MyInv: MY_INV })).toEqual(passed)
+  })
+
+  it('fails at the row a wrong user MyNot gets wrong', () => {
+    expect(grade({ MyNot: inverter('MyNot', 'And(a=in, b=in, out=out);') })).toEqual({
+      status: 'fail',
+      chip: 'Xor',
+      rows: { passed: 1, expected: 4 },
+      failure: { row: 2, column: 'out', expected: '1', actual: '0' },
+      error: null,
+    })
+  })
+
+  it('asks for a part once, and never for a builtin or the chip under test', () => {
+    const over = vi.fn(from({ MyNot: MY_NOT_OVER_MY_INV, MyInv: MY_INV }))
+    expect(testChip(XOR, TST, CMP, over)).toEqual(passed)
+    expect(over.mock.calls).toEqual([['MyNot'], ['MyInv']])
+
+    const back = vi.fn(from({ Foo: 'CHIP Foo { IN a, b; OUT out; PARTS: Xor(a=a, b=b, out=out); }' }))
+    testChip(xorOf('Foo(a=a, b=b, out=out);'), TST, CMP, back)
+    expect(back.mock.calls).toEqual([['Foo']])
+  })
+
+  it('a part the caller has no source for is still Unknown chip-part', () => {
+    expect(grade({}).error).toBe('Line 1: Unknown chip-part: "MyNot"; Line 1: Unknown chip-part: "MyNot"')
+    expect(grade({ MyNot: MY_NOT_OVER_MY_INV }).error).toBe('Xor › MyNot: Line 1: Unknown chip-part: "MyInv"')
+  })
+
+  it.each([
+    ['a syntax error', 'CHIP MyNot {\n  IN in\n  OUT out;', "MyNot.hdl:3:3: Expected ';' but got 'OUT'"],
+    ['a part that reads its own OUT', 'CHIP MyNot { IN in; OUT out, o; PARTS: Not(in=in, out=out); Not(in=out, out=o); }', 'MyNot.hdl: Line 1: Cannot use output pin as input'],
+    ['a _ in a name', inverter('MyNot', 'Not(in=in, out=t_1); Not(in=t_1, out=t2); Not(in=t2, out=out);'), 'MyNot.hdl: Line 1: Name "t_1" contains "_": a name is a letter, then letters and digits'],
+    ['a pin declared twice', 'CHIP MyNot { IN in, in; OUT out; PARTS: Not(in=in, out=out); }', 'MyNot.hdl: Duplicate pin name: "in"'],
+    ['a CHIP name other than the one asked for', inverter('Foo', 'Not(in=in, out=out);'), 'MyNot.hdl: Wrong chip name: MyNot holds CHIP Foo'],
+  ])('refuses a part file the grading path would refuse as the chip under test: %s', (_, myNot, error) => {
+    expectRefused({ MyNot: myNot }, error)
+  })
+
+  it('refuses a part file below another user part the same way', () => {
+    expectRefused({ MyNot: MY_NOT_OVER_MY_INV, MyInv: inverter('MyInv', 'Not(in=in, out=t_1); Not(in=t_1, out=t2); Not(in=t2, out=out);') }, 'MyInv.hdl: Line 1: Name "t_1" contains "_": a name is a letter, then letters and digits')
+  })
+
+  it('refuses any BUILTIN body in a part file', () => {
+    const builtin = (name: string, body: string): string => `CHIP ${name} { IN in; OUT out; ${body} }`
+    expectRefused({ MyNot: builtin('MyNot', 'BUILTIN Not;') }, "MyNot.hdl: BUILTIN Not in MyNot: a part's own file must be built from parts")
+    const overDff = xorOf(`DFF(in=a, out=na); DFF(in=b, out=nb); ${GATES}`)
+    expectRefused({ DFF: builtin('DFF', 'BUILTIN;') }, "DFF.hdl: BUILTIN DFF in DFF: a part's own file must be built from parts", overDff)
+  })
+
+  it('refuses a part that uses the chip under test', () => {
+    const two = (name: string, part: string): string => `CHIP ${name} { IN a, b; OUT out; PARTS: ${part}(a=a, b=b, out=out); }`
+    const overFoo = xorOf('Foo(a=a, b=b, out=out);')
+    expect(grade({ Foo: two('Foo', 'Xor') }, overFoo).error).toBe('Line 1: Cannot use chip Xor to implement itself through Foo')
+    expect(grade({ Foo: two('Foo', 'Bar'), Bar: two('Bar', 'Foo') }, overFoo).error).toBe('Line 1: Cannot use chip Foo to implement itself through Bar')
+  })
+
+  it("reports the chip under test's own refusal first, then the part files' in the order they were read", () => {
+    const broken = { MyNot: inverter('MyNot', 'MyInv(in=in, out=t_1); Not(in=t_1, out=out);'), MyInv: inverter('Foo', 'Not(in=in, out=out);') }
+    const underscore = 'MyNot.hdl: Line 1: Name "t_1" contains "_": a name is a letter, then letters and digits'
+    expectRefused(broken, 'Line 1: Cannot use output pin as input', xorOf(`MyNot(in=a, out=na); MyNot(in=out, out=nb); ${GATES}`))
+    expectRefused(broken, underscore)
+    expectRefused({ ...broken, MyNot: MY_NOT_OVER_MY_INV }, 'MyInv.hdl: Wrong chip name: MyInv holds CHIP Foo')
   })
 })
