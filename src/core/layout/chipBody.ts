@@ -56,7 +56,7 @@ const EDGE_PADDING = 0.2
 const SIZE_X_GROWTH_PER_PIN = 0.05
 
 /** How far a chip terminal's pin sits from the terminal's centre, along X: on the surface of its body. */
-export const TERMINAL_PIN_OFFSET = 0
+export const TERMINAL_PIN_OFFSET = 0.35
 
 function pinSlotsForSide(
   pins: readonly ChipPin[],
