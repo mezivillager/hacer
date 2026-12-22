@@ -176,9 +176,8 @@ function tokenize(
 
     if (/[A-Za-z_]/.test(ch)) {
       const ident = readIdentifier()
-      const kwType = KEYWORDS[ident]
       tokens.push({
-        type: kwType ?? 'IDENT',
+        type: Object.prototype.hasOwnProperty.call(KEYWORDS, ident) ? KEYWORDS[ident] : 'IDENT',
         value: ident,
         line: startLine,
         column: startCol,
