@@ -933,13 +933,22 @@ and these rules are pinned by `src/core/spec/compileSpec.test.ts`,
          `BUILTIN HalfAdder;` in HalfAdder's own file as a stand-in. `hacer run-tst` runs that file on
          the builtin, as the web IDE does, since it compares nothing.
        - A part resolves to one of those 21 builtins first, then to the source the caller of
-         `testChip` or `loadChipTest` gives for it, at any depth, and is otherwise
-         `Unknown chip-part` ([#1123](https://github.com/mezivillager/hacer/issues/1123)).
-         The registry is built for the run, so nothing enters the app's.
-       - A part file is refused for what would refuse it as the chip under test, led by its path
-         (`MyNot.hdl: Duplicate pin name: "in"`), and for a `CHIP` name other than the one asked for.
-         Any `BUILTIN` body in it is refused, a primitive's too: a name with a builtin is never
-         asked for.
+         `testChip` or `loadChipTest` gives for it, and is otherwise `Unknown chip-part`
+         ([#1123](https://github.com/mezivillager/hacer/issues/1123)). User chips nest as deep as the
+         recursion guard allows (`DEFAULT_MAX_DEPTH` = 100, ADR-0004), which is 99 part files in one
+         chain. The registry is built for the run, so nothing enters the app's.
+       - A part file is refused, led by its path (`MyNot.hdl: Duplicate pin name: "in"`), for a syntax
+         error, for what `gradingRefusal` or `validateChipDefinition` refuses, and for a `CHIP` name
+         other than the one asked for. Any `BUILTIN` body in it is refused, a primitive's too: of
+         `PRIMITIVES`, `Nand` is never asked for, and the grading path has no builtin yet for the
+         other six.
+       - What `compileHDL` refuses in a part file is led by the chain of chips that reached it
+         (`Xor › MyNot: Line 1: …`). User parts that use themselves, each other or the chip under test
+         are refused as `compileHDL` refuses the chip under test: on its line, naming no file
+         (`Line 1: Cannot use chip MyNot to implement itself`).
+       - The chip under test's own refusal is reported first, whatever makes it, then the part files'
+         in the order they were read. A part whose file does not parse or holds another chip has no
+         pins to check a wire against, so how it is wired is not judged until its file is mended.
        - A part under the other 22 of the 27 is `Unknown chip-part` on the grading path only when the
          caller gives no source for it, where the web IDE grades on its builtin. With one, the part is
          the user chip, as above for the app.
