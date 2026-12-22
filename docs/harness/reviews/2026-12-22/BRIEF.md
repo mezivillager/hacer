@@ -74,7 +74,7 @@ its record; #1122 adds it.
 
 4. **The loop feeds itself.** 46 of 82 merges are harness, 16 of 24 in the last run. *Against:* most were approved entries
    queued for weeks, and no harness build is pickable now.
-5. **The close is the weakest step.** The December run left no record, no token count and 21 claims held on closed issues
+5. **The close is the weakest step.** The December run left no record, no token count and 22 claims held on closed issues
    (L080), and nothing noticed for 17 days. *Against:* once.
 6. **The process is larger than one context can hold.** An orient reads the README, `ha-next`, three briefs, the portfolio, a
    record and the rulings before the first pick. *Inferred:* rules get missed because of it. *Against:* no miss has been traced
@@ -96,7 +96,7 @@ Check at least five.
 | C3 | #1090 changed grading and has no fidelity verdict | the PR's comments and diff |
 | C4 | `merge-on-green` exits 5 without a trusted PASS | `scripts/merge-on-green.mjs`; #1099 |
 | C5 | N.5 and N.6 are open and unshaped | #380, #381; `backlog.mjs ready` |
-| C6 | 21 closed issues still hold a claim ref | `git ls-remote origin 'refs/heads/claim/*'` |
+| C6 | 22 closed issues still hold a claim ref | `git ls-remote origin 'refs/heads/claim/*'` |
 | C7 | No shipped surface can grade a chip built from a user's chip | #1123's *Measured* table |
 | C8 | The `pr-hygiene` job installs no dependencies, so R928's direction for #1047 cannot run there | `.github/workflows/pr-hygiene.yml` |
 
