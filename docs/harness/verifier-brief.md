@@ -36,6 +36,8 @@ model its `VERIFIER-TIER:` line names.
 ## Verdict rules
 - **BLOCK** only with `file:line` plus a failing command or a concrete input/output. Never for taste.
 - **Refactor PRs:** each assertion line `pr-hygiene` names as changed in a refactor PR is a stop: show that it was generalised (the same check over more cases) or moved, or **BLOCK** on it, citing that line.
+- **Guard edits:** each file `pr-hygiene` names as protected or as a weakened test is a stop, in a coordinator's own review too. So is each edit, a version bump aside, that the issue does not name to CI, a git hook, a root config, a script that checks, judges or merges a PR, or a harness rule (`AGENTS.md`, `docs/portfolio.md`, a brief in `docs/harness/`, `.claude/` outside its skills). Show that the PR needs the edit and that it weakens no check, or **BLOCK** on it, citing the file.
+- **Hidden assertions:** in any PR, an existing assertion that is commented out or turned into a string is a stop, and `pr-hygiene` does not name one that an added `/*` hides. Show that the same check still runs or that the issue retires it, or **BLOCK** on it, citing the line.
 - **Introduced defects:** a defect you reproduce that the PR introduces, in lines it adds or changes or in older code
   those lines newly reach, is a **BLOCK** unless a nit shows that its triggering input lies outside the code's contract
   on `main` with the PR merged (every caller in that tree, the PR's own included, user files, CLI and MCP input,
