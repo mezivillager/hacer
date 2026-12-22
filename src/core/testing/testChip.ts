@@ -8,7 +8,7 @@ import { registerProject1Builtins } from '../chips/builtins/project01'
 import { registerProject2Builtins } from '../chips/builtins/project02'
 import { createChipRegistry, type ChipRegistry } from '../chips/registry'
 import { isBuiltinChip, validateChipDefinition, type ChipDefinition } from '../chips/types'
-import { builtinDisagreements, hdlChipDefinition, wrongChipName } from '../hdl/compiler'
+import { builtinDisagreements, compileHDL, hdlChipDefinition, wrongChipName } from '../hdl/compiler'
 import { parseHDL } from '../hdl/parser'
 import type { HDLChip, HDLParseResult } from '../hdl/types'
 import { parseCmp } from './cmpParser'
@@ -32,7 +32,7 @@ export interface TestReport {
 /** A source file's text; `path` only names it in errors. */
 export type TestSource = { path: string; source: string }
 
-/** The `.hdl` of a chip that is no builtin, or null when there is none. */
+/** The `.hdl` of a chip that is no builtin, or null when there is none. One that throws makes `testChip` and `loadChipTest` throw: the caller catches. */
 export type PartSource = (chip: string) => TestSource | null
 
 /** The `.hdl`'s own chip, the registry it runs in, and the parsed `.tst`, its bare output-list names at their pins' widths. */
@@ -79,37 +79,90 @@ function ownChip(ast: HDLChip, source: string, builtins: ChipRegistry): ChipDefi
 const definitionRefusal = (def: ChipDefinition): string | null =>
   validateChipDefinition(def).map((e) => e.message).join('; ') || null
 
-/** The file read for the part `name`. */
-type PartFile = { name: string; file: TestSource; hdl: HDLParseResult }
+/** The file read for the part `name`, and the chain of chips that first reached it (`Xor › MyNot`). */
+type PartFile = { name: string; chain: string; file: TestSource; hdl: HDLParseResult }
 
-/** The user chips a chip reaches: each file in the order read, and those that define a chip, under the names asked for. */
+/** The user chips a chip reaches: each file in the order read, and the chips of those that hold the chip asked for. */
 type UserParts = { files: PartFile[]; registry: ChipRegistry }
+
+/** Unlike `createChipRegistry`, it holds a chip whose definition is refused, so the chips over it are still checked against its pins. */
+const registryOf = (chips: ReadonlyMap<string, ChipDefinition>): ChipRegistry => ({
+  get: (name) => chips.get(name),
+  has: (name) => chips.has(name),
+  list: () => [...chips.values()],
+  version: () => chips.size,
+  register: () => {
+    throw new Error('registryOf: read-only view')
+  },
+})
 
 function readParts(ast: HDLChip, builtins: ChipRegistry, partSource: PartSource): UserParts {
   const files: PartFile[] = []
-  const registry = createChipRegistry()
+  const chips = new Map<string, ChipDefinition>()
   // The loop also visits the names added while it runs, each once.
-  const names = new Set(ast.parts.map((part) => part.name))
-  for (const name of names) {
+  const chains = new Map(ast.parts.map((part) => [part.name, `${ast.name} › ${part.name}`]))
+  for (const [name, chain] of chains) {
     const file = name === ast.name || builtins.has(name) ? null : partSource(name)
     if (file === null) continue
     const hdl = parseHDL(file.source)
-    files.push({ name, file, hdl })
+    files.push({ name, chain, file, hdl })
     if (!hdl.success) continue
-    hdl.chip.parts.forEach((part) => names.add(part.name))
-    const def = { ...hdlChipDefinition(hdl.chip, file.source), name }
-    if (definitionRefusal(def) === null) registry.register(def)
+    for (const part of hdl.chip.parts) {
+      if (!chains.has(part.name)) chains.set(part.name, `${chain} › ${part.name}`)
+    }
+    if (hdl.chip.name === name) chips.set(name, hdlChipDefinition(hdl.chip, file.source))
   }
-  return { files, registry }
+  return { files, registry: registryOf(chips) }
+}
+
+/**
+ * The chip without the parts whose files hold no chip of their name, which have no pins to check: `kept` as written,
+ * and `wired` with each signal only such a part can drive read as `false`, so it does not count as undriven.
+ */
+function withoutUnread(ast: HDLChip, userParts: UserParts, registry: ChipRegistry): { kept: HDLChip; wired: HDLChip } {
+  const unread = new Set(userParts.files.map((part) => part.name).filter((name) => !userParts.registry.has(name)))
+  const parts = ast.parts.filter((part) => !unread.has(part.name))
+  const known = new Set([...ast.inputs, ...ast.outputs].map((pin) => pin.name))
+  for (const part of parts) {
+    const outputs = registry.get(part.name)?.outputs ?? []
+    part.connections.filter((conn) => outputs.some((pin) => pin.name === conn.internal)).forEach((conn) => known.add(conn.external))
+  }
+  const touched = ast.parts.filter((part) => unread.has(part.name)).flatMap((part) => part.connections.map((conn) => conn.external))
+  const undriven = new Set(touched.filter((name) => !known.has(name)))
+  const wired = parts.map((part) => ({
+    ...part,
+    connections: part.connections.map((conn) => (undriven.has(conn.external) ? { ...conn, external: 'false' } : conn)),
+  }))
+  return { kept: { ...ast, parts }, wired: { ...ast, parts: wired } }
+}
+
+/** Why the chip itself does not build, whatever its parts' files say: led by `path` before `compileHDL`, and by `chain` in its refusals. */
+function buildRefusal(ast: HDLChip, userParts: UserParts, registry: ChipRegistry, path: string, chain: string): string | null {
+  const { kept, wired } = withoutUnread(ast, userParts, registry)
+  const refusal = gradingRefusal(ast, registry) ?? gradingRefusal(kept, registry) ?? definitionRefusal(hdlChipDefinition(ast, ''))
+  if (refusal !== null) return `${path}${refusal}`
+  const compiled = compileHDL(wired, registry)
+  return compiled.success ? null : compiled.errors.map(({ message }) => `${chain}${message}`).join('; ')
 }
 
 /** Why a part file is not graded: what refuses the chip under test, and any BUILTIN body. */
-function partRefusal({ name, file, hdl }: PartFile, registry: ChipRegistry): string | null {
+function partRefusal({ name, chain, file, hdl }: PartFile, userParts: UserParts, registry: ChipRegistry): string | null {
   if (!hdl.success) return firstParseError(file, hdl.errors)
   const { chip } = hdl
   const standIn = chip.builtin === undefined ? null : `BUILTIN ${chip.builtin} in ${name}: a part's own file must be built from parts`
-  const refusal = wrongChipName(chip.name, [name]) ?? standIn ?? gradingRefusal(chip, registry) ?? definitionRefusal(hdlChipDefinition(chip, file.source))
-  return refusal === null ? null : `${file.path}: ${refusal}`
+  const refusal = wrongChipName(chip.name, [name]) ?? standIn
+  return refusal === null ? buildRefusal(chip, userParts, registry, `${file.path}: `, `${chain}: `) : `${file.path}: ${refusal}`
+}
+
+/** The first refusal of a design over user chips: the chip under test's own, then each part file's in the order read. */
+function designRefusal(ast: HDLChip, userParts: UserParts, registry: ChipRegistry): string | null {
+  const own = buildRefusal(ast, userParts, registry, '', '')
+  if (own !== null) return own
+  for (const part of userParts.files) {
+    const refusal = partRefusal(part, userParts, registry)
+    if (refusal !== null) return refusal
+  }
+  return null
 }
 
 type Parsed = { ast: HDLChip; chip: string; script: TSTScript; builtins: ChipRegistry; userParts: UserParts }
@@ -154,10 +207,9 @@ function loadChip({ ast, chip, script, builtins, userParts }: Parsed, hdlFile: T
   // The file's chip first, so `load` never reaches the builtin of the same name; its parts
   // still resolve to the builtins, then to the user's chips.
   const registry = combineRegistries(ownRegistry, builtins, userParts.registry)
-  for (const part of userParts.files) {
-    const refusal = partRefusal(part, registry)
-    if (refusal !== null) return chipTestError(chip, refusal)
-  }
+  // Over builtins alone, the run reports what compileHDL refuses.
+  const refusal = userParts.files.length === 0 ? null : designRefusal(ast, userParts, registry)
+  if (refusal !== null) return chipTestError(chip, refusal)
   return { chip, script: resolveOutputColumns(script, own), own, registry }
 }
 
