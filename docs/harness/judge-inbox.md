@@ -502,7 +502,14 @@ reused.
   - Read: `.github/workflows/pr-hygiene.yml` runs on `pull_request_target` with `contents: read` and `pull-requests: read`, allows no third-party action, and has no concurrency group on purpose (#530). A PR opened with two labels starts three runs within seconds (L042). Inferred: runs that look for a comment and then create one can each create it.
 - **Options:**
   - (A) As filed: the sticky comment and the full list, `.claude/skills/**` included.
-  - (B) The narrowed list on the existing warning, plus one verifier rule that makes each named path a stop. No comment and no new permission.
+  - (B) A narrowed list on the existing warning, plus one verifier rule that makes each named path a stop. No comment and no new permission. The list, in five groups:
+    - CI: `.github/**`.
+    - Hooks: `.husky/**` and the lint-staged and commitlint configs.
+    - Config: `package.json`, the ESLint, Vite, Playwright, TypeScript, dependency-cruiser and release configs.
+    - Guards: `scripts/hooks/**` and the scripts that judge or merge a PR (`pr-hygiene*`, `protected-paths*`, `merge-on-green*`, `required-checks*`, `browser-qa*`, `check-*`).
+    - Rules: `AGENTS.md`, `docs/portfolio.md`, `scripts/backlog*`, and `.claude/`'s agents, rules, settings, constitution and `CLAUDE.md`, without its skills.
+
+    It edits `scripts/pr-hygiene.logic.mjs`, as #1047's branch does, so it waits for JDG-017.
   - (C) Close #151 as delivered and leave the harness paths unflagged.
 
   The coordinator recommends (B), because the weak point measured is that the reader does not have to answer the warning, and a comment does not change that, while a verifier rule does.
@@ -510,21 +517,23 @@ reused.
 - **Cost if wrong:** One builder and one Opus verifier, plus one more stop for the verifier on about one PR in five. If the list is noisy, removing an entry is a one-line change.
 - **Decides:** the judge (`judge-brief.md`); the owner may override
 
-### JDG-017 · How is #1047's third criterion met (an `expect(` inside a string literal is not a witness), when the check it belongs to cannot load a tokenizer?
-- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** #1047; R928; PR #1071's two BLOCK verdicts (issuecomment-6511579893, issuecomment-6512009468)
+### JDG-017 · Is #1047 finished (only a live `expect(` counts as a witness, not one in a comment or a string), or closed, after three blocked attempts?
+- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** #1047; R928; PR #1071's two BLOCK verdicts (issuecomment-6511579893, issuecomment-6512009468); PR #1128's (issuecomment-7961618932)
 - **Status:** proposed
 - **Evidence:**
   - R928 sent the next run to the TypeScript scanner in `devDependencies`. Read on `main` 6eef2e35: `.github/workflows/pr-hygiene.yml` runs `node scripts/pr-hygiene.mjs` on `pull_request_target` from the base checkout, with "no `pnpm install`, no third-party actions" as a stated guard, so `typescript` is not installed there.
-  - Both BLOCKs came from telling strings apart from regexes and JSX text by hand. The second found that a closing JSX tag's `/` flips 150 of 52,695 lines of the repository's tests. Neither came from the comment handling, which a new PR delivers as `Part of #1047`.
+  - #1071's two BLOCKs came from telling strings apart from regexes and JSX text by hand. For the second, the verifier appended ` // expect(a).toBe(1)` to every test line without an `expect(`: a closing JSX tag's `/` made 150 of 52,695 read wrongly. On the tests as they are, only string-literal lines differed.
+  - PR #1128 left the string criterion out and delivered the two comment criteria. It was blocked too: an `expect(` after a false `//` or `/*` on its line, such as the regex `/https:\/\//`, stops counting, so a refactor that drops one goes from FAIL on `main` to WARN. It takes two `expect(` on one line, and the verifier found none in tracked tests outside the guard's own fixtures. Its one-condition fallback gave `main`'s result on all four cases in a scratch copy; that was not run under vitest.
   - On `main` an `expect(` inside a string counts as a witness on the removed side and on the added side alike. Measured by PR #1071's builder with a scanner: 74 such lines, 73 in `scripts/pr-hygiene.logic.test.mjs` and 1 in `src/store/handWrittenJunctions.test.ts`.
-  - What the criterion would catch: a refactor PR that replaces a live assertion with a string holding the same text. No merged refactor PR has done it (the issue: 0 occurrences).
+  - What the string criterion would catch: a refactor PR that replaces a live assertion with a string holding the same text. No merged refactor PR is known to have done it; nobody has searched for one.
 - **Options:**
-  - (A) Drop the criterion and state the limit in the function's doc comment: a string's `expect(` keeps counting on both sides.
+  - (A) Finish #1128 with the fallback and a fresh verifier, drop the string criterion, and state in the function's doc comment that a string's `expect(` keeps counting on both sides.
   - (B) Run the string half in the `ci` job, which has `node_modules`, as a second script. That job runs the PR's own copy, so a PR could edit this half of its guard.
   - (C) Vendor a small tokenizer into `scripts/`, reviewed as its own PR.
-  - (D) Keep the criterion open and unbuilt.
+  - (D) Keep #1047 open and unbuilt.
+  - (E) Close #1047 as not planned, with #1071 and #1128, and reopen it at a first real occurrence. Both branches are kept.
 
-  The coordinator recommends (A), because the case has never occurred, two attempts each hid live assertions, which is the worse error, and (B) and (C) add a weaker guard or code to maintain. The coordinator does not drop a criterion on its own ruling, so this entry asks.
-- **Cost of delay:** Low. #1047 stays open and holds a claim; the two comment gaps close without this.
-- **Cost if wrong:** Under (A), a refactor PR that turns an assertion into a string passes the refactor rule, as today; the verifier still reads the diff.
+  The coordinator recommends (E), because three attempts were blocked, each for hiding live assertions, which is the worse error, and no real PR has hit the gaps. (B) and (C) add a weaker guard or code to maintain. The coordinator does not drop a criterion on its own ruling, so this entry asks.
+- **Cost of delay:** Low. #1047 keeps its claim, and #1071 and #1128 stay open and count toward dormant mode.
+- **Cost if wrong:** Under (E), a refactor PR that turns an assertion into a comment or a string can pass the refactor rule, as today; the verifier still reads the diff.
 - **Decides:** the judge (`judge-brief.md`); the owner may override
