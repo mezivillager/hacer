@@ -55,6 +55,9 @@ const EDGE_PADDING = 0.2
 // wide multi-way chips without ballooning 2-input gates.
 const SIZE_X_GROWTH_PER_PIN = 0.05
 
+/** How far a chip terminal's pin sits from the terminal's centre, along X: on the surface of its body. */
+export const TERMINAL_PIN_OFFSET = 0
+
 function pinSlotsForSide(
   pins: readonly ChipPin[],
   side: 'input' | 'output',
