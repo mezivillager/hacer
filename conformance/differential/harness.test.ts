@@ -327,6 +327,30 @@ describe("a chip built from the user's own chips, beside the reference simulator
   })
 })
 
+describe('a column with no fresh eval behind it, beside the reference simulator (#1137)', () => {
+  const N = 'CHIP N { IN in; OUT out; PARTS: Nand(a=in, b=in, out=out); }'
+  const TI = 'CHIP TI { IN time; OUT out; PARTS: Not(in=time, out=out); }'
+  const on = (chip: string, hdl: string, commands: string, cmp: string): Vector => ({ script: chip, chip, hdl, tst: `load ${chip}.hdl,\n${commands}`, cmp })
+  let reference: ReferenceSimulator
+  beforeAll(async () => {
+    reference = await loadReference(referenceDir)
+  })
+
+  it.each([
+    ['an output before the first eval', on('N', N, 'output-list in out;\nset in 0, output;\n', '|in |out|\n| 0 | 1 |\n')],
+    ['a set before the first eval', on('N', N, 'output-list in out;\noutput;\nset in 1, output;\neval, output;\n', '|in |out|\n| 0 | 1 |\n| 1 | 1 |\n| 1 | 0 |\n')],
+    ['a set on an OUT', on('N', N, 'output-list in out;\nset in 0, eval, set out 0, output;\neval, output;\n', '|in |out|\n| 0 | 0 |\n| 0 | 1 |\n')],
+    ['time beside an IN named time', on('TI', TI, 'output-list time%S1.4.1 out;\nset time 1, eval, output;\n', '| time |out|\n| 0    | 0 |\n')],
+    ['a bare time', on('N', N, 'output-list time out;\nset in 1, eval, output;\n', '|  time   |out|\n| 0       | 0 |\n')],
+  ])('both engines write the same .out, and it is the .cmp: %s', async (_, vector) => {
+    expect(describeVerdict(await differential(reference, vector))).toBe(`AGREE ${vector.script}`)
+  })
+
+  it('a .cmp that says 0 for an output before the first eval is rejected by both', async () => {
+    expect(await differential(reference, on('N', N, 'output-list in out;\nset in 0, output;\n', '|in |out|\n| 0 | 0 |\n'))).toEqual({ script: 'N', status: 'rejected' })
+  })
+})
+
 describe('current: whether the cached reference can be trusted', () => {
   const made: string[] = []
   afterEach(() => {

@@ -94,6 +94,15 @@ describe('TST Parser', () => {
       expect(outputList.columns[1].widthFromChip).toBeUndefined()
     })
 
+    it("a bare time is the clock's column, not a pin's", () => {
+      const result = parseTST('output-list time;')
+      expect(result.success).toBe(true)
+      if (!result.success) return
+      expect(result.script.commands).toEqual([
+        { type: 'output-list', line: 1, columns: [{ name: 'time', format: 'S', padLeft: 1, width: 7, padRight: 1 }] },
+      ])
+    })
+
     it('rejects malformed output-list format specifier', () => {
       const result = parseTST('output-list a%B1.16 out;')
       expect(result.success).toBe(false)
