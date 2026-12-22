@@ -498,7 +498,8 @@ export function compileHDL(ast: HDLChip, registry: ChipRegistry, mayDrive: Reado
   // 5. Build evaluator closure
   const ownPins = new Set([...ast.inputs, ...ast.outputs].map((p) => p.name))
   const evaluate: CompiledEvaluator = (inputs, ctx) => {
-    const signals: Record<string, number> = {}
+    // No prototype: an undriven OUT may be called `constructor`, and reads 0.
+    const signals: Record<string, number> = Object.create(null)
     for (const pin of ast.inputs) signals[pin.name] = inputs[pin.name] ?? 0
 
     for (const { part, def } of orderedParts) {
