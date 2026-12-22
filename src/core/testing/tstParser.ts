@@ -5,6 +5,9 @@ import type {
   TSTParseResult,
 } from './types'
 
+/** The reference's clock column: any `output-list` may name it (Project 3 onward). */
+export const TIME_COLUMN = 'time'
+
 type Terminator = ',' | ';' | '!'
 
 interface Statement {
@@ -235,6 +238,8 @@ function parseOutputColumn(token: string): TSTOutputColumn | null {
 
   const [, name, format, padLeftRaw, widthRaw, padRightRaw] = match
   if (!format) {
+    // The clock is no pin, so the reference gives a bare `time` its own layout.
+    if (name === TIME_COLUMN) return { name, format: 'S', padLeft: 1, width: 7, padRight: 1 }
     return {
       name,
       format: 'B',
