@@ -1342,7 +1342,7 @@ component; everything downstream of the definition is data-driven.
    and `circuitActions.addGate(chipName, position)`, whose pins are derived from the definition
    (`createGateInstance` in `src/store/actions/gateActions/gateActions.ts`); the 3D body is
    `src/components/scene/ChipBody3D.tsx`, sized by `computeChipLayout` in
-   `src/components/scene/chipBodyLayout.ts`; and `src/simulation/topologicalEval.ts` evaluates every
+   `src/core/layout/chipBody.ts`; and `src/simulation/topologicalEval.ts` evaluates every
    placed chip through `evaluateChipWithCtx` (`src/core/chips/evaluateChip.ts`) — builtin and HDL-compiled
    alike, including HDL chips composed of other chips. A `{ type: 'circuit' }` definition (a chip
    packaged from the canvas) still throws `not supported yet` there; that is a later ticket.

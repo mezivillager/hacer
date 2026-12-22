@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { computeChipLayout } from './chipBodyLayout'
+import { computeChipLayout } from './chipBody'
 import type { ChipDefinition } from '@/core/chips/types'
 
 function defOf(

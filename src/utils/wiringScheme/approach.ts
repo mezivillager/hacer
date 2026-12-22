@@ -31,7 +31,7 @@ const TOLERANCE = 0.001
 
 /**
  * Pin column spacing on a chip side (mirror of `PIN_SPACING` in
- * `chipBodyLayout.ts`). Used to quantize a pin's offset from its section line
+ * `src/core/layout/chipBody.ts`). Used to quantize a pin's offset from its section line
  * into a stable, collision-free lane index so concurrent per-pin routing (which
  * knows only one pin at a time) still assigns distinct lanes deterministically.
  */

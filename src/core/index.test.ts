@@ -47,6 +47,7 @@ const CORE_EXPORTS = [
   'commandsRun',
   'compileHDL',
   'compileSpec',
+  'computeChipLayout',
   'createChipRegistry',
   'emptySidecar',
   'evaluateChip',

@@ -33,7 +33,7 @@ Canonical recipe: `HACER_LLM_GUIDE.md` → *Adding a builtin chip*. A gate is a 
 1. `registerBuiltin(registry, name, inputs, outputs, evaluate)` in `src/core/chips/builtins/project01.ts` — pure, width-masked
 2. Red first: `.cmp` fixture in `src/core/testing/project1CmpFixtures.ts` + `CHIP_NAMES`/`PIN_SCHEMA` entry in `src/core/chips/builtins/project01.test.ts`
 3. Icon: `CHIP_ICON_MAP` entry in `src/components/ui/icons/ChipIcons.tsx` (fallback icon otherwise)
-4. Nothing else — toolbar, placement (`circuitActions.startPlacement(chipName)`), 3D body (`src/components/scene/ChipBody3D.tsx` + `src/components/scene/chipBodyLayout.ts`) and evaluation (`src/simulation/topologicalEval.ts` → `evaluateChipWithCtx`) are registry-driven
+4. Nothing else — toolbar, placement (`circuitActions.startPlacement(chipName)`), 3D body (`src/components/scene/ChipBody3D.tsx` + `src/core/layout/chipBody.ts`) and evaluation (`src/simulation/topologicalEval.ts` → `evaluateChipWithCtx`) are registry-driven
 
 ## Phase Tracking (check before implementing)
 
@@ -55,13 +55,14 @@ Always read `.cursorrules` → "Phase Tracking" section first.
 src/
 ├── components/          # React UI components
 │   ├── canvas/          # Three.js/R3F scene components
-│   ├── scene/           # ChipBody3D + chipBodyLayout — data-driven 3D body for any chip
+│   ├── scene/           # ChipBody3D — data-driven 3D body for any chip
 │   ├── ui/              # HACER shell components (toolbar, panels, icons/ChipIcons.tsx)
 │   └── ui-kit/          # shadcn/ui primitives
 ├── core/                # Pure logic, no React
 │   ├── chips/           # ChipDefinition, registry, appRegistry, evaluateChip seam
 │   │   └── builtins/    # project01.ts — definition + evaluate (+ .cmp-driven test)
 │   ├── hdl/             # HACK HDL parser + compiler
+│   ├── layout/          # layout (spec document → placements), chipBody.ts — a chip's body and pin positions
 │   ├── serialization/   # save/load format
 │   └── testing/         # .tst/.cmp parsers, test engine, fixtures
 ├── gates/               # GateRenderer (dispatches to ChipBody3D), shared 3D primitives, handlers
@@ -84,7 +85,7 @@ src/
 
 ### Key Rule: React Fast Refresh
 TSX files export React components only; constants and helpers live in sibling `.ts` files
-(e.g. `src/components/scene/chipBodyLayout.ts` next to `src/components/scene/ChipBody3D.tsx`).
+(e.g. `src/components/canvas/Scene/renderConfig.ts` next to `src/components/canvas/Scene/Scene.tsx`).
 
 ## Stack Rules
 

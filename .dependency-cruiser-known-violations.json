@@ -35,42 +35,6 @@
   },
   {
     "type": "dependency",
-    "from": "src/components/scene/chipBodyLayout.test.ts",
-    "to": "src/core/chips/types.ts",
-    "unresolvedTo": "@/core/chips/types",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "type-only",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "core-through-index"
-    }
-  },
-  {
-    "type": "dependency",
-    "from": "src/components/scene/chipBodyLayout.ts",
-    "to": "src/core/chips/types.ts",
-    "unresolvedTo": "@/core/chips/types",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "type-only",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "core-through-index"
-    }
-  },
-  {
-    "type": "dependency",
     "from": "src/components/ui/CompactToolbar.test.tsx",
     "to": "src/core/chips/appRegistry.ts",
     "unresolvedTo": "@/core/chips/appRegistry",
@@ -1208,43 +1172,9 @@
   },
   {
     "type": "dependency",
-    "from": "src/store/actions/pinHelpers/pinHelpers.test.ts",
-    "to": "src/components/scene/chipBodyLayout.ts",
-    "unresolvedTo": "@/components/scene/chipBodyLayout",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "state-no-ui"
-    }
-  },
-  {
-    "type": "dependency",
     "from": "src/store/actions/pinHelpers/pinHelpers.ts",
     "to": "src/components/scene/busBodyLayout.ts",
     "unresolvedTo": "@/components/scene/busBodyLayout",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "state-no-ui"
-    }
-  },
-  {
-    "type": "dependency",
-    "from": "src/store/actions/pinHelpers/pinHelpers.ts",
-    "to": "src/components/scene/chipBodyLayout.ts",
-    "unresolvedTo": "@/components/scene/chipBodyLayout",
     "dependencyTypes": [
       "aliased",
       "aliased-tsconfig",
