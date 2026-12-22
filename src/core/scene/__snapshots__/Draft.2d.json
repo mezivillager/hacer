@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "name": "Draft",
+  "surface": "2d",
+  "nodes": [
+    {
+      "kind": "in",
+      "id": "in:a",
+      "path": "Draft/in:a",
+      "at": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "pins": [
+        {
+          "key": "in:a:a",
+          "name": "a",
+          "width": 1,
+          "side": "right",
+          "at": {
+            "x": 0.35,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    {
+      "kind": "in",
+      "id": "in:b",
+      "path": "Draft/in:b",
+      "at": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "pins": [
+        {
+          "key": "in:b:b",
+          "name": "b",
+          "width": 1,
+          "side": "right",
+          "at": {
+            "x": 0.35,
+            "y": 2,
+            "z": 0
+          }
+        }
+      ]
+    },
+    {
+      "kind": "part",
+      "id": "p1",
+      "path": "Draft/p1",
+      "chip": "Nand",
+      "at": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "x": 1.1,
+        "y": 0.8,
+        "z": 0
+      },
+      "pins": [
+        {
+          "key": "p1:a",
+          "name": "a",
+          "width": 1,
+          "side": "left",
+          "at": {
+            "x": 1.4,
+            "y": -0.2,
+            "z": 0
+          }
+        },
+        {
+          "key": "p1:b",
+          "name": "b",
+          "width": 1,
+          "side": "left",
+          "at": {
+            "x": 1.4,
+            "y": 0.2,
+            "z": 0
+          }
+        },
+        {
+          "key": "p1:out",
+          "name": "out",
+          "width": 1,
+          "side": "right",
+          "at": {
+            "x": 2.6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    {
+      "kind": "part",
+      "id": "p2",
+      "path": "Draft/p2",
+      "chip": "Not",
+      "at": {
+        "x": 0,
+        "y": 4,
+        "z": 0
+      },
+      "size": {
+        "x": 1.05,
+        "y": 0.8,
+        "z": 0
+      },
+      "pins": [
+        {
+          "key": "p2:in",
+          "name": "in",
+          "width": 1,
+          "side": "left",
+          "at": {
+            "x": -0.575,
+            "y": 4,
+            "z": 0
+          }
+        },
+        {
+          "key": "p2:out",
+          "name": "out",
+          "width": 1,
+          "side": "right",
+          "at": {
+            "x": 0.575,
+            "y": 4,
+            "z": 0
+          }
+        }
+      ]
+    },
+    {
+      "kind": "part",
+      "id": "p3",
+      "path": "Draft/p3",
+      "chip": "Mystery",
+      "at": {
+        "x": 2,
+        "y": 2,
+        "z": 0
+      },
+      "size": {
+        "x": 1.05,
+        "y": 0.8,
+        "z": 0
+      },
+      "pins": []
+    },
+    {
+      "kind": "out",
+      "id": "out:out",
+      "path": "Draft/out:out",
+      "at": {
+        "x": 4,
+        "y": 0,
+        "z": 0
+      },
+      "pins": [
+        {
+          "key": "out:out:out",
+          "name": "out",
+          "width": 1,
+          "side": "left",
+          "at": {
+            "x": 3.65,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "geometryKey": "Nand",
+      "transforms": [
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "instanceIds": [
+        "p1"
+      ]
+    },
+    {
+      "geometryKey": "Not",
+      "transforms": [
+        {
+          "x": 0,
+          "y": 4,
+          "z": 0
+        }
+      ],
+      "instanceIds": [
+        "p2"
+      ]
+    },
+    {
+      "geometryKey": "Mystery",
+      "transforms": [
+        {
+          "x": 2,
+          "y": 2,
+          "z": 0
+        }
+      ],
+      "instanceIds": [
+        "p3"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "netId": "a",
+      "source": "in:a:a",
+      "sink": "p1:a",
+      "segments": [
+        {
+          "start": {
+            "x": 0.35,
+            "y": 0,
+            "z": 0
+          },
+          "end": {
+            "x": 0.806061,
+            "y": 0,
+            "z": 0
+          },
+          "trunk": "in:a:a"
+        },
+        {
+          "start": {
+            "x": 0.806061,
+            "y": 0,
+            "z": 0
+          },
+          "end": {
+            "x": 0.806061,
+            "y": -0.2,
+            "z": 0
+          },
+          "trunk": "in:a:a"
+        },
+        {
+          "start": {
+            "x": 0.806061,
+            "y": -0.2,
+            "z": 0
+          },
+          "end": {
+            "x": 1.4,
+            "y": -0.2,
+            "z": 0
+          },
+          "trunk": "p1:a"
+        }
+      ]
+    },
+    {
+      "netId": "out",
+      "source": "p1:out",
+      "sink": "out:out:out",
+      "segments": [
+        {
+          "start": {
+            "x": 2.6,
+            "y": 0,
+            "z": 0
+          },
+          "end": {
+            "x": 2.806061,
+            "y": 0,
+            "z": 0
+          },
+          "trunk": "p1:out"
+        },
+        {
+          "start": {
+            "x": 2.806061,
+            "y": 0,
+            "z": 0
+          },
+          "end": {
+            "x": 3.65,
+            "y": 0,
+            "z": 0
+          },
+          "trunk": "out:out:out"
+        }
+      ]
+    }
+  ],
+  "unwired": [
+    {
+      "netId": "b",
+      "reason": "unknown-pin",
+      "pins": [
+        "in:b:b"
+      ]
+    },
+    {
+      "netId": "ghost",
+      "reason": "no-driver",
+      "pins": [
+        "p2:in"
+      ]
+    },
+    {
+      "netId": "true",
+      "reason": "constant",
+      "pins": [
+        "p1:b"
+      ]
+    },
+    {
+      "netId": "unread",
+      "reason": "no-sink",
+      "pins": [
+        "p2:out"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "unknown-chip",
+      "severity": "error",
+      "message": "Unknown chip \"Mystery\"",
+      "nodes": [
+        "p3"
+      ],
+      "nets": []
+    },
+    {
+      "code": "undriven",
+      "severity": "error",
+      "message": "Signal \"ghost\" is read but nothing drives it",
+      "nodes": [],
+      "nets": [
+        "ghost"
+      ]
+    }
+  ]
+}
