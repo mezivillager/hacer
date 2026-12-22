@@ -11,7 +11,7 @@ const arg = (name, fallback) => {
 const repo = arg('repo', 'mezivillager/hacer')
 const from = arg('from', '2026-10-22T08:35:00Z')
 const to = arg('to', '2026-12-22T17:12:00Z')
-// Each run's window, from its session record's `run-prs` line; a `--to` past the close is cut to the close.
+// Each run's window, from its session record's `run-prs` line; a `--to` hours past the close is cut to it.
 const RUNS = [
   ['10-22 loop-to-80', '2026-10-22T08:30:00Z', '2026-10-22T11:21:36Z'],
   ['10-22 loop-to-90', '2026-10-22T11:40:00Z', '2026-10-22T14:50:38Z'],

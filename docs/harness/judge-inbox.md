@@ -509,7 +509,7 @@ reused.
     - Guards: `scripts/hooks/**` and the scripts that judge or merge a PR (`pr-hygiene*`, `protected-paths*`, `merge-on-green*`, `required-checks*`, `browser-qa*`, `check-*`).
     - Rules: `AGENTS.md`, `docs/portfolio.md`, `scripts/backlog*`, and `.claude/`'s agents, rules, settings, constitution and `CLAUDE.md`, without its skills.
 
-    It edits `scripts/pr-hygiene.logic.mjs`, as #1047's branch does, so it waits for JDG-017.
+    A `[bot]` author's PR is not warned for the CI and config groups, since dependency bumps touch them every time. The change edits `scripts/pr-hygiene.logic.mjs`, as #1047's branch does, so it waits for JDG-017.
   - (C) Close #151 as delivered and leave the harness paths unflagged.
 
   The coordinator recommends (B), because the weak point measured is that the reader does not have to answer the warning, and a comment does not change that, while a verifier rule does.
@@ -522,12 +522,12 @@ reused.
 - **Status:** proposed
 - **Evidence:**
   - R928 sent the next run to the TypeScript scanner in `devDependencies`. Read on `main` 6eef2e35: `.github/workflows/pr-hygiene.yml` runs `node scripts/pr-hygiene.mjs` on `pull_request_target` from the base checkout, with "no `pnpm install`, no third-party actions" as a stated guard, so `typescript` is not installed there.
-  - #1071's two BLOCKs came from telling strings apart from regexes and JSX text by hand. For the second, the verifier appended ` // expect(a).toBe(1)` to every test line without an `expect(`: a closing JSX tag's `/` made 150 of 52,695 read wrongly. On the tests as they are, only string-literal lines differed.
-  - PR #1128 left the string criterion out and delivered the two comment criteria. It was blocked too: an `expect(` after a false `//` or `/*` on its line, such as the regex `/https:\/\//`, stops counting, so a refactor that drops one goes from FAIL on `main` to WARN. It takes two `expect(` on one line, and the verifier found none in tracked tests outside the guard's own fixtures. Its one-condition fallback gave `main`'s result on all four cases in a scratch copy; that was not run under vitest.
+  - #1071's two BLOCKs came from telling strings apart from regexes and JSX text by hand. For the second, the verifier appended ` // expect(a).toBe(1)` to every test line without an `expect(`: the `/` of a closing or self-closing JSX tag made 150 of 52,695 read wrongly. On the tests as they are, only string-literal lines differed.
+  - PR #1128 left the string criterion out and delivered the two comment criteria. It was blocked too: an `expect(` after a false `//` or `/*` on its line, such as the regex `/https:\/\//`, stops counting, so a refactor that drops one goes from FAIL on `main` to WARN. The error also runs the other way: joining two such lines into one fails a PR that lost nothing. Both need two `expect(` on one line, and the verifier found none in tracked tests outside the guard's own fixtures. The verifier tried a one-condition fallback in a scratch copy, and its four failing inputs then gave `main`'s result; it was not run under vitest. With it, a commented `expect(` still counts on a line that has a `/` before the comment, so the second criterion is met only in part.
   - On `main` an `expect(` inside a string counts as a witness on the removed side and on the added side alike. Measured by PR #1071's builder with a scanner: 74 such lines, 73 in `scripts/pr-hygiene.logic.test.mjs` and 1 in `src/store/handWrittenJunctions.test.ts`.
-  - What the string criterion would catch: a refactor PR that replaces a live assertion with a string holding the same text. No merged refactor PR is known to have done it; nobody has searched for one.
+  - What the string criterion would catch: a refactor PR that replaces a live assertion with a string holding the same text. None was found: #1071, which does not count a string's `expect(`, gave the same output as `main` on the twelve merged refactor PRs (its first verdict) and the same refactor findings on the 80 most recent merged PRs at the time, #875 to #1068 (its body). Later merges were not searched.
 - **Options:**
-  - (A) Finish #1128 with the fallback and a fresh verifier, drop the string criterion, and state in the function's doc comment that a string's `expect(` keeps counting on both sides.
+  - (A) Finish #1128 with the fallback and a fresh verifier, accept that partly met criterion, drop the string criterion, and state in the function's doc comment that a string's `expect(` keeps counting on both sides.
   - (B) Run the string half in the `ci` job, which has `node_modules`, as a second script. That job runs the PR's own copy, so a PR could edit this half of its guard.
   - (C) Vendor a small tokenizer into `scripts/`, reviewed as its own PR.
   - (D) Keep #1047 open and unbuilt.
