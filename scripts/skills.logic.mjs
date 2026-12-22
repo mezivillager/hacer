@@ -274,6 +274,18 @@ export const BRIEF_INVARIANTS = [
           '**Refactor PRs:** each assertion line `pr-hygiene` names as changed in a refactor PR is a stop: show that it was generalised (the same check over more cases) or moved, or **BLOCK** on it, citing that line.',
         ],
       },
+      {
+        id: 'guard-edit-is-a-stop',
+        phrases: [
+          "**Guard edits:** each file `pr-hygiene` names as protected or as a weakened test is a stop, in a coordinator's own review too. So is each edit, a version bump aside, that the issue does not name to CI, a git hook, a root config, a script that checks, judges or merges a PR, or a harness rule (`AGENTS.md`, `docs/portfolio.md`, a brief in `docs/harness/`, `.claude/` outside its skills). Show that the PR needs the edit and that it weakens no check, or **BLOCK** on it, citing the file.",
+        ],
+      },
+      {
+        id: 'hidden-assertion-is-a-stop',
+        phrases: [
+          '**Hidden assertions:** in any PR, an existing assertion that is commented out or turned into a string is a stop, and `pr-hygiene` does not name one that an added `/*` hides. Show that the same check still runs or that the issue retires it, or **BLOCK** on it, citing the line.',
+        ],
+      },
     ],
     absent: [
       { id: 'stryker-mutation-testing', phrases: ['Stryker'], why: 'ADR-0011 removed Stryker' },
