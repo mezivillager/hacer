@@ -322,12 +322,12 @@ export const BRIEF_INVARIANTS = [
     file: 'docs/harness/inbox-panel-brief.md',
     present: [
       {
-        id: 'prd-reviews-run-opus-read-only',
-        phrases: ['`<models>` is `opus,grok`, and `opus:read-only,grok` for a PRD entry (R868'],
+        id: 'reviewers-are-two-read-only-claude-seats',
+        phrases: ['two fresh-context Opus agents side by side, both read-only', '- **For:** the strongest case', '- **Against:** the strongest case'],
       },
-      { id: 'review-commands-take-the-models', phrases: ['`run-reviews --check --models <models>', '--models <models> --spec docs/north-star.md'] },
-      { id: 'opus-mode-is-named', phrases: ['**Opus (<mode>):** <position>', '`<mode>` is `verify`, or `read-only` for a PRD entry'] },
-      { id: 'verified-on-names-the-mode', phrases: ['reviewers Opus (<mode>) and Grok (read-only)'] },
+      { id: 'reviewers-run-nothing', phrases: ['It runs no test, probe, install or build, and changes nothing.'] },
+      { id: 'only-the-owner-adds-a-model', phrases: ['Only the owner adds a model, and only for the entry it was named for (R932).'] },
+      { id: 'verified-on-names-both-reviewers', phrases: ['reviewers <model id> for and <model id> against (read-only)'] },
       {
         id: 'owner-step-is-needs-human',
         phrases: [
@@ -341,7 +341,7 @@ export const BRIEF_INVARIANTS = [
       { id: 'filed-status-may-name-both-issues', phrases: ["`filed (#871), with #870 as the owner's one ln -s (R865)`"] },
     ],
     absent: [
-      { id: 'opus-verify-for-every-entry', phrases: ['--models opus,grok --spec'], why: 'R868: a PRD entry runs opus:read-only' },
+      { id: 'standing-second-family', phrases: ['opus,grok', 'Grok (read-only)'], why: 'R932: another model reviews only when the owner names it' },
     ],
   },
   {

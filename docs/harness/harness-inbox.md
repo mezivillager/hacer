@@ -8,8 +8,8 @@ never files an issue. It queues its proposals here. An entry is one of two kinds
 - **`policy`:** a change to a gate, a brief, the rotation, a tier, a budget or a cadence.
 
 **The inbox panel decides each `proposed` entry of either kind (`inbox-panel-brief.md`), in
-batches: `node scripts/inbox.mjs queue` files one review issue for at most five new entries, Opus
-and Grok review them, and the panel sets each one `approved`, `declined (<reason>)` or
+batches: `node scripts/inbox.mjs queue` files one review issue for at most five new entries, two
+Claude reviewers argue for and against each, and the panel sets each one `approved`, `declined (<reason>)` or
 `deferred (<until>)` on its own. An entry marked `**Review:** own` gets a review issue of its own.
 The owner may override any status at any time, by editing it or by saying "approve HRN-00N".** Only
 an approved entry is acted on, and the entry then records the issue or PR number. An approved
