@@ -26,19 +26,19 @@ Where they differ:
 
 | Id | Finding | Raised by | Severity | Valid | Decision, carried by |
 |---|---|---|---|---|---|
-| S1 | `shape due:` names the lowest issue number, so for foundation it names #151 (a tamper flag) and never #380 (N.5) or #382 (N.7), both unblocked. It is silent whenever a row has one pickable follow-up. Last cycle's S1 is answered for the spine only | 1·F1, 2·F2 | high | valid: measured by both; `shapeDueLines` in `scripts/backlog.logic.mjs` | judge: JDG-018 |
+| S1 | `shape due:` names the lowest issue number, so for foundation it names #151 (a tamper flag) and never #380 (N.5) or #382 (N.7), both unblocked when the reviews ran. It is silent whenever a row has one pickable follow-up. Last cycle's S1 is answered for the spine only | 1·F1, 2·F2 | high | valid: measured by both; `shapeDueLines` in `scripts/backlog.logic.mjs` | judge: JDG-018 |
 | S2 | Follow-ups restart at "depth 1" on every PR, so chains do not end: five generations from #1013 to #1098. Two chains harden `src/core/spec` and `src/core/layout`, which no app, CLI or MCP code calls | 1·F2, 2·F1 | high | valid: measured by both. The case against stands for the grading chain, which found #1058 | judge: JDG-018 |
 | S3 | Fidelity review happens after the merge. Of 22 engine PRs, 1 had its verdict before (#1102, by 31 seconds), 9 after and 12 never. Two of the nine came back mixed on PRs a verifier had passed | 1·F3, 2·F3 | high | valid: measured. Of the 12, ten touch only spec or layout, #1106 is a refactor and #1090 is the miss | judge: JDG-019. #1090's review came on 2026-12-22, seventeen days late: mixed, and it found a live false pass (#620) |
 | S4 | The inbox panel and the judge both require a Grok seat (the judge a Fable seat too), so an absent model stops every decision. Ten entries were waiting, the oldest from 2026-10-22 | 1·F4, 2·F8 | high | valid: read in both briefs | done: the owner said yes on 2026-12-22 (R932) |
 | S5 | Dormant mode counts the process's own documents. `ready` printed it at six open agent PRs: three of this cycle's documents, #1128, and the two parked ones (S6). Leaving documents out would have left three. #1123, the one pickable product task, was started past the cap | 1·F6, 2·F5 | medium | valid. The coordinator started #1123 without reading the banner | judge: JDG-020 |
-| S6 | Two PRs are parked with claims held: #514 since 2026-09-25 and #1071 since 2026-10-30. Nothing says when to give up | 1·F6, 2·F7 | medium | valid, and since repeated: #1128, the third attempt at #1047, was blocked the same day for a defect it introduced | decided by the judge on 2026-12-22 (JDG-017): #1047, #1071 and #1128 are closed, and #1138 makes a hidden assertion a stop for the verifier. #514: JDG-020 |
-| S7 | Closing a run rests on one agent remembering. 22 closed issues hold a claim, and the December record came 17 days late | 1·F9, 2·F6 | medium | valid. The run's own notes said the record was missing, so it was known and skipped | HRN-036 (claims). The `record due:` line is added to that entry's review |
+| S6 | Two PRs are parked with claims held: #514 since 2026-09-25 and #1071 since 2026-10-30. Nothing says when to give up | 1·F6, 2·F7 | medium | valid, and since repeated: #1128, the third attempt at #1047, was blocked the same day for a defect it introduced | decided by the judge on 2026-12-22 (JDG-017): #1047, #1071 and #1128 are closed, and #1138, once built, makes a hidden assertion a stop for the verifier. #514: JDG-020 |
+| S7 | Closing a run rests on one agent remembering. 22 closed issues hold a claim, and the December record came 17 days late | 1·F9, 2·F6 | medium | valid. The run's own notes said the record was missing, so it was known and skipped | HRN-036 (claims). The late record is not carried: it was known and skipped, so a reminder would not have helped |
 | S8 | A required check was dead for about 42 hours, and only a merge attempt showed it | 1·F7 | medium | valid: measured | HRN-035 |
-| S9 | Project 3's listed blockers (#193, #378) are closed and nothing says so; #207's parser half can go first and reads `unshaped` | 2·F4 | medium | valid: read | judge: JDG-021 |
+| S9 | Project 3's listed blockers (#193, #378) are closed and nothing says so; #207's parser half can go first and reads `unshaped` | 2·F4 | medium | valid: read | no change. The owner deferred the clock contract and clocked pins until the surfaces epic (#142) exits (FID-001, FID-002, 2026-09-19). Reopening it is the owner's call |
 | S10 | "Project 2 at 6 of 6" counts HACER's own answers. A chip built from the user's own chips is refused by the CLI and the MCP tool | 1·F5 | medium | valid: read by both (C7) | filed: #1123, #1124, #1125 |
 | S11 | The PASS gate binds `scripts/merge-on-green.mjs`, not the repository: #1119 merged without a verdict 16 hours after #1099 landed | 1·F8 | medium | valid: measured, one case | no change. A required status needs an owner's ruleset change; raise it at a second case |
 | S12 | The CLI and MCP server have no public page, against `docs/portfolio.md` | 2·F9 | medium | valid: read | #263 first, once #1124 lands; the `hacer_hdl` page is written with #1125 |
-| S13 | Dependabot PRs have no path into the loop: eight were open, four since 2026-10-22 | 1·F10 | low | valid: measured | cleared in this run; a `ready` line is not carried (below) |
+| S13 | Dependabot PRs have no path into the loop: eight were open, four since 2026-10-22 | 1·F10 | low | valid: measured | six of the eight merged in this run, and #1136 carries the versions of the other two (#998, #1000); a `ready` line is not carried (below) |
 | S14 | The brief left out measures the last synthesis asked for | 1·§10, 2·F10 | low | valid | corrected below |
 
 ## Corrections to the brief
@@ -63,12 +63,13 @@ C1 to C8 held. C4 and C7 were read in the code, not run.
 
 ## Owner decisions
 
-One was asked and answered in the run: the inbox panel and the judge use Claude reviewers by default (S4, R932). None is open.
+One was asked and answered in the run: the inbox panel and the judge use Claude reviewers by default (S4, R932). One stays with the
+owner: whether Project 3 starts headless before #142 exits (S9). The default is to wait.
 
 ## What the next cycle checks
 
 - N.5 (#380) is merged, and at least half of the merges come from plan slices.
 - A chip built from the user's own chips passes in the CLI and the MCP tool.
-- Conformance is above 22 of 39.
+- Conformance is still at least 22 of 39. More needs Project 3, which waits (S9).
 - Every engine PR that needed a fidelity verdict had it before its merge, or ADR-0018 says otherwise.
-- If the first three all fail, the process has become the product.
+- If the first two both fail, the process has become the product.

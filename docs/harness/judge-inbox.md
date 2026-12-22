@@ -543,15 +543,15 @@ reused.
 - **Status:** proposed
 - **Evidence:**
   - No plan slice has merged since #1028 (2026-10-23); 47 other PRs have (both reviews).
-  - `shapeDueLines` (`scripts/backlog.logic.mjs`) picks the lowest-numbered unshaped issue, and only when a row has nothing pickable. Today it names #151 for foundation. #380 (N.5) and #382 (N.7) have no open blocker (`gh api …/dependencies/blocked_by`).
-  - One follow-up chain runs five generations, #1013 to #1098, each marked "depth 1". `src/core/layout`, `parseSpec` and `fromLegacyCircuit` have no caller outside `src/core` (grep over `src/`).
+  - `shapeDueLines` (`scripts/backlog.logic.mjs`) picks the lowest-numbered unshaped issue, and only when a row has nothing pickable. When both reviews ran it named #151, a tamper flag, for foundation, while #380 (N.5) and #382 (N.7) were unshaped with no open blocker. This run then shaped #380 by hand, behind #184.
+  - One follow-up chain runs five generations from the slice #1013: #1014, #1026, #1054, #1087, #1098. The first three are each marked "depth 1". `src/core/layout`, `parseSpec` and `fromLegacyCircuit` have no caller outside `src/core` (grep over `src/`).
 - **Options:**
   - (A) Both rules: plan slices first, with `shape due:` in `N.<n>` order whenever no slice is pickable; and a follow-up carries its true generation, where from the second on it is `agent-ready` only if a shipped surface or an official vector reaches the defect. Otherwise it becomes a line on the first issue that will use the code.
   - (B) Plan order only.
   - (C) Keep both rules as they are.
 
   The coordinator recommends (A), because each rule alone leaves the other way to stall. The grading chain that found #1058 passes the test, so it would still have been built.
-- **Cost of delay:** the next run picks follow-ups again; N.5 has waited since 2026-10-23.
+- **Cost of delay:** the next time the row runs dry, `ready` names the lowest issue number again, whatever the plan says.
 - **Cost if wrong:** a real defect in unused code waits for its first caller, with the line on that issue as the reminder.
 - **Decides:** the judge (`judge-brief.md`); the owner may override
 
@@ -567,7 +567,7 @@ reused.
   - (B) ADR-0018 changes to a batch after merge, and releases may ship an unreviewed reading.
   - (C) Leave the rule to the coordinator's memory.
 
-  The coordinator recommends (A). The product's claim is engineering truth, and memory missed #1090.
+  The coordinator recommends (A). The product's claim is engineering truth, and memory missed #1090. HRN-034 proposes the same gate: this decision settles it, wording included, and HRN-034 follows.
 - **Cost of delay:** each engine PR until then depends on the coordinator remembering.
 - **Cost if wrong:** one more reviewer per semantic PR, or one line per PR that is not.
 - **Decides:** the judge (`judge-brief.md`); the owner may override
@@ -586,20 +586,4 @@ reused.
   The coordinator recommends (A). The cap protects review capacity for code, and a closed PR's branch can be picked up again.
 - **Cost of delay:** each review cycle stops product work, or teaches coordinators to pass the banner, as this run did.
 - **Cost if wrong:** docs PRs pile up unseen, or a parked PR someone meant to finish has to be reopened.
-- **Decides:** the judge (`judge-brief.md`); the owner may override
-
-### JDG-021 · Does JDG-004's exception to "foundation first" extend to Project 3, headless only?
-- **Date:** 2026-12-22 · **Kind:** decision · **Raised by:** S9 in `docs/harness/reviews/2026-12-22/SYNTHESIS.md`; #177; #207
-- **Status:** proposed
-- **Evidence:**
-  - #177 lists #193 and #378 as blockers, and both are closed. All 8 Project 3 scripts score 0.
-  - JDG-004 opened Project 2 on the grading path, and #1027 and #1028 took it to 6 of 6 in under two days.
-  - Clocked chips need `tick` and `tock` in the `.tst` parser (#207) and state between rows, which no engine work covers yet.
-- **Options:**
-  - (A) Yes, after a fidelity verdict on clock semantics, and after #1123 to #1125. First tasks: that verdict, #207's parser half, then DFF and Bit against their vectors.
-  - (B) No: N.5 to N.7 first.
-
-  The coordinator recommends (A). The spine is empty again after #1125, and the work shares no file with the renderer slices.
-- **Cost of delay:** none until #1125 merges.
-- **Cost if wrong:** clock semantics are built before the new store exists, and part of the wiring is redone.
 - **Decides:** the judge (`judge-brief.md`); the owner may override
