@@ -42,6 +42,7 @@ import { clampToWidth, maskForWidth, readSubBus, writeSubBus } from '@/simulatio
 const CORE_EXPORTS = [
   'DEFAULT_MAX_DEPTH',
   'SPEC_SCHEMA_VERSION',
+  'TERMINAL_PIN_OFFSET',
   'chipTestError',
   'combineRegistries',
   'commandsRun',

@@ -1,5 +1,6 @@
 // Tests for node configuration
 import { describe, it, expect } from 'vitest'
+import { TERMINAL_PIN_OFFSET } from '@/core'
 import {
   NODE_DIMENSIONS,
   NODE_COLORS,
@@ -82,6 +83,10 @@ describe('Node Configuration', () => {
   })
 
   describe('calculateNodePinPosition', () => {
+    it("a terminal's pin sits on the surface of its body", () => {
+      expect(TERMINAL_PIN_OFFSET).toBe(NODE_DIMENSIONS.BODY_WIDTH / 2 + NODE_DIMENSIONS.PIN_RADIUS)
+    })
+
     it('calculates output pin position for input node (right side)', () => {
       const pinPos = calculateNodePinPosition('input')
       expect(pinPos.x).toBeGreaterThan(0) // Output is on right side
