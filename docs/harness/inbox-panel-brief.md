@@ -40,7 +40,7 @@ dies is started again: no decision is made on one report.
 
 Only the owner adds a model, and only for the entry it was named for (R932). Its review is a third
 report, always read-only, through `run-reviews`, the `multi-review` skill's launcher. The launcher
-reviews a commit, so make one that sets the status; it is never pushed:
+reviews a commit, so make one that sets the status, one line per entry for a batch; it is never pushed:
 
 ```bash
 bash scripts/wt-new chore/inbox-<id>      # → ../hacer-wt-inbox-<id>, from a fresh origin/main
@@ -55,6 +55,9 @@ The summary file says what the entry proposes, what it rests on and what approvi
 nothing else: the launcher refuses one over 1,200 characters, or with a heading, a question mark or a
 steering phrase. If the model is unavailable, release the claim and name the entry in the run's closing
 report; never put another model in its place.
+
+The third report is `<that run dir>/findings-<model>.md`; give it to the panel with the other two. A batch
+or a judge entry uses the branch and run dir its own section names, with `-named` added to the run dir.
 
 ## 3. The panel
 

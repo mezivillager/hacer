@@ -24,7 +24,7 @@ As `inbox-panel-brief.md` §2, with the run dir named `<YYYY-MM-DD>-judge-<id>` 
 - **Against:** the strongest case for another option, or for deferring, naming which.
 
 A model the owner names for this entry adds a third report, by the same section, on the branch
-`chore/judge-<id>`.
+`chore/judge-<id>`. Its summary file also lists the options, and says which one the commit adopts.
 
 ## 3. The judge
 
