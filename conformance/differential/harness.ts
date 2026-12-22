@@ -2,7 +2,7 @@
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { runCli } from '@/cli/runCli'
-import { testChip, type TestReport } from '@/core/testing/testChip'
+import { testChip, type PartSource, type TestReport } from '@/core/testing/testChip'
 
 export interface Disagreement {
   script: string
@@ -119,19 +119,31 @@ export function describeVerdict(verdict: Verdict): string {
   }
 }
 
+/** A vector's part files by name, a `Map` so that a part may be called `constructor`. */
+const partFiles = (parts: Vector['parts'] = {}): Map<string, string> => new Map(Object.entries(parts).map(([part, hdl]) => [`${part}.hdl`, hdl]))
+
+/** Reads `files` as Node reads a directory holding only them. */
+const readerOf = (files: ReadonlyMap<string, string>) => (file: string): string => {
+  const source = files.get(file)
+  if (source === undefined) throw Object.assign(new Error(`${file}: not part of this vector`), { code: 'ENOENT' })
+  return source
+}
+
 /** What `hacer run-tst <chip>.hdl <script>.tst` prints: the shipped command's own `runCli`, reading the vector from memory. */
-function hacerOut({ script, chip, hdl, tst }: Vector): Out {
-  const read = (file: string): string => {
-    if (file === `${chip}.hdl`) return hdl
-    if (file === `${script}.tst`) return tst
-    throw new Error(`${file}: not part of this vector`)
-  }
+function hacerOut({ script, chip, hdl, tst, parts }: Vector): Out {
+  const read = readerOf(new Map([...partFiles(parts), [`${chip}.hdl`, hdl], [`${script}.tst`, tst]]))
   const { exitCode, stdout, stderr } = runCli(['run-tst', `${chip}.hdl`, `${script}.tst`], read)
   return exitCode === 0 ? { out: stdout } : { error: stderr.trim() }
 }
 
-export function hacerGrade(grade: Grader, { script, chip, hdl, tst, cmp }: Vector): HacerGrade {
-  const report = grade({ path: `${chip}.hdl`, source: hdl }, { path: `${script}.tst`, source: tst }, { path: `${script}.cmp`, source: cmp })
+export function hacerGrade(grade: Grader, { script, chip, hdl, tst, cmp, parts }: Vector): HacerGrade {
+  const files = partFiles(parts)
+  const partSource: PartSource = (part) => {
+    const file = `${part}.hdl`
+    const source = files.get(file)
+    return source === undefined ? null : { path: file, source }
+  }
+  const report = grade({ path: `${chip}.hdl`, source: hdl }, { path: `${script}.tst`, source: tst }, { path: `${script}.cmp`, source: cmp }, partSource)
   if (report.status === 'pass') return { status: 'pass' }
   if (report.status === 'fail' && report.failure !== null) return { status: 'fail', failure: report.failure }
   return { status: 'error', error: report.error ?? 'the test did not pass' }
@@ -143,7 +155,7 @@ export function hacerGrade(grade: Grader, { script, chip, hdl, tst, cmp }: Vecto
  */
 export async function differential(reference: ReferenceSimulator, vector: Vector, grade: Grader = testChip): Promise<Verdict> {
   const { script } = vector
-  const expected = await reference.run(vector.hdl, vector.tst)
+  const expected = await reference.run(vector.hdl, vector.tst, vector.parts)
   if ('error' in expected) return { script, status: 'error', engine: 'reference', error: expected.error }
   const actual = hacerOut(vector)
   if ('error' in actual) return { script, status: 'error', engine: 'hacer', error: actual.error }
@@ -167,7 +179,7 @@ interface ReferenceTest {
 }
 
 interface ReferenceModules {
-  builder: { parse(hdl: string): Promise<Result<unknown>> }
+  builder: { parse(hdl: string, dir: string, name: undefined, fs: { readFile(file: string): Promise<string> }): Promise<Result<unknown>> }
   tst: { TST: { parse(tst: string): Result<unknown> } }
   chiptst: { ChipTest: { from(tst: unknown): Result<ReferenceTest> } }
 }
@@ -179,8 +191,9 @@ export async function loadReference(dir: string): Promise<ReferenceSimulator> {
   const { TST } = await load<ReferenceModules['tst']>('languages/tst.js')
   const { ChipTest } = await load<ReferenceModules['chiptst']>('test/chiptst.js')
   return {
-    async run(hdl, tst) {
-      const chip = await builder.parse(hdl)
+    async run(hdl, tst, parts) {
+      const read = readerOf(partFiles(parts))
+      const chip = await builder.parse(hdl, '.', undefined, { readFile: async (file) => read(path.basename(file)) })
       if ('err' in chip) return { error: chip.err.message }
       const script = TST.parse(tst)
       if ('err' in script) return { error: script.err.message }

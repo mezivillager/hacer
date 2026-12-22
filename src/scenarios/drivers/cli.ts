@@ -1,6 +1,6 @@
 /**
  * CLI driver (#205). Writes each scenario's `.hdl`/`.tst`/`.cmp` (a recovered circuit's as
- * `Scenario.*`, from its recorded vector) and runs `hacer test --json` on them in a child process:
+ * `Scenario.*`, from its recorded vector), its parts' `.hdl` beside them, and runs `hacer test --json` on them in a child process:
  * the verdict is the CLI's. `bin` is the built entry: `pnpm run build:cli`, or that build
  * redirected to any directory.
  */
@@ -39,6 +39,7 @@ export function runCliScenario(scenario: Scenario | ChipScenario, bin: string): 
   const files = asChip.scenario
   const dir = mkdtempSync(path.join(tmpdir(), 'hacer-scenario-'))
   try {
+    for (const [part, hdl] of Object.entries(files.parts ?? {})) writeFileSync(path.join(dir, `${part}.hdl`), hdl)
     const paths = (['hdl', 'tst', 'cmp'] as const).map((ext) => {
       const file = path.join(dir, `${files.chip}.${ext}`)
       writeFileSync(file, files[ext])
