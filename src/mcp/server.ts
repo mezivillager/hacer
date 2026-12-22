@@ -9,7 +9,7 @@ import { testChip, type TestReport } from '@/core'
 
 export const HDL_TOOL = 'hacer_hdl'
 
-type HdlSources = { hdl: string; tst: string; cmp: string }
+type HdlSources = { hdl: string; tst: string; cmp: string; parts?: Record<string, string> }
 
 const text = (description: string) => ({ type: 'string', description }) as const
 const nullable = (schema: object) => ({ anyOf: [{ type: 'null' }, schema] })
@@ -17,9 +17,16 @@ const nullable = (schema: object) => ({ anyOf: [{ type: 'null' }, schema] })
 const input = fromJsonSchema<HdlSources>({
   type: 'object',
   properties: {
-    hdl: text('The .hdl source. The chip it defines is the one tested; its parts resolve to the Project 1 builtins.'),
+    hdl: text('The .hdl source. The chip it defines is the one tested; its parts resolve to the Project 1 and 2 builtins, then to `parts`.'),
     tst: text("The .tst script. Its `load` must name the .hdl's chip."),
     cmp: text("The .cmp the script's output rows are compared with."),
+    parts: {
+      type: 'object',
+      description:
+        'The .hdl sources of the user chips the design is built from, chip name to source, including the parts of those parts. ' +
+        'One named after a builtin is not used.',
+      additionalProperties: { type: 'string' },
+    },
   },
   required: ['hdl', 'tst', 'cmp'],
   additionalProperties: false,
@@ -62,8 +69,14 @@ export function createServer(): McpServer {
       outputSchema: output,
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
-    ({ hdl, tst, cmp }) => {
-      const report = testChip({ path: 'hdl', source: hdl }, { path: 'tst', source: tst }, { path: 'cmp', source: cmp })
+    ({ hdl, tst, cmp, parts = {} }) => {
+      const sources = new Map(Object.entries(parts).map(([chip, source]) => [chip, { path: `parts.${chip}`, source }]))
+      const report = testChip(
+        { path: 'hdl', source: hdl },
+        { path: 'tst', source: tst },
+        { path: 'cmp', source: cmp },
+        (chip) => sources.get(chip) ?? null,
+      )
       return { content: [{ type: 'text', text: JSON.stringify(report) }], structuredContent: report }
     },
   )
