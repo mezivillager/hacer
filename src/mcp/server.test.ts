@@ -113,6 +113,13 @@ describe('hacer_hdl takes parts', () => {
     expect((await call({ ...xorOver('MyNot'), parts: { MyNot: MY_NOT } })).structuredContent).toEqual(pass)
   })
 
+  it('and passes Xor over a part called constructor, which it does not know without them', async () => {
+    const without = await call(xorOver('constructor'))
+    expect(without.structuredContent).toMatchObject({ status: 'error', chip: 'Xor' })
+    expect((without.structuredContent as { error: string }).error).toContain('Unknown chip-part: "constructor"')
+    expect((await call({ ...xorOver('constructor'), parts: { constructor: MY_NOT.replace('MyNot', 'constructor') } })).structuredContent).toEqual(pass)
+  })
+
   it.each([
     ['holding another chip', MY_NOT.replace('MyNot', 'Foo'), /^parts\.MyNot: Wrong chip name: MyNot holds CHIP Foo$/],
     ['that does not parse', 'CHIP MyNot {', /^parts\.MyNot:1:\d+: /],

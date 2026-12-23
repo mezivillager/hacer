@@ -194,7 +194,7 @@ function chipPins(registry: ChipRegistry, maxDepth: number | undefined) {
       pins[name] = value
     },
     /** `time` is the reference's clock, whatever the chip holds under that name; no command the parser takes moves it from 0. */
-    read: (name: string): number => (name === TIME_COLUMN ? 0 : (pins[name] ?? 0)),
+    read: (name: string): number => (name !== TIME_COLUMN && Object.prototype.hasOwnProperty.call(pins, name) ? pins[name] : 0),
   }
 }
 

@@ -589,6 +589,32 @@ describe('HDL Parser', () => {
   })
 })
 
+describe('HDL Parser — a name that is a member of Object.prototype (#1154)', () => {
+  const NAMES = ['constructor', 'toString', 'valueOf', 'hasOwnProperty']
+
+  it.each(NAMES)('%s is a chip name', (name) => {
+    expect(parseHDL(`CHIP ${name} { IN in; OUT out; PARTS: }`)).toMatchObject({ success: true, chip: { name } })
+  })
+
+  it.each(NAMES)('%s is a part name', (name) => {
+    expect(parseHDL(`CHIP Foo { IN in; OUT out; PARTS: ${name}(in=in, out=out); }`)).toMatchObject({ success: true, chip: { parts: [{ name }] } })
+  })
+
+  it.each(NAMES)("%s is a pin name, the chip's and a part's", (name) => {
+    expect(parseHDL(`CHIP Foo { IN ${name}[2]; OUT out; PARTS: Bar(${name}=${name}, out=out); }`)).toMatchObject({
+      success: true,
+      chip: { inputs: [{ name, width: 2 }], parts: [{ connections: [{ internal: name, external: name }, { internal: 'out' }] }] },
+    })
+  })
+
+  it.each(NAMES)('%s is a wire name', (name) => {
+    expect(parseHDL(`CHIP Foo { IN in; OUT out; PARTS: Not(in=in, out=${name}); Not(in=${name}, out=out); }`)).toMatchObject({
+      success: true,
+      chip: { parts: [{ connections: [{}, { external: name }] }, { connections: [{ external: name }, {}] }] },
+    })
+  })
+})
+
 // ── #357 — a slice on the part's own pin ───────────────────────────────────────────────────────
 // `Not16(in[0]=a)` is legal nand2tetris HDL and is required from Project 2 onward. The grammar
 // is symmetric: both sides of a wire are `Name SubBus?` (the reference Ohm grammar's `WireSide`,

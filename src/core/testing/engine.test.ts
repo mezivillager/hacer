@@ -194,6 +194,23 @@ describe('runTest — a .cmp header and its column count are graded as the refer
   })
 })
 
+describe('runTest — a column the active chip does not hold prints 0, a member of Object.prototype included (#1154)', () => {
+  const NAMES = ['constructor', 'toString', 'valueOf', 'hasOwnProperty']
+
+  it.each(NAMES)('%s before any chip is loaded', (name) => {
+    const result = runTest(script(`output-list ${name}; output;`), { registry: createChipRegistry() })
+    expect(result).toMatchObject({ error: null, outputRows: [{ values: { [name]: 0 } }] })
+  })
+
+  it.each(NAMES)('%s, a pin of the chip loaded before', (name) => {
+    const reg = createChipRegistry()
+    registerBuiltin(reg, 'Old', [{ name, width: 1 }], [{ name: 'out', width: 1 }], () => ({ out: 0 }))
+    registerBuiltin(reg, 'New', [{ name: 'in', width: 1 }], [{ name: 'out', width: 1 }], () => ({ out: 0 }))
+    const result = runTest(script(`load Old.hdl, output-list ${name}; set ${name} 1, output; load New.hdl, output;`), { registry: reg })
+    expect(result).toMatchObject({ error: null, outputRows: [{ values: { [name]: 1 } }, { values: { [name]: 0 } }] })
+  })
+})
+
 describe('runTest — error paths', () => {
   it('errors when load names a chip not in the registry', () => {
     const s = script('load Missing.hdl, output-list a out; set a 0, eval, output;')
