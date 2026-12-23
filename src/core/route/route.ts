@@ -1,18 +1,17 @@
 import type { ChipRegistry } from '../chips/registry'
 import type { Placements, Surface } from '../layout/types'
 import type { CircuitSpec, Net } from '../spec/types'
-import { keyOf, placedPins } from './pins'
+import { keyOf, placedPins, pointOn } from './pins'
 import type { Pin } from './pins'
-import type { Connection, PinKey, Point, RoutedNet, Segment, Unrouted } from './types'
+import type { Connection, PinKey, RoutedNet, Segment, Unrouted } from './types'
 
 /** Joins the source pin to each corner in turn; a corner carries the trunk of the segment that reaches it. */
 function wire(source: Pin, corners: Array<[x: number, along: number, trunk: PinKey]>, surface: Surface): Segment[] {
-  const point = (x: number, along: number): Point => (surface === '3d' ? { x, y: 0, z: along } : { x, y: along, z: 0 })
   const segments: Segment[] = []
   let [atX, atAlong] = [source.x, source.along]
   for (const [x, along, trunk] of corners) {
     if (x === atX && along === atAlong) continue
-    segments.push({ start: point(atX, atAlong), end: point(x, along), trunk })
+    segments.push({ start: pointOn(surface, atX, atAlong), end: pointOn(surface, x, along), trunk })
     ;[atX, atAlong] = [x, along]
   }
   return segments
