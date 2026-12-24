@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:42:13.904Z",
+  "generatedAt": "2026-12-24T16:22:27.870Z",
   "head": {
     "sha": "12657dd442024a90ff7b38d1a3ed61858ca23a63",
     "date": "2026-12-23T01:05:28+03:00",
@@ -9,67 +9,67 @@
   "freshness": {
     "portfolio": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "pickRule": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "tasks": {
       "source": "docs/portfolio.md · gh issue list --state open · git ls-remote origin refs/heads/claim/* · gh api graphql · gh pr list --state open · gh api graphql (claim history)",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "prs": {
       "source": "gh pr list --state open · gh pr list --state merged --limit 60",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "claims": {
       "source": "git ls-remote origin refs/heads/claim/* · gh api graphql",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "cloudLane": {
       "source": "docs/harness/sessions/cloud-queue-inbox.md",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "sessions": {
       "source": "docs/harness/sessions",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "ledger": {
       "source": "docs/harness/ledger.md",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "adrs": {
       "source": "docs/decisions",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "roadmap": {
       "source": "docs/roadmap/README.md",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "metrics": {
       "source": ".dependency-cruiser-known-violations.json · git log -- .dependency-cruiser-known-violations.json · gh release list · gh pr list --state merged --limit 60 · gh api graphql (flow) · conformance/vectors · vitest run src/scenarios/drivers/core.test.ts --reporter=json · git show origin/gh-pages:control/history",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "checks": {
       "source": "gh api graphql (check runs)",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     },
     "lineage": {
       "source": "node scripts/lineage.mjs graph --json",
-      "fetchedAt": "2026-12-24T08:42:13.904Z",
+      "fetchedAt": "2026-12-24T16:22:27.870Z",
       "status": "ok"
     }
   },
@@ -7131,7 +7131,7 @@
     ],
     "flow": {
       "days": 14,
-      "since": "2026-12-10T08:42:13.904Z",
+      "since": "2026-12-10T16:22:27.870Z",
       "merged": 24,
       "openToMergeHours": {
         "median": 1.4,
@@ -21116,7 +21116,7 @@
       },
       {
         "date": "2026-12-24",
-        "at": "2026-12-24T01:21:37.474Z",
+        "at": "2026-12-24T08:42:13.904Z",
         "byProject": {
           "harness": [
             1151,
